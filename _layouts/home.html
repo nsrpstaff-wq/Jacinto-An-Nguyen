@@ -2,30 +2,32 @@
 layout: default
 ---
 {% assign latest = site.posts | first %}
-<section class="hero-band{% if site.hero_image %} has-art{% endif %}">
+<section class="hero-band{% if site.hero_image %} has-photo{% endif %}">
+  {% if site.hero_image %}<img class="hero-photo" src="{{ site.hero_image | relative_url }}" alt="{{ site.hero_image_alt }}" style="object-position: {{ site.hero_focus | default: 'center' }}">{% endif %}
   <div class="wrap hero">
-    {% if site.hero_image %}<img class="hero-art" src="{{ site.hero_image | relative_url }}" alt="{{ site.hero_image_alt }}">{% endif %}
     <span class="gold-bar" aria-hidden="true"></span>
     <h1>{{ site.title }}<em>{{ site.hero_line }}</em></h1>
     <p class="lede">{{ site.description }}</p>
     <div class="hero-actions">
-      {% if latest %}<a class="button" href="{{ latest.url | relative_url }}">Read the latest</a>{% endif %}
+      {% if latest %}<a class="button button-caret" href="{{ latest.url | relative_url }}">Read the latest</a>{% endif %}
       <a class="button button-light" href="{{ '/about/' | relative_url }}">About me</a>
     </div>
   </div>
 </section>
 
-<section class="wrap home-block" aria-labelledby="explore-title">
-  <span class="gold-bar" aria-hidden="true"></span>
-  <h2 class="block-title" id="explore-title">Explore the <em>writing.</em></h2>
-  <div class="sections">
-    {% for s in site.sections %}
-      <a class="section-card" href="{{ s.url | relative_url }}">
-        <span class="section-name">{{ s.title }}</span>
-        <span class="section-blurb">{{ s.blurb }}</span>
-        <span class="section-link">Browse →</span>
-      </a>
-    {% endfor %}
+<section class="explore-band" aria-labelledby="explore-title">
+  <div class="wrap">
+    <span class="gold-bar" aria-hidden="true"></span>
+    <h2 class="block-title on-dark" id="explore-title">Explore the <span class="emphasis">writing.</span></h2>
+    <div class="sections">
+      {% for s in site.sections %}
+        <a class="section-card" href="{{ s.url | relative_url }}">
+          <span class="section-name">{{ s.title }}</span>
+          <span class="section-blurb">{{ s.blurb }}</span>
+          <span class="section-link">Browse</span>
+        </a>
+      {% endfor %}
+    </div>
   </div>
 </section>
 
@@ -33,7 +35,7 @@ layout: default
   <div class="wrap">
     <div class="numbers-card">
       <span class="gold-bar" aria-hidden="true"></span>
-      <h2 class="block-title" id="numbers-title">By the <em>numbers.</em></h2>
+      <h2 class="block-title" id="numbers-title"><span class="lead-in">By the</span> numbers.</h2>
       <dl class="numbers">
         {% for s in site.sections %}
           {% assign n = site.posts | where: "category", s.key | size %}
@@ -59,10 +61,10 @@ layout: default
 </section>
 
 {% if latest %}
-<section class="cta-band">
+<section class="cta-band" aria-label="Start reading">
   <div class="wrap cta-inner">
     <p>New here? Start with <em>the latest.</em></p>
-    <a class="button" href="{{ latest.url | relative_url }}">Read it now</a>
+    <a class="button button-caret" href="{{ latest.url | relative_url }}">Read it now</a>
   </div>
 </section>
 {% endif %}

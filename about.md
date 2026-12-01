@@ -36,7 +36,11 @@ links:
   - label: "Marquette profile"
     url: ""
   - label: "Facebook"
-    url: ""
+    url: "https://www.facebook.com/giaannguyen.au/"
+  - label: "YouTube"
+    url: "https://www.youtube.com/@jacintogiaan2077"
+  - label: "Instagram"
+    url: "https://www.instagram.com/an.nguyen503/"
 
 # ---- Your story, in three stages ----
 stages:
