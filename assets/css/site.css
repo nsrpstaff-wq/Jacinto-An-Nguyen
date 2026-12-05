@@ -137,8 +137,8 @@ img { max-width: 100%; height: auto; }
 }
 .theme-toggle:hover, .menu-toggle:hover { color: var(--gold); }
 .menu-toggle { display: none; }
-@media (min-width: 1281px) { .header-inner { flex-wrap: nowrap; } }
-@media (max-width: 1280px) {
+@media (min-width: 1441px) { .header-inner { flex-wrap: nowrap; } }
+@media (max-width: 1440px) {
   .menu-toggle { display: inline-flex; }
   .header-tools { margin-left: auto; }
   .nav {
@@ -456,7 +456,7 @@ main.ends-with-band { padding-bottom: 0; }
 @media (max-width: 360px) { .sponsor-button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 .header-inner { max-width: 90rem; }
 /* Narrow screens: logo + name on the left, buttons on the right, menu opens underneath */
-@media (max-width: 1280px) {
+@media (max-width: 1440px) {
   .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
   .brand { min-width: 0; }
   .nav { grid-column: 1 / -1; }
@@ -465,3 +465,10 @@ main.ends-with-band { padding-bottom: 0; }
   .brand { font-size: 1rem; }
   .brand-name { white-space: normal; }
 }
+
+/* ---------- Six sections: home cards and numbers in rows of three ---------- */
+.sections { grid-template-columns: repeat(3, 1fr); }
+.numbers { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1000px) { .sections, .numbers { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .sections { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .numbers { grid-template-columns: 1fr; } }

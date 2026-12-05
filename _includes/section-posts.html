@@ -1,0 +1,12 @@
+{%- comment -%}
+  Collects the posts that belong to a section: those whose category is the
+  section's key, plus (if the section has a tag) those tagged with it.
+  Usage: {% include section-posts.html section=sec %}  → sets section_posts
+{%- endcomment -%}
+{%- assign section_posts = "" | split: "" -%}
+{%- for p in site.posts -%}
+  {%- assign hit = false -%}
+  {%- if p.category == include.section.key -%}{%- assign hit = true -%}{%- endif -%}
+  {%- if include.section.tag and p.tags contains include.section.tag -%}{%- assign hit = true -%}{%- endif -%}
+  {%- if hit -%}{%- assign section_posts = section_posts | push: p -%}{%- endif -%}
+{%- endfor -%}

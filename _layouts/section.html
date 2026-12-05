@@ -16,9 +16,10 @@ layout: default
 <section class="wrap narrow page-head">{{ head }}</section>
 {% endif %}
 <section class="wrap narrow{% if page.banner %} after-banner{% endif %}">
-  {% assign posts = site.posts | where: "category", page.section %}
-  {% if posts.size > 0 %}
-    {% include post-list.html posts=posts hide_section=true %}
+  {% include section-posts.html section=sec %}
+  {% if section_posts.size > 0 %}
+    {% if sec.tag %}{% assign hide = false %}{% else %}{% assign hide = true %}{% endif %}
+    {% include post-list.html posts=section_posts hide_section=hide %}
   {% else %}
     <p class="empty">Nothing here yet.</p>
   {% endif %}

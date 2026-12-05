@@ -38,7 +38,7 @@ layout: default
       <h2 class="block-title" id="numbers-title"><span class="lead-in">By the</span> numbers.</h2>
       <dl class="numbers">
         {% for s in site.sections %}
-          {% assign n = site.posts | where: "category", s.key | size %}
+          {% include section-posts.html section=s %}{% assign n = section_posts.size %}
           <div>
             <dd>{{ n }}</dd>
             <dt>{{ s.title }}<span class="note">{% if n == 1 %}piece{% else %}pieces{% endif %} published</span></dt>

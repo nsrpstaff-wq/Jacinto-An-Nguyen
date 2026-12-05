@@ -46,6 +46,9 @@ baseurl: ""
 
 # The sections of the site (one per menu item). "key" must match the
 # `category:` you write at the top of each post.
+# A section with a "tag" also collects every post carrying that tag in its
+# `tags:` list, so a Doran book review shows under both Book Reviews and
+# Robert Doran without being moved.
 sections:
   - key: papers
     title: Papers
@@ -63,6 +66,16 @@ sections:
     title: Book Reviews
     url: /reviews/
     blurb: Reviews of books I have read — what they argue, and what stayed with me.
+  - key: rahner
+    title: Karl Rahner
+    url: /rahner/
+    tag: Karl Rahner
+    blurb: Papers, notes and reviews on the theology of Karl Rahner, SJ.
+  - key: doran
+    title: Robert Doran
+    url: /doran/
+    tag: Robert Doran
+    blurb: Reading Robert M. Doran, SJ — psychic conversion, the scale of values, and the dialectics of history.
 
 # ---------------------------------------------------------------
 #  Technical settings — you normally do not need to touch these.

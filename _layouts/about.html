@@ -26,7 +26,7 @@ layout: default
 <section class="wrap">
   <dl class="stats">
     {% for sec in site.sections %}
-      {% assign n = site.posts | where: "category", sec.key | size %}
+      {% include section-posts.html section=sec %}{% assign n = section_posts.size %}
       <div><dt>{{ sec.title }}</dt><dd>{{ n }}</dd></div>
     {% endfor %}
     {% for s in page.extra_stats %}
