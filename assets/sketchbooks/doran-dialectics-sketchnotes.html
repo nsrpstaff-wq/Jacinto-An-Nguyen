@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doran Dialectics Sketchbook | Notes Along the Way</title>
+<meta name="description" content="Study sketchbook for Robert M. Doran, Theology and the Dialectics of History: concept map, three dialectics, chapter sketchnotes, memory palace, flashcards, quiz and glossary.">
+<link rel="icon" type="image/png" href="../images/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one notebook column on dot-grid paper; blue ink = contraries you hold together, red pencil = contradictories you choose between. */
+:root{
+  --paper:#f5f7f3; --dot:#c7d0dc; --fg:#1d2331; --muted:#5b6475;
+  --ink:#1e4fae; --ink-soft:#dfe8fb; --red:#b8372b; --red-soft:#f8e0dc;
+  --hl:rgba(255,226,54,.62); --card:#ffffff; --line:#c9d2df;
+  --f-hand:"Kalam","Comic Sans MS","Segoe Print",cursive;
+  --f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#141821; --dot:#2a3346; --fg:#e7eaf1; --muted:#9aa4b8;
+  --ink:#8db2ff; --ink-soft:#1d2a47; --red:#ff8f80; --red-soft:#3a2023;
+  --hl:rgba(255,214,40,.30); --card:#1a1f2b; --line:#303a4f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141821; --dot:#2a3346; --fg:#e7eaf1; --muted:#9aa4b8;
+  --ink:#8db2ff; --ink-soft:#1d2a47; --red:#ff8f80; --red-soft:#3a2023;
+  --hl:rgba(255,214,40,.30); --card:#1a1f2b; --line:#303a4f; color-scheme:dark}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background-color:var(--paper);background-image:radial-gradient(var(--dot) 1.1px,transparent 1.2px);background-size:22px 22px;color:var(--fg);font-family:var(--f-body);font-size:16.5px;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 80px;display:flex;flex-direction:column;gap:64px}
+h1,h2,h3{font-family:var(--f-hand);font-weight:700;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,5.5vw,3.4rem)}
+h2{font-size:clamp(1.6rem,3.6vw,2.2rem)}
+h3{font-size:1.3rem}
+p{margin:0;max-width:66ch}
+.mono,.pg{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.01em}
+.pg{color:var(--muted);white-space:nowrap}
+mark,.hl{background:linear-gradient(100deg,transparent 2%,var(--hl) 6%,var(--hl) 94%,transparent 98%);color:inherit;padding:0 .18em;border-radius:3px}
+.ink{color:var(--ink)}.redp{color:var(--red)}
+section{display:flex;flex-direction:column;gap:18px;scroll-margin-top:70px}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.lead{color:var(--muted);max-width:66ch}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:4px}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1.5px dashed var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-left,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+nav.toc ul{list-style:none;margin:0;padding:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+nav.toc a{display:block;white-space:nowrap;font-family:var(--f-hand);font-size:1rem;text-decoration:none;color:var(--fg);padding:2px 10px;border-radius:999px;border:1.5px solid transparent}
+nav.toc a:hover{border-color:var(--ink);color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center}
+.hero>*{min-width:0}
+.hero .by{font-family:var(--f-hand);font-size:1.25rem;color:var(--muted)}
+.thesis{font-size:1.08rem}
+.quote{font-family:var(--f-hand);font-size:1.6rem;color:var(--ink);border-left:4px solid var(--ink);padding-left:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--f-hand);font-size:1rem;border:1.5px solid var(--ink);color:var(--ink);background:var(--card);border-radius:999px;padding:3px 12px}
+.chip.term{font-family:var(--f-body);font-size:.8rem;border-color:var(--line);color:var(--fg);padding:1px 9px}
+.howto{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.howto div{border:1.5px dashed var(--ink);border-radius:12px;padding:10px 12px;background:var(--card);font-size:.92rem}
+.howto b{font-family:var(--f-hand);font-size:1.1rem;color:var(--ink);display:block}
+svg.doodle{display:block;width:100%;height:auto;color:var(--fg)}
+svg use{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+/* map */
+.scrollx{overflow-x:auto;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:10px}
+.scrollx svg{display:block;min-width:1120px}
+.map text{font-family:var(--f-hand);fill:var(--fg)}
+.map .small{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+
+/* spine */
+table.spine{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;font-size:.92rem;background:var(--card)}
+.spine th,.spine td{padding:10px 12px;border-bottom:1.5px dashed var(--line);vertical-align:top;text-align:left}
+.spine thead th{font-family:var(--f-hand);font-size:1.05rem;color:var(--ink);border-bottom:2px solid var(--ink)}
+.spine tbody th{font-family:var(--f-hand);font-size:1.15rem;white-space:nowrap}
+.spine .cap{background:var(--ink-soft)}
+.spine .cap th,.spine .cap td{font-style:italic;color:var(--muted)}
+.pole{color:var(--ink);font-weight:700}
+.syn{background:var(--hl);border-radius:3px;padding:0 3px}
+.dist{color:var(--red)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cards3>div,.note{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cards3 h3{color:var(--ink)}
+.big-mn{font-family:var(--f-hand);font-size:1.7rem;line-height:1.2}
+ol.tight,ul.tight{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+
+/* propositions */
+.props{display:flex;flex-direction:column;gap:10px;counter-reset:p}
+.prop{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px 10px 46px;position:relative;counter-increment:p}
+.prop::before{content:counter(p);position:absolute;left:12px;top:8px;font-family:var(--f-hand);font-size:1.4rem;color:var(--ink)}
+.blank{all:unset;cursor:pointer;border-bottom:2px solid var(--ink);padding:0 4px;border-radius:2px;transition:background .15s}
+.blank.hidden{color:transparent;background:var(--ink-soft);min-width:3.5em;display:inline-block;text-align:center}
+.blank.hidden::after{content:"tap";color:var(--muted);font-family:var(--f-mono);font-size:.7rem}
+.blank:not(.hidden){background:var(--hl)}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button.b{font-family:var(--f-hand);font-size:1.05rem;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:4px 14px;cursor:pointer}
+button.b:hover{background:var(--ink-soft)}
+button.b.solid{background:var(--ink);color:var(--paper)}
+
+/* chapter cards */
+.part-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.part-h h3{font-size:1.45rem}
+.chgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ch{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:78px 1fr;gap:4px 14px;min-width:0}
+.ch .dd{grid-row:span 2;width:78px;height:78px}
+.ch .num{font-family:var(--f-hand);color:var(--ink);font-size:1.05rem}
+.ch h4{font-family:var(--f-hand);font-size:1.25rem;margin:0;line-height:1.2}
+.ch .claim{grid-column:1/-1;font-weight:700}
+.ch ol{grid-column:1/-1;margin:0;padding-left:1.2em;font-size:.93rem;display:flex;flex-direction:column;gap:3px}
+.ch .terms{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px}
+.ch .hook{grid-column:1/-1;font-family:var(--f-hand);font-size:1.08rem;color:var(--red)}
+.ch>*{min-width:0}
+
+/* palace */
+.floors{display:flex;flex-direction:column;gap:14px}
+.floor{border:2px solid var(--fg);border-radius:6px;background:var(--card);position:relative}
+.floor>header{font-family:var(--f-hand);font-size:1.15rem;padding:6px 14px;border-bottom:1.5px dashed var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.room{padding:12px 14px;border-right:1.5px dashed var(--line);border-bottom:1.5px dashed var(--line);display:flex;flex-direction:column;gap:4px;font-size:.92rem}
+.room b{font-family:var(--f-hand);font-size:1.08rem;color:var(--ink)}
+.roof{clip-path:polygon(50% 0,100% 100%,0 100%);background:var(--ink-soft);height:44px;margin:0 6%;border:none}
+
+/* foils */
+.foils{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.foil{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.foil h4{margin:0;font-family:var(--f-hand);font-size:1.25rem}
+.foil .tag{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.foil .tag.ally{color:var(--ink)}.foil .tag.opp{color:var(--red)}.foil .tag.mix{color:var(--muted)}
+.foil dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.93rem}
+.foil dt{font-family:var(--f-hand);color:var(--muted)}
+.foil dd{margin:0}
+
+/* flashcards */
+.fc-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select.sel{font-family:var(--f-body);font-size:.95rem;padding:4px 8px;border-radius:8px;border:1.5px solid var(--ink);background:var(--card);color:var(--fg)}
+label.chk{display:flex;align-items:center;gap:6px;font-size:.93rem}
+.flash{perspective:1200px;cursor:pointer;outline:none}
+.flash .inner{position:relative;min-height:230px;transition:transform .45s;transform-style:preserve-3d}
+.flash.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;justify-content:center;gap:10px;border:2px solid var(--ink);background:var(--card)}
+.face.back{transform:rotateY(180deg);background:var(--ink-soft)}
+.face .q{font-family:var(--f-hand);font-size:1.5rem;line-height:1.25}
+.face .a{font-size:1.02rem}
+.face .meta{font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--ink);width:0;transition:width .3s}
+.fc-stat{font-family:var(--f-mono);font-size:.82rem;color:var(--muted)}
+
+/* quiz */
+.quiz{display:flex;flex-direction:column;gap:14px}
+.qq{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.qq .stem{font-weight:700}
+.opts{display:grid;gap:6px}
+.opt{text-align:left;font:inherit;font-size:.95rem;color:var(--fg);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt.right{border-color:var(--ink);background:var(--ink-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.opt[disabled]{cursor:default}
+.expl{font-size:.92rem;border-left:3px solid var(--ink);padding-left:10px}
+.score{font-family:var(--f-hand);font-size:1.4rem;color:var(--ink)}
+details.open{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+details.open summary{cursor:pointer;font-weight:700}
+details.open div{margin-top:8px;font-size:.95rem}
+
+/* glossary */
+.gl-tools{display:flex;gap:8px}
+input.search{font:inherit;padding:6px 12px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);color:var(--fg);width:min(100%,360px)}
+dl.gloss{display:grid;grid-template-columns:minmax(150px,230px) 1fr;margin:0;background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:8px 14px;border-bottom:1.5px dashed var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-hand);font-size:1.08rem;color:var(--ink)}
+dl.gloss dd{font-size:.94rem}
+footer{font-size:.85rem;color:var(--muted)}
+
+@media (max-width:760px){
+  .hero,.cards3,.chgrid,.foils{grid-template-columns:1fr}
+  .howto{grid-template-columns:repeat(2,1fr)}
+  dl.gloss{grid-template-columns:1fr}
+  dl.gloss dt{border-bottom:none;padding-bottom:0}
+  .hero svg.doodle{max-width:300px;margin:0 auto}
+}
+</style>
+</head>
+<body>
+
+<!-- shared doodle sprite + wobble filter -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wob" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/>
+    </filter>
+  </defs>
+  <g id="sprite" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="d-arrowbox" viewBox="0 0 80 80"><rect x="6" y="28" width="22" height="24" rx="3"/><rect x="52" y="22" width="22" height="34" rx="3" fill="var(--hl)"/><path d="M30 40 C38 32 42 48 50 40 M44 35 l6 5 -6 5"/></symbol>
+    <symbol id="d-ladder" viewBox="0 0 80 80"><path d="M24 72 L28 8 M56 72 L52 8 M26 60h28 M27 47h26 M28 34h24 M28 21h23"/><path d="M66 68 V14 M62 20 l4-6 4 6" stroke="var(--ink)"/><path d="M12 14 V68 M8 62 l4 6 4-6" stroke="var(--red)"/></symbol>
+    <symbol id="d-door" viewBox="0 0 80 80"><path d="M18 72 V10 H50 V72 Z"/><path d="M50 10 L66 18 V66 L50 72" fill="var(--hl)"/><circle cx="58" cy="42" r="2.2"/><path d="M8 30 q6-8 12 0 q6 8 12 0" stroke="var(--ink)"/></symbol>
+    <symbol id="d-rope" viewBox="0 0 80 80"><circle cx="12" cy="40" r="7"/><circle cx="68" cy="40" r="7"/><path d="M19 40 C30 32 50 48 61 40" stroke="var(--ink)"/><path d="M36 40 l4 -4 4 4 -4 4z" fill="var(--hl)"/><path d="M30 62 l20 -10 M30 52 l20 10" stroke="var(--red)"/></symbol>
+    <symbol id="d-stack" viewBox="0 0 80 80"><rect x="10" y="60" width="60" height="12" rx="2"/><rect x="14" y="47" width="52" height="12" rx="2"/><rect x="18" y="34" width="44" height="12" rx="2" fill="var(--hl)"/><rect x="22" y="21" width="36" height="12" rx="2"/><rect x="27" y="8" width="26" height="12" rx="2"/></symbol>
+    <symbol id="d-servant" viewBox="0 0 80 80"><path d="M40 8 V44 M28 20 H52"/><path d="M16 56 q24 18 48 0 Z" fill="var(--ink-soft)"/><path d="M22 56 h36"/><path d="M60 40 q8 4 2 12" stroke="var(--ink)"/></symbol>
+    <symbol id="d-eyestar" viewBox="0 0 80 80"><path d="M8 48 q32 -28 64 0 q-32 26 -64 0z"/><circle cx="40" cy="48" r="9" fill="var(--hl)"/><path d="M40 6 v10 M35 11 h10 M60 14 l5 5 M20 14 l-5 5"/></symbol>
+    <symbol id="d-loopkey" viewBox="0 0 80 80"><path d="M40 12 a24 24 0 1 1 -20 11" /><path d="M14 18 l6 5 -7 4"/><rect x="31" y="31" width="18" height="16" rx="2" fill="var(--hl)"/><path d="M40 31 v16 M31 39 h18 M36 27 q4 -6 4 4 q0 -10 4 -4"/></symbol>
+    <symbol id="d-heartknot" viewBox="0 0 80 80"><path d="M40 70 C10 50 6 26 22 18 C32 13 38 22 40 28 C42 22 48 13 58 18 C74 26 70 50 40 70z"/><path d="M28 40 c8 -8 16 8 24 0 c-8 -8 -16 8 -24 0" stroke="var(--red)"/></symbol>
+    <symbol id="d-moon" viewBox="0 0 80 80"><path d="M44 10 a28 28 0 1 0 22 44 a22 22 0 1 1 -22 -44z" fill="var(--hl)"/><circle cx="62" cy="16" r="3"/><circle cx="70" cy="30" r="2"/><path d="M8 70 h22 M14 62 h12" stroke="var(--ink)"/></symbol>
+    <symbol id="d-mandala" viewBox="0 0 80 80"><circle cx="34" cy="46" r="26"/><rect x="20" y="32" width="28" height="28"/><circle cx="34" cy="46" r="6" fill="var(--hl)"/><path d="M52 24 l8 -8 h6 v-6" stroke="var(--ink)"/><path d="M60 16 l2 -2" stroke="var(--red)"/></symbol>
+    <symbol id="d-city" viewBox="0 0 80 80"><path d="M6 70 V46 h12 V34 h10 V50 h10 V28 h12 V44 h10 V38 h12 V70 Z"/><circle cx="58" cy="14" r="8" fill="var(--hl)"/><path d="M50 14 h-30" stroke="var(--ink)"/></symbol>
+    <symbol id="d-gear" viewBox="0 0 80 80"><circle cx="30" cy="40" r="14"/><path d="M30 18 v6 M30 56 v6 M8 40 h6 M46 40 h6 M14 24 l4 4 M42 52 l4 4 M14 56 l4-4 M42 28 l4-4"/><circle cx="30" cy="40" r="4"/><path d="M58 30 q8 -2 12 6 q-4 10 -14 6 M54 48 q10 2 12 10" stroke="var(--ink)" fill="var(--ink-soft)"/></symbol>
+    <symbol id="d-chain" viewBox="0 0 80 80"><rect x="6" y="32" width="24" height="14" rx="7"/><rect x="50" y="32" width="24" height="14" rx="7"/><path d="M30 39 h4 M46 39 h4" /><path d="M38 30 l-3 -10 M42 30 l3 -10 M40 48 v12" stroke="var(--red)"/><path d="M20 66 q20 10 40 0" stroke="var(--ink)"/></symbol>
+    <symbol id="d-pen" viewBox="0 0 80 80"><path d="M14 66 L58 22 l8 8 -44 44 -10 2z" fill="var(--ink-soft)"/><path d="M52 28 l8 8"/><path d="M10 20 c10 -10 24 6 34 -4" stroke="var(--ink)"/><path d="M40 12 l4 4 -4 4" stroke="var(--ink)"/></symbol>
+    <symbol id="d-column" viewBox="0 0 80 80"><path d="M18 70 h44 M22 64 h36 M26 64 V24 M54 64 V24 M22 24 h36 M18 18 h44"/><path d="M34 26 v38 M46 26 v38" stroke-width="1.6"/><circle cx="62" cy="8" r="5" fill="var(--hl)"/><path d="M40 8 v6" stroke="var(--ink)"/></symbol>
+    <symbol id="d-cyclearrow" viewBox="0 0 80 80"><circle cx="28" cy="46" r="18"/><path d="M42 34 l4 -6 2 7" /><path d="M48 66 L72 14 M64 16 l8 -2 2 8" stroke="var(--ink)"/><path d="M36 10 q4 -6 8 0 q-4 6 -8 0" stroke="var(--red)" fill="var(--hl)"/></symbol>
+    <symbol id="d-globe" viewBox="0 0 80 80"><circle cx="40" cy="40" r="28"/><path d="M12 40 h56 M40 12 c-14 14 -14 42 0 56 M40 12 c14 14 14 42 0 56"/><g fill="var(--ink)" stroke="none"><circle cx="24" cy="26" r="3"/><circle cx="40" cy="22" r="3"/><circle cx="56" cy="26" r="3"/><circle cx="22" cy="40" r="3"/><circle cx="40" cy="40" r="3"/><circle cx="58" cy="40" r="3"/><circle cx="24" cy="54" r="3"/><circle cx="40" cy="58" r="3"/><circle cx="56" cy="54" r="3"/></g></symbol>
+    <symbol id="d-scissors" viewBox="0 0 80 80"><circle cx="16" cy="60" r="8"/><circle cx="16" cy="28" r="8"/><path d="M22 54 L70 26 M22 34 L70 58" /><path d="M46 20 h22 M46 66 h22" stroke="var(--ink)"/><rect x="40" y="38" width="12" height="10" fill="var(--hl)" stroke="none"/></symbol>
+    <symbol id="d-house" viewBox="0 0 80 80"><path d="M10 38 L40 12 L70 38 V70 H10 Z"/><path d="M26 54 L40 42 L54 54 V70 H26 Z" fill="var(--hl)"/><circle cx="40" cy="60" r="3"/></symbol>
+    <symbol id="d-temple" viewBox="0 0 80 80"><path d="M8 70 h64 M14 64 h52"/><path d="M18 64 V30 M32 64 V22 M48 64 V26 M62 64 V40"/><path d="M12 24 L40 8 L52 15" stroke="var(--ink)" stroke-dasharray="4 4"/><circle cx="62" cy="34" r="4" fill="var(--hl)"/></symbol>
+    <symbol id="d-hero" viewBox="0 0 320 240"><path d="M20 210 h280" stroke="var(--muted)"/><path d="M40 210 V60 M280 210 V60" /><path d="M40 70 C120 118 200 118 280 70" stroke="var(--ink)" stroke-width="3.4"/><circle cx="160" cy="56" r="11"/><path d="M160 67 v28 M160 95 l-10 14 M160 95 l10 14 M132 76 L188 80" /><path d="M126 70 q-10 6 -2 14 M194 74 q10 6 2 14" stroke="var(--red)"/><rect x="18" y="38" width="44" height="22" rx="4" fill="var(--hl)"/><rect x="258" y="38" width="44" height="22" rx="4" fill="var(--hl)"/><path d="M146 30 q14 -22 28 0" stroke="var(--ink)"/><path d="M160 18 v-10 M154 12 l6 -6 6 6" stroke="var(--ink)"/></symbol>
+  </g>
+</svg>
+
+<div class="wrap">
+<nav class="toc" aria-label="Sections"><ul>
+  <li><a href="../../2026/12/doran-dialectics-study-sketchbook/" target="_top" style="color:var(--red)">← Back to the site</a></li><li><a href="#top">Top</a></li><li><a href="#map">Map</a></li><li><a href="#spine">Spine</a></li><li><a href="#props">Theses</a></li><li><a href="#chapters">Chapters</a></li><li><a href="#palace">Palace</a></li><li><a href="#foils">Foils</a></li><li><a href="#cards">Flashcards</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#gloss">Glossary</a></li><li><a href="#edition">Edition</a></li>
+</ul></nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <span class="eyebrow">Study sketchbook · Christian Anthropology</span>
+    <h1>Theology and the <span class="hl">Dialectics</span> of History</h1>
+    <span class="by">Robert M. Doran, SJ · University of Toronto Press, 1990 (repr. 2001)</span>
+    <p class="thesis">Doran wants systematic theology to become a <mark>theory of history</mark>. He finds history's inner structure in <b>three analogous dialectics</b>, of the subject, culture and community. Each is a tension of two contrary poles that must be held together by a higher principle, and the <b>scale of values</b> ranks the three against one another. His own addition to Lonergan, <mark>psychic conversion</mark>, opens the psyche to self-appropriation, and the psyche is the limitation pole in all three.</p>
+    <p class="quote">“It is time to suspect suspicion.” <span class="pg">p. 652</span></p>
+    <div class="howto">
+      <div><b>1 · Map</b>Learn the route from the situation to the reign of God.</div>
+      <div><b>2 · Grid</b>Fill in the 3×3 spine from memory.</div>
+      <div><b>3 · Recite</b>Tap the blanks in the theses until none surprise you.</div>
+      <div><b>4 · Test</b>Flashcards, then the quiz, then the open questions.</div>
+    </div>
+  </div>
+  <svg class="doodle" viewBox="0 0 320 240" role="img" aria-label="A figure balancing on a rope stretched between two posts, limitation and transcendence"><g filter="url(#wob)"><use href="#d-hero"/></g>
+    <text x="40" y="54" text-anchor="middle" font-family="Kalam,cursive" font-size="10" fill="var(--fg)">limitation</text>
+    <text x="280" y="54" text-anchor="middle" font-family="Kalam,cursive" font-size="10" fill="var(--fg)">transcend.</text>
+    <text x="160" y="140" text-anchor="middle" font-family="Kalam,cursive" font-size="15" fill="var(--ink)">integrity = holding the tension</text>
+    <text x="160" y="232" text-anchor="middle" font-family="Kalam,cursive" font-size="14" fill="var(--red)">fall either way = distortion</text>
+  </svg>
+</header>
+
+<!-- MAP -->
+<section id="map">
+  <span class="eyebrow">The book on one page</span>
+  <h2>From the situation to an alternative situation</h2>
+  <p class="lead">Read left to right. Part One sets the terms. Parts Two to Four each take one dialectic, ordered by the scale of values: the subject grounds culture, and culture grounds community. Part Five turns the same tools on interpretation itself. Scroll sideways on a phone.</p>
+  <div class="scrollx"><svg class="map" viewBox="0 0 1160 470" role="img" aria-label="Concept map of the book">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="var(--ink)"/></marker></defs>
+    <g filter="url(#wob)" fill="none" stroke="var(--fg)" stroke-width="2">
+      <rect x="14" y="170" width="170" height="130" rx="12" fill="var(--hl)"/>
+      <rect x="220" y="60" width="200" height="350" rx="12" fill="var(--card)"/>
+      <rect x="470" y="40" width="250" height="110" rx="12" fill="var(--ink-soft)"/>
+      <rect x="470" y="180" width="250" height="110" rx="12" fill="var(--ink-soft)"/>
+      <rect x="470" y="320" width="250" height="110" rx="12" fill="var(--ink-soft)"/>
+      <rect x="770" y="170" width="190" height="130" rx="12" fill="var(--card)"/>
+      <rect x="990" y="150" width="160" height="170" rx="12" fill="var(--hl)"/>
+    </g>
+    <g stroke="var(--ink)" stroke-width="2.2" fill="none" marker-end="url(#ah)">
+      <path d="M184 235 H216"/><path d="M420 120 C445 120 445 95 466 95"/><path d="M420 235 H466"/><path d="M420 350 C445 350 445 375 466 375"/>
+      <path d="M720 95 C745 95 745 210 766 215"/><path d="M720 235 H766"/><path d="M720 375 C745 375 745 260 766 255"/><path d="M960 235 H986"/>
+    </g>
+    <g stroke="var(--red)" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#ah)">
+      <path d="M595 150 V176"/><path d="M595 290 V316"/>
+    </g>
+    <text x="600" y="168" font-size="12" fill="var(--red)">grounds</text><text x="600" y="308" font-size="12" fill="var(--red)">grounds</text>
+    <text x="28" y="196" font-size="19" font-weight="700">The situation</text>
+    <text x="28" y="218" font-size="14">global distortion,</text><text x="28" y="236" font-size="14">competing imperialisms,</text><text x="28" y="254" font-size="14">nihilism; situation as</text><text x="28" y="272" font-size="14">a source of theology</text>
+    <text x="28" y="292" class="small">Intro · pp. 3–16</text>
+    <text x="234" y="86" font-size="19" font-weight="700">Part One · basic terms</text>
+    <text x="234" y="116" font-size="15">1 Lonergan's subject</text><text x="248" y="134" class="small">pp. 19–41</text>
+    <text x="234" y="162" font-size="15">2 Psychic conversion</text><text x="248" y="180" class="small">pp. 42–63</text>
+    <text x="234" y="208" font-size="15">3 Dialectic: contraries</text><text x="248" y="226" font-size="15">vs contradictories</text><text x="248" y="244" class="small">pp. 64–92</text>
+    <text x="234" y="272" font-size="15">4 Integral scale of values</text><text x="248" y="290" class="small">pp. 93–107</text>
+    <text x="234" y="318" font-size="15">5 Community of the</text><text x="248" y="336" font-size="15">servant of God</text><text x="248" y="354" class="small">pp. 108–35</text>
+    <text x="234" y="392" font-size="13" fill="var(--ink)">analogy of dialectic + scale</text>
+    <text x="484" y="66" font-size="18" font-weight="700">Part Two · personal value</text>
+    <text x="484" y="90" font-size="14">dialectic of the SUBJECT</text><text x="484" y="110" font-size="14">neural demands ⇄ censorship</text><text x="484" y="130" font-size="14">held by charity · Freud, Jung</text><text x="640" y="66" class="small">chs 6–10</text>
+    <text x="484" y="206" font-size="18" font-weight="700">Part Four · cultural value</text>
+    <text x="484" y="230" font-size="14">dialectic of CULTURE</text><text x="484" y="250" font-size="14">cosmological ⇄ anthropological</text><text x="484" y="270" font-size="14">held by soteriological meaning</text><text x="640" y="206" class="small">chs 15–17</text>
+    <text x="484" y="346" font-size="18" font-weight="700">Part Three · social value</text>
+    <text x="484" y="370" font-size="14">dialectic of COMMUNITY</text><text x="484" y="390" font-size="14">intersubjectivity ⇄ practicality</text><text x="484" y="410" font-size="14">held by culture · Marx</text><text x="640" y="346" class="small">chs 11–14</text>
+    <text x="784" y="196" font-size="18" font-weight="700">Part Five</text>
+    <text x="784" y="220" font-size="14">hermeneutics, ontology</text><text x="784" y="238" font-size="14">of meaning, psychic</text><text x="784" y="256" font-size="14">conversion as upper blade</text><text x="784" y="288" class="small">chs 18–20 · pp. 561–680</text>
+    <text x="1004" y="178" font-size="18" font-weight="700">The goal</text>
+    <text x="1004" y="202" font-size="14">general categories for</text><text x="1004" y="220" font-size="14">systematics as a theory</text><text x="1004" y="238" font-size="14">of history → church as</text><text x="1004" y="256" font-size="14">catalyst of a world-</text><text x="1004" y="274" font-size="14">cultural alternative</text><text x="1004" y="306" class="small">p. 680</text>
+  </svg></div>
+</section>
+
+<!-- SPINE -->
+<section id="spine">
+  <span class="eyebrow">The spine</span>
+  <h2>Three dialectics on one scale</h2>
+  <p class="lead">Every row has the same shape: two <span class="ink"><b>contrary poles</b></span> you hold together, one <span class="syn">higher synthesis</span> that makes holding them possible, and a <span class="redp"><b>contradictory choice</b></span> about that synthesis. Rows are stacked in the order of the scale of values (pp. 94–97, 144–49).</p>
+  <div class="scrollx" style="padding:0"><table class="spine">
+    <thead><tr><th>Level of value</th><th>Limitation pole</th><th>Transcendence pole</th><th>Higher synthesis</th><th>Tipped toward limitation</th><th>Tipped toward transcendence</th><th>Who named the limit</th></tr></thead>
+    <tbody>
+      <tr class="cap"><th>Religious</th><td colspan="6">Grace: God's love poured out. It conditions personal integrity from above and is the source of every higher synthesis below (pp. 90, 147).</td></tr>
+      <tr><th>Personal · <span class="ink">Subject</span></th><td><span class="pole">neural demand functions</span> (psyche) <span class="pg">p.145</span></td><td><span class="pole">censorship</span> of dramatically patterned intelligence and imagination</td><td><span class="syn">charity, universal willingness</span> <span class="pg">pp.146, 186</span></td><td class="dist">depression, too little possibility; neurosis</td><td class="dist">repressive censor, willfulness; schizophrenic inflation</td><td>Freud <span class="pg">p.652</span></td></tr>
+      <tr><th>Cultural · <span class="ink">Culture</span></th><td><span class="pole">cosmological meaning</span>: cosmos → society → person</td><td><span class="pole">anthropological meaning</span>: transcendent measure → person → society</td><td><span class="syn">soteriological meaning</span> <span class="pg">pp.147, 502</span></td><td class="dist">myth, magic, fatalism; easy prey to empire</td><td class="dist">mechanomorphic instrumentalism, hubris, ecological crisis</td><td>Nietzsche <span class="pg">p.652</span></td></tr>
+      <tr><th>Social · <span class="ink">Community</span></th><td><span class="pole">spontaneous intersubjectivity</span></td><td><span class="pole">practical intelligence</span>: technology, economy, polity</td><td><span class="syn">authentic culture</span>, everyday and reflexive <span class="pg">pp.364–69</span></td><td class="dist">group bias; the shorter cycle</td><td class="dist">general bias; the longer cycle, imperialism</td><td>Marx, who misplaced it <span class="pg">p.652</span></td></tr>
+      <tr class="cap"><th>Vital</th><td colspan="6">Health, food, shelter for the whole community. A just social order conditions their fair distribution; their maldistribution sets the problem for every level above (pp. 96, 422).</td></tr>
+    </tbody>
+  </table></div>
+  <div class="cards3">
+    <div><span class="eyebrow">Mnemonic</span><p class="big-mn"><span class="ink">Hold both poles</span>, <span class="redp">choose the higher hand.</span></p><p>Contraries are kept together (both/and). The one real either/or is about the third principle that keeps them together: love or bias, authentic culture or its collapse, salvation or a one-sided myth.</p><p class="mono">Scale, bottom up: <b>V</b>ery <b>S</b>ensible <b>C</b>ommunities <b>P</b>ractice <b>R</b>everence</p></div>
+    <div><span class="eyebrow">Three questions for any situation</span><ol class="tight"><li>Which two contrary poles are in play here?</li><li>What higher synthesis is supposed to hold them, and is it there?</li><li>Which way is the tension tipping, and which level below sets the problem?</li></ol><p class="pg">Use them on a text, a parish, a policy, a dream.</p></div>
+    <div><span class="eyebrow">Exam definition</span><p>For Doran, history is a network of three <b>analogous dialectics of contraries</b>: of the subject, of culture and of community. Each is integral only through a <b>higher synthesis</b> (charity, soteriological meaning, authentic culture). The <b>scale of values</b> relates them: grace grounds the person, the person grounds culture, culture grounds community, and the higher levels heal from above while the lower levels set problems from below.</p></div>
+  </div>
+</section>
+
+<!-- PROPOSITIONS -->
+<section id="props">
+  <span class="eyebrow">Recite the key propositions</span>
+  <h2>Sixteen theses, in Doran's order</h2>
+  <p class="lead">Paraphrased for memorizing. Tap a blank to reveal it; tap again to hide it.</p>
+  <div class="btnrow"><button class="b" id="hideAll" type="button">Hide all</button><button class="b" id="showAll" type="button">Reveal all</button></div>
+  <div class="props" id="propList"></div>
+</section>
+
+<!-- CHAPTERS -->
+<section id="chapters">
+  <span class="eyebrow">Chapter sketchnotes</span>
+  <h2>Twenty-one cards, one per chapter</h2>
+  <p class="lead">Each card gives the claim, the steps of the argument, key terms, and a red-pencil recall hook. Page numbers are the printed pages.</p>
+  <div id="chapterParts" style="display:flex;flex-direction:column;gap:28px"></div>
+</section>
+
+<!-- PALACE -->
+<section id="palace">
+  <span class="eyebrow">Memory palace</span>
+  <h2>A house climbed from the cellar to a temple on the roof</h2>
+  <p class="lead">Doran's whole method runs from below upward, and is healed from above. So walk the book as a house: in through the front gate, up one floor per Part, and out onto a roof where a temple is still being built. One room per chapter, one vivid image per room. Start at the gate at the bottom and climb.</p>
+  <div class="floors" id="floors"></div>
+</section>
+
+<!-- FOILS -->
+<section id="foils">
+  <span class="eyebrow">Opponents and foils</span>
+  <h2>Who Doran argues with, and how he answers</h2>
+  <p class="lead">Blue tag = mostly an ally he corrects. Red tag = a position he reverses. Grey = mixed.</p>
+  <div class="foils" id="foilGrid"></div>
+</section>
+
+<!-- FLASHCARDS -->
+<section id="cards">
+  <span class="eyebrow">Flashcards</span>
+  <h2>Flip, grade, repeat</h2>
+  <div class="fc-tools">
+    <label for="fcPart" class="mono">Part</label>
+    <select id="fcPart" class="sel"><option value="all">All parts</option><option value="I">Intro &amp; Part One</option><option value="II">Part Two · subject</option><option value="III">Part Three · community</option><option value="IV">Part Four · culture</option><option value="V">Part Five · hermeneutics</option></select>
+    <label class="chk"><input type="checkbox" id="fcMissing"> Only cards I'm missing</label>
+    <button class="b" id="fcShuffle" type="button">Shuffle</button>
+    <button class="b" id="fcReset" type="button">Reset progress</button>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="fcBar"></i></div>
+  <div class="fc-stat" id="fcStat"></div>
+  <div class="flash" id="flash" tabindex="0" role="button" aria-label="Flashcard. Press Space or click to flip.">
+    <div class="inner"><div class="face front"><span class="meta" id="fcMetaF"></span><div class="q" id="fcQ"></div><span class="meta">click or press Space to flip</span></div><div class="face back"><span class="meta" id="fcMetaB"></span><div class="a" id="fcA"></div></div></div>
+  </div>
+  <div class="btnrow"><button class="b" id="fcPrev" type="button">← Prev</button><button class="b" id="fcAgain" type="button">Again</button><button class="b solid" id="fcGot" type="button">Got it</button><button class="b" id="fcNext" type="button">Next →</button></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <span class="eyebrow">Self-quiz</span>
+  <h2>Eighteen questions, instant feedback</h2>
+  <div class="btnrow"><span class="score" id="score">Score 0 / 0</span><button class="b" id="qShuffle" type="button">Shuffle questions</button></div>
+  <div class="quiz" id="quizList"></div>
+  <h3>Open recall</h3>
+  <p class="lead">Answer aloud or on paper first, then open the model answer.</p>
+  <div id="openList" style="display:flex;flex-direction:column;gap:10px"></div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="gloss">
+  <span class="eyebrow">Glossary</span>
+  <h2>Terms of art, Latin and German</h2>
+  <div class="gl-tools"><label for="glSearch" class="mono" style="align-self:center">Find</label><input id="glSearch" class="search" type="search" placeholder="e.g. censorship, Metaxy, anagogic"></div>
+  <dl class="gloss" id="glossList"></dl>
+</section>
+
+<!-- EDITION -->
+<section id="edition">
+  <span class="eyebrow">Edition note</span>
+  <h2>What this page is based on</h2>
+  <div class="cards3">
+    <div><h3>The text</h3><p>Robert M. Doran, <i>Theology and the Dialectics of History</i> (Toronto: University of Toronto Press, 1990; reprinted 2001). English original, no translator or reviser. The PDF read here is the 2001 reprint, with printed pages 3–680 for the body, notes at 681–720 and an index from 721. Dedicated to Joseph J. Labaj, SJ.</p></div>
+    <div><h3>Doran's sigla</h3><p><b>I</b> = Lonergan, <i>Insight</i>, 1958 second edition pagination. <b>M</b> = <i>Method in Theology</i>, 1972 pagination. <b>OH</b> = Voegelin, <i>Order and History</i>. <b>FP</b> = Ricoeur, <i>Freud and Philosophy</i>. <b>LT</b> = Segundo. <b>McM</b> = McMurtry. The later Collected Works of Lonergan use different page numbers, so check before you cite from them.</p></div>
+    <div><h3>Watch the terms</h3><ul class="tight"><li><b>Psychic conversion</b> is Doran's term and is not Lonergan's <i>affective conversion</i> (pp. 59, 710 n.1).</li><li><b>Befindlichkeit</b> appears as state of being or mood; other English versions of Heidegger render it state-of-mind or disposition (p. 296).</li><li><b>Wahrnehmung</b> in Balthasar is perception, read as taking-to-be-true (p. 167).</li><li><b>Archetypal / anagogic</b> are borrowed from Northrop Frye's literary criticism, and Doran says Frye might not sanction the psychological use (p. 719 n.19).</li></ul></div>
+  </div>
+  <div class="note"><p><b>Doran's own caveats.</b> He calls his reading of dialectic the most controversial thing in the book (p. 682 n.12), and the dialectic of culture his most precarious and tentative suggestion (p. 11). He works from one interpretation of Marx, John McMurtry's, and does not enter the debate among Marx's interpreters (p. 708 n.1). In a later note he withdraws his earlier talk of a new religion in favour of a new stage of meaning (p. 713 n.2). The book was finished before 1989, so its picture of Soviet socialism against multinational capitalism is a Cold War snapshot. He also flags that the spatial language of levels may need replacing after feminist critiques (p. 685 n.24).</p><p><b>About these notes.</b> Every summary, card and quiz item here is paraphrase. The single quotation in the header is under fifteen words. Page numbers are the printed pages of the 1990/2001 edition.</p></div>
+</section>
+<footer>Study notes made from a full reading of the book. Progress on the flashcards is kept only in this browser.</footer>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+/* ---------- propositions ---------- */
+const PROPS=[
+ ["Situations are constituted by [meaning], so changing constitutive meaning is in the long run the most effective form of [praxis].","p. 4"],
+ ["The crucial task of systematic theology now is to become a theological [theory of history], and this book derives its [categories].","p. 5"],
+ ["Psychic conversion transforms the psychic component of the [censorship] from a [repressive] to a [constructive] agency.","pp. 59–60, 63"],
+ ["[Contraries] can be reconciled in a higher synthesis; [contradictories] exclude one another and call for a choice.","pp. 10, 71"],
+ ["The duality of [knowing] must be broken, while the duality of [consciousness] (psyche and spirit) must be kept and strengthened.","pp. 77–81"],
+ ["History is a network of three analogous dialectics: of the [subject], of [culture] and of [community].","pp. 144–45"],
+ ["Each dialectic is integral only through a third principle: [charity] for the subject, [soteriological meaning] for culture, [authentic culture] for community.","pp. 146–47"],
+ ["In the scale of values the higher levels [condition] the lower, and problems at the lower levels set the [proportions] the higher must meet.","pp. 95–97"],
+ ["Politics belongs to the [infrastructure], where it should mediate everyday culture to the economy, not to the [superstructure].","pp. 101–102"],
+ ["Fidelity to the integral scale of values is, in theological terms, fidelity to the [law of the cross], the pattern of the [suffering servant].","p. 113"],
+ ["Integrity in the subject is a gift: in the realm of integrity nobody is a [self-starter], and grace is the communication of [universal willingness].","pp. 186, 198"],
+ ["Disordered complexes are [victims] of history; they are healed neither by repression nor by moral renunciation but by [compassion].","pp. 232, 239"],
+ ["The basic social dialectic lies between [intersubjectivity] and [practicality], not between forces and relations of production.","pp. 359, 390"],
+ ["Group bias drives the [shorter] cycle of decline; [general bias] drives the longer cycle.","pp. 371, 391"],
+ ["Tradition and situation are [sources] of theology, not its [foundations]; so systematics is not a method of correlation.","p. 453"],
+ ["Intellectual conversion appropriates the [transcendence] pole of each dialectic; psychic conversion appropriates the [limitation] pole.","p. 649"]
+];
+function renderProps(){
+  const box=$("#propList");box.innerHTML="";
+  PROPS.forEach(([t,pg])=>{
+    const d=document.createElement("div");d.className="prop";
+    d.innerHTML=t.replace(/\[([^\]]+)\]/g,(m,w)=>`<button type="button" class="blank hidden" aria-label="hidden word, tap to reveal" data-w="${w}"></button>`)+` <span class="pg">${pg}</span>`;
+    box.appendChild(d);
+  });
+  box.querySelectorAll(".blank").forEach(b=>b.addEventListener("click",()=>toggle(b)));
+}
+function toggle(b,force){const hide=force===undefined?!b.classList.contains("hidden"):force;b.classList.toggle("hidden",hide);b.textContent=hide?"":b.dataset.w;b.setAttribute("aria-label",hide?"hidden word, tap to reveal":b.dataset.w)}
+renderProps();
+$("#hideAll").onclick=()=>document.querySelectorAll(".blank").forEach(b=>toggle(b,true));
+$("#showAll").onclick=()=>document.querySelectorAll(".blank").forEach(b=>toggle(b,false));
+
+/* ---------- chapters ---------- */
+const PARTS=[
+ ["Introduction","pp. 3–16"],["Part One · Basic terms and relations","pp. 17–135"],["Part Two · Personal values and the dialectic of the subject","pp. 137–352"],["Part Three · Social values and the dialectic of community","pp. 353–470"],["Part Four · Cultural values and the dialectic of culture","pp. 471–558"],["Part Five · Hermeneutics and the ontology of meaning","pp. 559–680"]
+];
+const CH=[
+ [0,"Intro","Introduction","3–16","arrowbox","Theology must treat the situation it addresses as a source, and derive categories that make systematics a theory of history.",["We live in a new age of theology; nihilism, once a threat, now dominates the situation (pp. 3–5).","The postmodern option: deconstructive normlessness, a return to classicism, or norms of genuineness that respect historicity. Doran takes the third (pp. 5–6).","The book is foundations, not yet systematics: it supplies the heuristic structure of a theory of history (p. 7).","Seven complements to Lonergan: the situation as source, psychic conversion, dialectic, scale of values, dialectic of culture, ontology of meaning, praxis (pp. 8–12).","Method in Theology's last chapter (communications) already makes the situation a second source, through dialectic as social criticism (pp. 12–16)."],["situation","constitutive meaning","postmodern option","foundations"],"Two situations: the one theology addresses and the one it evokes."],
+ [1,"1","Bernard Lonergan's Notion of the Subject","19–41","ladder","Lonergan's position on the subject, in four stages, is the foundation every later category must answer to.",["Stage 1, knowing: self-affirmation of the knower as experience, understanding and judgment (Insight ch. 11) (pp. 20–26).","Stage 2, existential agency: a fourth level of questions for deliberation; feelings apprehend values; the scale vital, social, cultural, personal, religious (pp. 26–30).","Stage 3, love: being-in-love as a fifth level that sublates the rest (pp. 30–31).","Stage 4, two vectors: creating from below upward, healing from above downward; each needs the other (pp. 31–33).","Bias (dramatic, individual, group, general) and conversion (religious, moral, intellectual) cut across all four (pp. 33–37).","Freire's pedagogy shows that claiming one's own insight is already liberation, and that the healing vector must release the creative one (pp. 37–41)."],["self-affirmation","five levels","two vectors","four biases","drifters"],"A ladder with an up-escalator and a down-escalator."],
+ [1,"2","The Notion of Psychic Conversion","42–63","door","Psychic conversion is the change of the psychic part of the censorship from repressive to constructive, and it complements Lonergan's three conversions.",["Interpret the psyche in the light of intentionality, not the other way round (p. 44).","Consciousness is twofold: the sensitive psyche and intentional spirit, distinct but not separate (pp. 46–47).","The psyche has a vertical finality to share in the life of the spirit; pneumopathology runs deeper than psychopathology (pp. 47–48).","Affective integrity is a creative tension between organic and spiritual; concupiscence is displacement either way (pp. 49–55).","Feelings link values and symbols, so dreams speak of existential orientation (pp. 55–59).","Definition: psychic conversion acts on the first level, as moral conversion acts on the fourth and intellectual on the second and third (pp. 59–63)."],["censorship","psyche / spirit","vertical finality","affective self-transcendence"],"A door-guard who starts letting the right pictures in."],
+ [1,"3","The Notion of Dialectic","64–92","rope","Lonergan's one notion of dialectic has two realizations: a dialectic of contraries to be held, and a dialectic of contradictories to be decided.",["In Insight dialectic is the heuristic for data beyond a single consciousness, as the differential equation is for physics (pp. 65–68).","Consciousness differs from knowledge; that difference controls the complexity of dialectic (pp. 68–69).","The pure form: a concrete unfolding of linked but opposed principles, modified cumulatively (pp. 69–71).","The basic dialectic of the subject: neural demands against the censorship; the derived dialectic is psyche against spirit (pp. 71–77).","Break the duality of knowing; keep the duality of consciousness. Empiricism and idealism both break that unity (pp. 77–82).","Applications: genuineness, discernment (consolation as equilibrium), the scale of values, systematics (pp. 82–92)."],["contraries","contradictories","law of genuineness","analogy of dialectic"],"Blue rope you hold, red switch you flip."],
+ [1,"4","The Integral Scale of Values","93–107","stack","The scale of values, read as relations from above and below, is the key to the structure of society and to the relations among the three dialectics.",["Five levels, each carrying us to a greater self-transcendence (p. 94).","Social, cultural and personal levels are themselves dialectics of contraries (p. 95).","Society: infrastructure (vital, social, everyday cultural values) and superstructure (reflexive culture) (p. 95).","From above, each level conditions the one below; from below, breakdowns set the problems and their proportions (pp. 95–97).","Politics belongs to the infrastructure; when it slips into the superstructure it usurps culture (pp. 101–103).","Technology answers recurrent desires, economy answers technology, polity answers the tension with intersubjectivity (pp. 103–105)."],["infrastructure","superstructure","cosmopolis","use values"],"A five-layer cake: grace on top, bread at the bottom."],
+ [1,"5","The Community of the Servant of God","108–35","servant","The one constant in all authentic ministry is participation in the law of the cross, the pattern of the Deutero-Isaian servant.",["The church's catalytic agency lies in sharing the paschal mystery, not in power (pp. 108–12).","Fidelity to the integral scale equals fidelity to the law of the cross (p. 113).","Two forms of suffering (John Dunne): the private night is not redemptive; the night of compassion and forgiveness is (p. 114).","Special categories are integrated with general ones, not merely correlated (pp. 115–19).","The servant is servant of God more than servant of the world (against Dulles) (pp. 119–23).","Voegelin's reading of Isaiah, Jeremiah and Deutero-Isaiah: Israel's exodus from itself (pp. 127–35)."],["law of the cross","imperialism","incarnational sacrament","mystery / myth"],"A basin and towel under a cross."],
+ [2,"6","Theological Foundations and Psychic Self-appropriation","139–76","eyestar","Psychic conversion belongs in theological foundations: it opens self-appropriation in the realm of the beautiful.",["Foundations are twofold: interiorly differentiated consciousness (general categories) and religiously differentiated consciousness (special categories) (p. 140).","The analogy of dialectic stated in full, with its five marks (pp. 144–47).","The subject grounds culture and culture grounds community (pp. 147–49).","Postmodernity: choose between self-appropriation of the subject and its dissolution; Kojève's end of history (pp. 153–58).","Love and seeing precede the word; Balthasar's aesthetics needs a transcendental grounding (pp. 161–69).","Culture is a function of differentiations and conversions; the healing vector answers bias (pp. 169–76)."],["foundations","masters of suspicion","the beautiful","soteriological differentiation"],"An eye that sees the light before it hears the word."],
+ [2,"7","The Dialectic of the Subject","177–210","loopkey","The subject's dialectic stays integral only through universal willingness, a gift that breaks the vicious circle of moral impotence.",["Neural demands against the censorship; the censorship can be constructive or repressive (pp. 179–85).","General bias is rooted in intelligence; group, individual and dramatic bias increasingly in the psyche (pp. 182–84).","Three approximations in Insight to universal willingness: genetic method, the unity of the person, mystery and myth (pp. 186–95).","Moral impotence: how can one be persuaded who is not yet open to persuasion? (pp. 196–98).","Grace communicates willingness; its form is the law of the cross (pp. 198–206).","Existential consciousness and terminal values: Marx omits them (pp. 206–10)."],["universal willingness","moral impotence","cosmopolis","terminal values"],"A key slid under a door locked from inside."],
+ [2,"8","The Psyche and Integral Interiority","211–53","heartknot","Affective blockages are a third source of moral impotence, and they yield only to a healing love that meets the psyche at its depth.",["Repression today is of the question of direction, not of sex, death or Being (pp. 213–18).","The creative vector through five levels; each brings a further self-transcendence (pp. 221–26).","Jung's complexes, transposed: energy that aids or blocks the operations (pp. 226–31).","Complexes are victims; biases ranked from dramatic (most psychic) to general (most pneumopathological) (pp. 231–39).","Compassion is the right posture, yet compassion is what the disorder makes impossible (pp. 239–42).","The healing vector: love beyond human capacity, mediated by one who has been through the two nights (pp. 242–53)."],["complex","victimization","pneumotherapy","healing vector"],"A knotted heart being held, not scolded."],
+ [2,"9","Reorienting Depth Psychology","254–94","moon","Depth psychology becomes a psychology of orientations once dreams are read as dawn, in relation to the fourth level of consciousness.",["The key insight: the psyche is tied to existential consciousness through feelings, values and symbols (pp. 258–63).","Second immediacy; Freud's primary and secondary process reconstructed (pp. 263–66).","Dreams compensate or complement; dream interpretation is the privileged path to psychic conversion (pp. 266–70).","Three kinds of transpersonal symbol: personal, archetypal, anagogic (pp. 270–76).","The spirit is known, not a noumenon; the self is operator as well as integrator (pp. 276–81).","Symbols have five aspects, the last sacramental: a dream about healing heals (pp. 286–88)."],["second immediacy","anagogic","integrator / operator","psychology of orientations"],"A moon setting at sunrise: the dream as dawn."],
+ [2,"10","A Clarification by Contrast","295–352","mandala","Jung's psychology can complement Lonergan, but only after good and evil are taken out of the list of opposites to be reconciled.",["Dialectic of culture: cosmological against anthropological; Heidegger's Befindlichkeit and Verstehen (pp. 295–98).","Ricoeur's dialectic with Freud is strengthened by Jung's teleology; dreams are not merely sedimented (pp. 298–304).","Six topics on Jung: complexes, wholeness, archetypes, transcendental structure of the psyche, evil, the self (pp. 304–45).","Matter–spirit tension maps onto integrity, concupiscence, sin, moral impotence and grace (p. 331).","Doran rereads Jung's dream of the council hall and the millimetre short of bowing (pp. 347–49).","Five positive fruits of Jung for theology (pp. 349–52)."],["archetype","mandala","shadow","Answer to Job"],"A round hall with a staircase and a forehead a millimetre from the floor."],
+ [3,"11","Cosmopolis and the Dialectic of Community","355–86","city","Cosmopolis, the intellectual collaboration that keeps culture honest, is the context of a contemporary systematic theology.",["Theology as cosmopolis, under the cross (pp. 355–58).","Society has five elements: intersubjectivity, technology, economy, polity, culture (pp. 359–62).","Revolution is no guarantee; reversal needs a creative minority (pp. 362–64).","Group bias drives the shorter cycle, general bias the longer one (pp. 370–77).","Human science must be empirical, critical, dialectical and normative (pp. 377–83).","Machiavelli and the servant agree until the last sentence; thirteen conclusions (pp. 383–86)."],["longer cycle","general bias","creative minority","post-interiority"],"A telescope trained on a city."],
+ [3,"12","Infrastructure and Superstructure","387–417","gear","Marx's base and superstructure must be recast: culture is autonomous, politics is in the base, and the basic dialectic is with intersubjectivity.",["A random dialectic with Marx through McMurtry's reading (pp. 387–91).","Marx confused the minor and major principles of decline (p. 391).","History I and History II (Voegelin) (pp. 392–95).","The generalizable shape of reductionism, in Freud and in Marx (pp. 395–98).","Late capitalism: ownership units outgrow technological units; state socialism has the same shape (pp. 396–97, 412–14).","Marxism elevates facts into laws, reduces praxis to technique, and reads society only from below (pp. 409–17)."],["base / superstructure","History I / II","praxis vs technique"],"A giant gear with no hands on it."],
+ [3,"13","Theology, the Church, and Liberation","418–39","chain","The scale of values grounds liberation theology's preferential option for the poor, but social diagnosis needs a theory, not piecemeal politics.",["World-cultural humanity includes the church; the church is called to an exodus from itself (pp. 418–21).","The relations from below ground the hermeneutic privilege of the oppressed (pp. 421–24).","Segundo's hermeneutic circle and his critique of both sociologies (pp. 424–32).","Medellín, Chile 1973, base communities in Brazil (pp. 432–33).","Segundo breaks his own circle and lifts politics into the superstructure (pp. 433–37).","Cosmological cultures he dismisses must be retrieved (pp. 436–39)."],["preferential option","hermeneutic privilege","Segundo"],"A broken chain over open hands."],
+ [3,"14","Theology as Praxis","440–70","pen","Theology is praxis as conduct grounded in conversion, and it changes the world by changing constitutive meaning, not by becoming a tool.",["Psyche is the limitation pole and intentionality the transcendence pole in each dialectic (pp. 440–44).","Lonergan's two meanings of praxis (pp. 444–46).","Ten points on meaning and praxis (pp. 446–51).","Against the method of correlation: tradition and situation are sources, not foundations (pp. 451–57).","The postmodern option: Lonergan's subjectivity, classicism or nihilism (pp. 459–67).","Against Tracy's three publics: one situation, one collaborative response (pp. 469–70)."],["method of correlation","oratio recta","postmodern option"],"A pen that redraws the map it is writing on."],
+ [4,"15","Transforming the Anthropological Principle","473–99","column","Plato's anthropological principle must be transformed by the gospel and transposed to a planetary scale.",["Liberal and Marxist thought collapse the scale; classical thought neglects distributive justice (pp. 473–78).","The principle: the psyche's integrity measures society, God measures the psyche (p. 478).","Objections from Voegelin answered: the real and the good are not identical (pp. 479–84).","Eros to agape, classicism to historical mindedness, aristocracy to universalism (pp. 485–92).","Transposition from the Athenian polis to the planet (pp. 492–96).","A post-interiority common sense must emerge (pp. 497–99)."],["anthropological principle","spoudaios","historical mindedness"],"A Greek column with a cross where the capital should be."],
+ [4,"16","Theology and the Dialectic of Culture","500–26","cyclearrow","Culture is itself a dialectic of cosmological and anthropological meaning, held together only by soteriological meaning.",["Global social relations outrun the cultural values meant to order them (pp. 500–502).","The thesis in three clauses (p. 502).","The usual distortion today is anthropological meaning cut off from the cosmological (pp. 505–506).","Cyclical against linear time is really two probabilities of schemes of recurrence (pp. 510–12).","The repressed question, the partner, and why the fear of death is not the deepest fear (pp. 513–21).","Sin is refusal of the question; grace awakens it; theology must be a work of grace (pp. 521–26)."],["dialectic of culture","mechanomorphic","the partner"],"A clock face and an arrow tied by a dove."],
+ [4,"17","World-cultural Consciousness","527–58","globe","Culture is a function of differentiations and conversions, and the limit of flourishing today is fourfold conversion across nine differentiations.",["Nine differentiations: common sense, theory, science, art, scholarship, interiority, transcendence, ecological, soteriological (pp. 529–36).","Culture is a function of interacting, differently differentiated people (pp. 536–40).","A technologically superior culture may be the primitive one (pp. 539–40).","Four modes of meaning: cosmological, anthropological, soteriological, mechanomorphic (pp. 540–44).","Doran's two additions: ecological and soteriological differentiation (pp. 544–48).","Progress and decline are measured by differentiation and conversion; three divergences from classicism (pp. 548–58)."],["differentiations","conversion","mechanomorphic","world-cultural"],"A globe with nine windows lit."],
+ [5,"18","Elements of Lonergan's Hermeneutics","561–91","scissors","Insight ch. 17 still gives the base of interpretation: self-knowledge, a universal viewpoint, and levels of expression.",["Consciousness as notion of being, value and transcendent mystery (pp. 563–64).","Outer words mean inner words (Aquinas via Verbum) (pp. 564–66).","Duality of consciousness; mystery and myth as symbolic position and counterposition (pp. 566–68).","Hermeneutics is the dialectical aspect of metaphysics; the universal viewpoint (pp. 568–76).","Levels of expression; carriers, realms and stages of meaning (pp. 576–84).","Upper blade and lower blade; five canons of methodical hermeneutics (pp. 584–91)."],["universal viewpoint","upper blade","acts of meaning"],"Scissors: a heuristic blade above, documents below."],
+ [5,"19","The Ontology of Meaning","592–629","house","Insight ch. 17 is a metaphysics of meaning: an alternative to Hegel in which differentiations of the notion of being are conjugate forms.",["Why the chapter is called Metaphysics as Dialectic: it is bounded by Hegel (pp. 592–98).","Affirming the notion of being affirms the being of meaning (pp. 598–602).","Metaphysics is from the start a praxis of meaning (pp. 602–609).","Conjugate potency, form and act of meaning (pp. 609–15).","Correspondence and finality; Ikhnaton's flash and the axial period (pp. 615–27).","Good systematic theology promotes the well-being of meaning (pp. 627–29)."],["notion of being","conjugate form","stages of meaning"],"A small house inside a house: the notion of being is being's home."],
+ [5,"20","Psychic Conversion and Hermeneutics","630–80","temple","Psychic conversion is part of the upper blade of interpretation; it lets us read symbols and appropriate the limitation pole of every dialectic.",["Interpreting images determines differentiations of the psychic operator (pp. 630–33).","Psychic conversion enters every dimension of foundations (pp. 633–47).","Insight is the central event in primary process; suspicion becomes suspicion of the flight from understanding (pp. 644–47).","Masters of suspicion named the limitation poles; now suspect suspicion (pp. 647–53).","Lonergan and Jung complement each other; Zeller's dream of a temple (pp. 657–63).","Seven kinds of dream; the politics of meaning; a fourth question beyond Insight (pp. 674–80)."],["psychic operator","primary process","anagogic dreams","politics of meaning"],"Workers from every land on the pillars of an unfinished temple."]
+];
+function renderChapters(){
+  const host=$("#chapterParts");
+  PARTS.forEach((p,i)=>{
+    const wrap=document.createElement("div");wrap.style.cssText="display:flex;flex-direction:column;gap:14px";
+    wrap.innerHTML=`<div class="part-h"><h3>${p[0]}</h3><span class="pg">${p[1]}</span></div><div class="chgrid"></div>`;
+    const grid=wrap.querySelector(".chgrid");
+    CH.filter(c=>c[0]===i).forEach(c=>{
+      const el=document.createElement("article");el.className="ch";
+      el.innerHTML=`<svg class="dd" viewBox="0 0 80 80" aria-hidden="true"><g filter="url(#wob)"><use href="#d-${c[4]}"/></g></svg>
+      <span class="num">${c[1]==="Intro"?"Introduction":"Chapter "+c[1]} · <span class="pg">pp. ${c[3]}</span></span>
+      <h4>${c[2]}</h4>
+      <p class="claim">${c[5]}</p>
+      <ol>${c[6].map(s=>`<li>${s}</li>`).join("")}</ol>
+      <div class="terms">${c[7].map(t=>`<span class="chip term">${t}</span>`).join("")}</div>
+      <p class="hook">⟶ ${c[8]}</p>`;
+      grid.appendChild(el);
+    });
+    host.appendChild(wrap);
+  });
+}
+renderChapters();
+
+/* ---------- palace ---------- */
+const FLOORS=[
+ ["Roof · Part Five","the temple still being built",[["18 · The cutting table","A huge pair of scissors: the top blade is made of question marks, the bottom blade of old manuscripts. Where they meet, a scroll is cut into clean pieces."],["19 · The house within the house","A doll's house sits in the middle of the room. Its door opens onto the whole house you are standing in. Hegel peers in and finds it is not finished."],["20 · The open roof","Builders from India, China and Russia raise pillars for a temple. A dreamer works on one of them. Below, a door-guard lets the right pictures up the stairs."]]],
+ ["Third floor · Part Four","culture",[["15 · The portico","A Greek column whose capital is a small cross. Plato tries to climb toward a sun above; a hand reaches down from the sun to meet him."],["16 · The clock room","A round clock face (cosmos) and a straight arrow (history) pull against each other, tied together by a dove."],["17 · Nine windows","Nine lit windows: a kitchen, a lecture hall, a lab, an easel, an archive, a mirror, a chapel, a garden, a cross. A tech tycoon in the dark room thinks he is the advanced one."]]],
+ ["Second floor · Part Three","community",[["11 · The observatory","A telescope looks down on a city at night. The astronomer refuses a bribe and cannot be forced; the city lights slowly realign."],["12 · The workshop","A giant gear turns with no one's hands on it. A label says FORCES and RELATIONS. In the corner, two neighbours who were left out are shaking hands."],["13 · The courtyard","A base community meets under a tree. Segundo argues with a sociologist; a broken chain lies at their feet, and an old weaver is shown out the side door."],["14 · The writing desk","A pen redraws the map it is writing on. A sign by the door crosses out Correlation and writes Sources ≠ Foundations."]]],
+ ["First floor · Part Two","the subject",[["6 · The gallery","One painting glows before anyone reads its caption. Balthasar admires it; Lonergan asks how we know we see it."],["7 · The locked room","A man is locked in from the inside. He cannot reach the key. A key in gift wrap slides under the door."],["8 · The nursery","A torn teddy bear is held gently, not scolded. Two bad nannies, Repression and Acting Out, are shown the door."],["9 · The bedroom at dawn","A dream on the pillow turns into the sunrise through the window. Seven kinds of dream hang on hooks."],["10 · The round hall","A round council hall shaped like a mandala. A man kneels but stops a millimetre short of the floor. A fish-skin Bible lies open beside him."]]],
+ ["Ground floor · Part One","basic terms",[["1 · The study","A ladder with five rungs, an up-escalator painted blue and a down-escalator painted gold."],["2 · The darkroom","A door-guard sorts photographs. He used to hide the useful ones; now he hands them over."],["3 · The games room","A blue tug-of-war rope you must hold at both ends, and a red light switch you must flip one way."],["4 · The landing","A five-layer cake: bread, a council table, a library, a portrait, a dove on top."],["5 · The chapel","A basin and towel under a cross. Someone washes feet while a voice from Isaiah says he will not break a bruised reed."]]],
+ ["Front gate · Introduction","before you enter",[["Intro · The gate","Two signposts: This Situation (smoke over a world map) and That Situation (a garden). The gatekeeper says the road between them is paved with meaning."]]]
+];
+function renderPalace(){
+  const host=$("#floors");
+  host.insertAdjacentHTML("beforeend",'<div class="roof" aria-hidden="true"></div>');
+  FLOORS.forEach(f=>{
+    const el=document.createElement("div");el.className="floor";
+    el.innerHTML=`<header><span>${f[0]}</span><span class="pg">${f[1]}</span></header><div class="rooms">${f[2].map(r=>`<div class="room"><b>${r[0]}</b><span>${r[1]}</span></div>`).join("")}</div>`;
+    host.appendChild(el);
+  });
+}
+renderPalace();
+
+/* ---------- foils ---------- */
+const FOILS=[
+ ["Sigmund Freud","opp","Psychoanalysis; master of suspicion for the subject.","Primary process is sexual libido; the censor only represses; latent and manifest content are split.","Insight belongs inside primary process; the censor can be constructive; psychic conversion reorients the science.","chs 2, 8, 9, 20"],
+ ["C. G. Jung","mix","Analytical psychology; archetypes, the Self, individuation.","Wholeness is the goal; good and evil are opposites to reconcile; the spirit is unknowable in itself.","Good and evil are contradictories; add anagogic symbols; the self is operator as well as integrator; the spirit is known.","chs 8–10, 20"],
+ ["Karl Marx (via McMurtry)","opp","Base and superstructure; class struggle.","The basic dialectic is forces against relations of production; politics and culture are reflexes of the base.","The basic dialectic is intersubjectivity against practicality; politics is in the base; culture is autonomous; class war only fixes the shorter cycle.","chs 4, 11, 12, 17"],
+ ["Liberal technocracy","opp","Popper and Albert's critical rationalism; Machiavelli; Hobbes.","Expediency, instrumental reason and the fear of death organize society.","This is general bias and the collapse of the scale into its two lowest levels; cosmopolis answers it.","chs 11, 12, 15, 16"],
+ ["Nietzsche and postmodern nihilism","opp","Kojève, Descombes, Althusser, deconstruction.","The subject dissolves and history ends; madness is the path to wisdom.","The postmodern option can be decided the other way: self-appropriation of the subject and a new stage of meaning.","chs 6, 14, 15, 20"],
+ ["G. W. F. Hegel","mix","Absolute idealism.","Dialectical necessity mediates totality; the system is complete apart from matters of fact.","Lonergan offers a totality of mediation of immediacy, grounded in judgment and open to the nonsystematic.","chs 1, 9, 19"],
+ ["Martin Heidegger","mix","Being and Time; Kant and the Problem of Metaphysics.","The horizon of Being is set by the transcendental imagination and time.","The notion of being is the pure desire to know; time is within being; Einbildungskraft is the psyche's energy.","chs 10, 19, 20"],
+ ["Eric Voegelin","ally","Order and History; the anthropological principle; the Metaxy.","Mystic philosophy and attunement suffice; anagogic symbols risk metastasis; the world is as given.","Add the soteriological; the tension becomes tripolar under grace; the real and the good differ.","chs 5, 9, 15, 16"],
+ ["Leo Strauss and classical political philosophy","mix","Natural right; aristocratic culture.","Normativity and historical mindedness cannot be combined; aristocracy is the alternative to nihilism.","Historical mindedness grounded in invariant notions, and universalism grounded in grace; classical thought neglects distributive justice.","chs 14, 15, 17"],
+ ["Ernest Becker","mix","The Denial of Death.","The fear of death is the core of human experience.","The deeper anxiety is missing the direction of life; Becker plays into the hands of those who rule by fear.","chs 8, 9, 16"],
+ ["David Tracy","mix","The Analogical Imagination; three publics.","Systematics correlates interpreted tradition with interpreted situation, addressed to separate publics.","Tradition and situation are sources, not foundations; one situation, one collaborative response.","chs 6, 14"],
+ ["Juan Luis Segundo","ally","The Liberation of Theology.","Social diagnosis comes from political commitment, piece by piece; faith is freedom for provisional ideologies.","Keep the option for the poor, but give it a theory: the scale of values. Retrieve cosmological cultures.","ch 13"],
+ ["Hans Urs von Balthasar","ally","Theological aesthetics.","Revelation is seen as beauty; the turn to the subject is suspect.","Agreed on seeing before saying, but the beautiful needs a transcendental grounding, which psychic conversion provides.","chs 6, 13, 20"],
+ ["Paul Ricoeur","ally","Freud and Philosophy.","Self-knowledge comes only by a detour through cultural signs; dreams are sedimented symbols.","Dreams are prospective too; a mediation of immediacy is possible.","chs 10, 20"]
+];
+$("#foilGrid").innerHTML=FOILS.map(f=>`<article class="foil"><span class="tag ${f[1]}">${f[1]==="ally"?"ally, corrected":f[1]==="opp"?"position reversed":"mixed"}</span><h4>${f[0]}</h4><dl><dt>Who</dt><dd>${f[2]}</dd><dt>Claim</dt><dd>${f[3]}</dd><dt>Reply</dt><dd>${f[4]}</dd><dt>Where</dt><dd class="pg" style="white-space:normal">${f[5]}</dd></dl></article>`).join("");
+
+/* ---------- flashcards ---------- */
+const FC=[
+ ["I","What two situations does a contemporary systematics deal with?","The one it addresses (a globally distorted situation) and the one it evokes (an alternative approximating the reign of God).","Intro"],
+ ["I","What are the three options of the postmodern situation, and which does Doran take?","Deconstructive normlessness, a return to classicism, or norms of genuineness that respect historicity. He takes the third.","pp. 5–6"],
+ ["I","Name Lonergan's four stages of the notion of the subject.","Knowing; existential and historical agency; love; healing and creating as two vectors.","p. 20"],
+ ["I","What are the four biases?","Dramatic, individual, group and general.","p. 34"],
+ ["I","Define psychic conversion.","The transformation of the psychic component of the censorship from a repressive to a constructive agency in one's development.","pp. 59–60"],
+ ["I","Which level of consciousness does each conversion mainly affect?","Religious: the fifth; moral: the fourth; intellectual: the second and third; psychic: the first.","p. 59"],
+ ["I","Contraries vs contradictories?","Contraries are reconciled in a higher synthesis (both/and). Contradictories exclude one another (either/or).","pp. 10, 71"],
+ ["I","Which duality is broken and which is kept?","Break the duality of knowing; keep and strengthen the duality of consciousness.","pp. 77–81"],
+ ["I","Give the scale of values from the bottom up.","Vital, social, cultural, personal, religious.","p. 94"],
+ ["I","Where does politics belong, for Doran?","In the infrastructure, mediating everyday culture to economy and technology.","pp. 101–102"],
+ ["I","What is the one indispensable feature of ecclesial ministry?","Participation in the paschal mystery, the law of the cross, the pattern of the suffering servant.","pp. 110–13"],
+ ["I","What are John Dunne's two nights?","The night of private suffering, which is not redemptive, and the night of compassion and forgiveness, which is. Between them lies a day of bliss.","p. 114"],
+ ["II","State the five marks of the analogy of dialectic.","Each is a tension of limitation and transcendence; a dialectic of contraries; integral when both poles work together; distorted when one dominates; integral only through a third principle.","pp. 145–47"],
+ ["II","What are the poles of the dialectic of the subject?","Neural demand functions and the censorship of dramatically patterned intelligence and imagination.","p. 180"],
+ ["II","What is moral impotence?","The gap between the freedom one has and the freedom one would have without bias. One cannot be persuaded to openness while not yet open to persuasion.","p. 197"],
+ ["II","What heals moral impotence?","Universal willingness, given as grace; its form is the law of the cross.","pp. 198–203"],
+ ["II","Why are disordered complexes called victims?","The psyche is not morally responsible for its own disorder; it is wounded by others, by distorted dialectics, or by one's own freedom.","p. 232"],
+ ["II","Two wrong postures toward one's own darkness, and the right one?","Repression and moral renunciation (acting out). The right one is compassion that cooperates with healing.","pp. 237–39"],
+ ["II","What is second immediacy?","The return to immediacy through the mediation of self-appropriation: habits of a person of interiorly differentiated consciousness.","p. 264"],
+ ["II","Archetypal vs anagogic symbols?","Archetypal symbols imitate nature and express contrary poles; anagogic symbols express the conflict of good and evil and point to grace.","pp. 271–73"],
+ ["II","Why does Doran say dreams are sacramental?","A symbol gives what it signifies: a dream about healing is itself healing.","p. 288"],
+ ["II","Where does Jung go wrong on evil?","He treats good and evil as contraries to be reconciled in the Self, instead of contradictories that qualify how the contraries are handled.","pp. 334, 345–49"],
+ ["III","What are the five elements of society?","Intersubjective spontaneity, technology, the economy, the polity, culture.","p. 361"],
+ ["III","Shorter cycle vs longer cycle?","The shorter cycle comes from group bias and swings between groups; the longer cycle comes from general bias and lowers every synthesis.","p. 371"],
+ ["III","What is cosmopolis?","A transformation of intelligence that takes responsibility for the integrity of culture, above class and state.","pp. 364–65"],
+ ["III","What did Marx fail to anticipate about capitalism?","That ownership units would outgrow technological units, the structure of economic imperialism.","pp. 396–97"],
+ ["III","Three ways Marxist analysis promotes general bias?","It makes facts into laws, turns praxis into technique, and reads society only from below.","p. 410"],
+ ["III","What is Doran's radical objection to the method of correlation?","Tradition and situation are sources of theology, not its foundations; the foundation is the converted subject.","p. 453"],
+ ["IV","State the Platonic anthropological principle.","The psyche and society are manifolds of each other; the psyche's integrity measures society, and God measures the psyche.","p. 478"],
+ ["IV","Three transformations of the anthropological principle?","From eros to agape, from classicism to historical mindedness, from aristocracy to universalism.","p. 485"],
+ ["IV","The thesis of the dialectic of culture?","Cosmological and anthropological meaning form its poles; soteriological meaning is the condition of its integrity; theology mediates it.","p. 502"],
+ ["IV","Which distortion of culture dominates today?","Anthropological meaning severed from cosmological meaning: mechanomorphic instrumentalism.","pp. 505–506"],
+ ["IV","Name the nine differentiations of consciousness.","Common sense, theory, modern science, art, scholarship, interiority, transcendence, ecological, soteriological.","p. 531"],
+ ["V","What is the universal viewpoint?","A potential totality of genetically and dialectically ordered viewpoints, grounded in adequate self-knowledge.","p. 570"],
+ ["V","Why is Insight ch. 17 called Metaphysics as Dialectic?","It is a metaphysics of meaning, an alternative to Hegel, explaining contrary opinions as differentiations of the notion of being.","pp. 592–94"],
+ ["V","What does each kind of conversion appropriate in the dialectics?","Intellectual conversion: the transcendence pole. Psychic conversion: the limitation pole.","p. 649"],
+ ["V","What fourth question goes beyond Insight's three?","Having answered what knowing is and what it knows, what am I now responsible for doing with that knowledge? Its answer is the reorientation of science, common sense and culture.","p. 680"]
+];
+const PL={I:"Intro / Part One",II:"Part Two",III:"Part Three",IV:"Part Four",V:"Part Five"};
+let known=new Set(store("dd_known")||[]);let order=FC.map((_,i)=>i);let deck=[];let pos=0;
+function buildDeck(){const p=$("#fcPart").value,m=$("#fcMissing").checked;deck=order.filter(i=>(p==="all"||FC[i][0]===p)&&(!m||!known.has(i)));if(pos>=deck.length)pos=0;showCard()}
+function showCard(){const f=$("#flash");f.classList.remove("flipped");
+  const total=FC.filter((c,i)=>$("#fcPart").value==="all"||c[0]===$("#fcPart").value).length;
+  const got=FC.filter((c,i)=>($("#fcPart").value==="all"||c[0]===$("#fcPart").value)&&known.has(i)).length;
+  $("#fcBar").style.width=(total?got/total*100:0)+"%";
+  $("#fcStat").textContent=`${got} of ${total} marked known · ${deck.length?("card "+(pos+1)+" of "+deck.length):"no cards left in this filter"}`;
+  if(!deck.length){$("#fcQ").textContent="All done for this filter.";$("#fcA").textContent="Untick “Only cards I'm missing” or reset progress to study again.";$("#fcMetaF").textContent="";$("#fcMetaB").textContent="";return}
+  const c=FC[deck[pos]];$("#fcQ").textContent=c[1];$("#fcA").textContent=c[2];$("#fcMetaF").textContent=PL[c[0]];$("#fcMetaB").textContent=PL[c[0]]+" · "+c[3]+(known.has(deck[pos])?" · known":"");}
+function flip(){$("#flash").classList.toggle("flipped")}
+$("#flash").addEventListener("click",flip);
+$("#flash").addEventListener("keydown",e=>{if(e.code==="Space"||e.key===" "||e.key==="Enter"){e.preventDefault();flip()}else if(e.key==="ArrowRight"){next()}else if(e.key==="ArrowLeft"){prev()}});
+function next(){if(deck.length){pos=(pos+1)%deck.length;showCard()}}
+function prev(){if(deck.length){pos=(pos-1+deck.length)%deck.length;showCard()}}
+$("#fcNext").onclick=next;$("#fcPrev").onclick=prev;
+$("#fcGot").onclick=()=>{if(!deck.length)return;known.add(deck[pos]);store("dd_known",[...known]);if($("#fcMissing").checked){buildDeck()}else next()};
+$("#fcAgain").onclick=()=>{if(!deck.length)return;known.delete(deck[pos]);store("dd_known",[...known]);next()};
+$("#fcShuffle").onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}pos=0;buildDeck()};
+$("#fcReset").onclick=()=>{known=new Set();store("dd_known",[]);pos=0;buildDeck()};
+$("#fcPart").onchange=()=>{pos=0;buildDeck()};$("#fcMissing").onchange=()=>{pos=0;buildDeck()};
+buildDeck();
+
+/* ---------- quiz ---------- */
+const QZ=[
+ ["Psychic conversion, as Doran defines it, is the transformation of…",["the affective life into love of God","the psychic component of the censorship from repressive to constructive","the unconscious into ego consciousness","Lonergan's intellectual conversion into a therapy"],1,"pp. 59–60, 63: it acts on the censorship over images and affects. It is distinct from Lonergan's affective conversion."],
+ ["Which pair is a dialectic of contradictories?",["neural demands and the censorship","intersubjectivity and practical intelligence","authenticity and inauthenticity","cosmological and anthropological meaning"],2,"The other three are contraries to be held together. Authenticity and inauthenticity call for a choice (p. 71)."],
+ ["What holds the dialectic of community together?",["the market","the state","authentic cultural values","class consciousness"],2,"Culture, everyday and reflexive, is the higher synthesis of intersubjectivity and practicality (pp. 364–69)."],
+ ["What holds the dialectic of culture together?",["philosophy","soteriological constitutive meaning","modern science","political consensus"],1,"Soteriological meaning, mediated by theology, keeps cosmological and anthropological meaning in tension (pp. 147, 502)."],
+ ["In the scale of values, relations from below upward mean that…",["lower values are more important","problems at lower levels set the questions and proportions for higher developments","grace depends on social order","culture determines vital values directly"],1,"From above the higher conditions the lower; from below, breakdowns pose the problems higher levels must meet (pp. 95–97)."],
+ ["Where does Doran place politics?",["in the superstructure, with ideology","in the infrastructure","outside society altogether","in the religious level"],1,"Against Marx, the polity belongs to the infrastructure and should mediate culture to economy and technology (pp. 101–102)."],
+ ["The longer cycle of decline is driven by…",["group bias","individual bias","general bias","dramatic bias"],2,"General bias, the neglect of long-range and theoretical questions by common sense (pp. 371–76)."],
+ ["Which master of suspicion names the limitation pole of the dialectic of culture?",["Freud","Marx","Nietzsche","Heidegger"],2,"Freud names neural demands (subject), Marx misplaces the social pole, Nietzsche names cosmological meaning (p. 652)."],
+ ["Doran adds which two differentiations of consciousness to Lonergan's list?",["art and scholarship","ecological and soteriological","theory and interiority","common sense and transcendence"],1,"Lonergan had common sense, theory, art, transcendence, scholarship, interiority (pp. 544–46)."],
+ ["Anagogic symbols differ from archetypal ones because they…",["come only from dreams","express the conflict of good and evil and point to grace","imitate natural cycles","belong to the personal unconscious"],1,"Archetypal symbols imitate nature; anagogic ones point to its re-creation, e.g. Isaiah 11 (pp. 271–73)."],
+ ["Doran's reading of Jung's dream of the council hall says the dream…",["confirms the mission to write Answer to Job","was an invitation not to write Answer to Job","was purely personal","shows the mandala is final"],1,"He reads the fish skin as Ichthus and the shortfall of a millimetre as refusal (pp. 347–49)."],
+ ["What is Doran's main objection to the method of correlation?",["it ignores scripture","tradition and situation are sources, not foundations","it is too Thomist","it rejects liberation theology"],1,"The foundation is the converted, self-appropriating subject (pp. 453–56)."],
+ ["Which statement about Marxism and late capitalism matches Doran?",["they are opposites in structure","they share the same distortion toward practicality","Marxism corrects capitalism's base","capitalism is closer to the scale of values"],1,"Both displace the community dialectic toward practicality; state offices become a ruling class (pp. 412–14)."],
+ ["In Doran's critique of Segundo, the key problem is that Segundo…",["rejects the option for the poor","turns from theory to piecemeal political decision","relies on Lonergan","ignores scripture"],1,"That breaks his own hermeneutic circle and lifts politics into the superstructure (pp. 434–36)."],
+ ["The three transformations of Plato's anthropological principle are…",["eros to agape, classicism to historical mindedness, aristocracy to universalism","myth to logos, polis to empire, soul to state","Athens to Rome, Rome to Jerusalem, Jerusalem to the world","cosmos to psyche, psyche to spirit, spirit to God"],0,"p. 485, worked out on pp. 486–92."],
+ ["What lies at the core of primary process, on Doran's reconstruction?",["sexual libido","the fear of death","insight","the archetype of the Self"],2,"Insight is the central event; suspicion becomes suspicion of the flight from understanding (pp. 645–46)."],
+ ["Which conversion appropriates the limitation pole of each dialectic?",["religious","moral","intellectual","psychic"],3,"Intellectual conversion appropriates the transcendence pole; psychic conversion the limitation pole (p. 649)."],
+ ["What is the fourth question Doran adds beyond Insight's three?",["Why is there something rather than nothing?","Once I know this, what am I responsible for doing?","Who is my neighbour?","What may I hope for?"],1,"It concerns the moral responsibility of the subject in the third stage of meaning (p. 680)."]
+];
+let qOrder=QZ.map((_,i)=>i),answered={},right=0;
+function renderQuiz(){const host=$("#quizList");host.innerHTML="";answered={};right=0;updScore();
+  qOrder.forEach((qi,n)=>{const q=QZ[qi];const el=document.createElement("div");el.className="qq";
+    el.innerHTML=`<div class="stem">${n+1}. ${q[0]}</div><div class="opts">${q[1].map((o,k)=>`<button type="button" class="opt" data-k="${k}">${String.fromCharCode(65+k)}. ${o}</button>`).join("")}</div><div class="expl" hidden></div>`;
+    el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(answered[qi]!==undefined)return;const k=+b.dataset.k;answered[qi]=k;if(k===q[2])right++;
+      el.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.k===q[2])x.classList.add("right")});if(k!==q[2])b.classList.add("wrong");
+      const ex=el.querySelector(".expl");ex.hidden=false;ex.textContent=(k===q[2]?"Correct. ":"Not quite. ")+q[3];updScore()});
+    host.appendChild(el)})}
+function updScore(){$("#score").textContent=`Score ${right} / ${Object.keys(answered).length} (of ${QZ.length})`}
+$("#qShuffle").onclick=()=>{for(let i=qOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qOrder[i],qOrder[j]]=[qOrder[j],qOrder[i]]}renderQuiz()};
+renderQuiz();
+const OPEN=[
+ ["Draw the 3×3 spine from memory and explain why each dialectic needs a third principle.","Subject: neural demands and censorship, held by charity. Culture: cosmological and anthropological meaning, held by soteriological meaning. Community: intersubjectivity and practicality, held by authentic culture. Neither pole of a dialectic of contraries can keep the balance by itself; when one dominates, the other returns chaotically. The higher synthesis is what lets both be affirmed, and the only real either/or concerns whether that synthesis is accepted or refused (pp. 144–47, 368–69)."],
+ ["Explain how psychic conversion complements Lonergan without correcting him.","Lonergan's intentionality analysis already clears the space: it shows the psyche has a vertical finality toward the spirit and that the censor can be constructive. Doran adds the self-appropriation of the sensitive psyche, through feelings, symbols and dreams, as a fourth conversion. It is a defensive circle around religious, moral and intellectual conversion, and it lets one appropriate the limitation pole of every dialectic. The only correction is that intentionality analysis alone is not enough (pp. 140–43, 649, 691 n.13)."],
+ ["Why does Doran think culture, not politics or economics, is where decline must be met?","General bias is a refusal of long-range and theoretical questions. A refusal of that kind cannot be fixed at the level of technology, economics or politics, which are products of the same practical intelligence. Only culture, which asks what the drama of life is about, can hold intersubjectivity and practicality in balance. So cosmopolis aims first at the integrity of culture, and theology, as part of the superstructure, works through it (pp. 364–70, 394, 414)."],
+ ["How does the law of the cross fit into a theory of history?","Evil is partly the breakdown of the integral scale of values. Its solution must come from God, and its pattern is the suffering servant: returning good for evil, so that the social surd becomes a potential good. Fidelity to the integral scale is therefore fidelity to the law of the cross. The church catalyses an alternative situation only by embodying that pattern, not by power (pp. 113, 126, 198–206)."],
+ ["Using one dream or symbol, show the difference between an archetypal and an anagogic reading.","Take Jung's dream of the council hall. Read archetypally, the mandala-shaped hall is an image of the Self, and the dream confirms a mission to reconcile God's light and dark sides. Read anagogically, as Doran does, the fish-skin Bible signals salvation, the stair leads beyond the mandala toward the Highest Presence, and Uriah stands for innocent suffering. The dream invites surrender to grace, which Jung declines. The anagogic reading treats good and evil as contradictories and the mandala as a temporary integration (pp. 347–49)."]
+];
+$("#openList").innerHTML=OPEN.map(o=>`<details class="open"><summary>${o[0]}</summary><div>${o[1]}</div></details>`).join("");
+
+/* ---------- glossary ---------- */
+const GL=[
+ ["Analogy of dialectic","The three dialectics of subject, culture and community share one structure: two contrary poles held by a higher synthesis (chs 3, 6)."],
+ ["Anagogic symbol","A symbol that expresses the conflict of good and evil and points to grace; it gives what it signifies. Term borrowed from Northrop Frye (pp. 271–73, 675)."],
+ ["Anthropological constitutive meaning","Meaning in which a world-transcendent measure orders the person, and the person orders society. Greek philosophy is the classic case (pp. 507, 541)."],
+ ["Archetypal symbol","A transpersonal symbol taken from and imitating nature, expressing the tension of contrary poles (Jung) (pp. 270–71)."],
+ ["Ama Deum et fac quod vis","Augustine: love God and do what you will. Doran uses it for affectivity so integrated that feelings can be trusted (pp. 52, 57)."],
+ ["Befindlichkeit","Heidegger's dispositional side of being-there: mood or state of being. Doran sees it as the psyche (p. 296)."],
+ ["Censorship (constructive / repressive)","The habitual collaboration of intelligence and imagination that admits images and affects to consciousness; it either serves insight or blocks it (pp. 59–60, 180–85)."],
+ ["Complex","A unit of psychic energy (Jung), which can support or derail the operations of the spirit (pp. 228–31)."],
+ ["Conjugate form","An intelligibility known through explanatory relations; Doran uses it for intellectual habits that differentiate the notion of being (pp. 594, 611)."],
+ ["Conscientia-experientia","Consciousness as self-presence, not as perception. Opposed to conscientia-perceptio, Jung's ego-consciousness (p. 278)."],
+ ["Contraries / contradictories","Contraries are reconciled in a higher synthesis; contradictories exclude one another and require a choice (pp. 10, 71)."],
+ ["Cosmological constitutive meaning","Meaning in which the cosmos orders society and society orders the individual (pp. 507, 541)."],
+ ["Cosmopolis","Lonergan's term for an intellectual collaboration above class and state that takes responsibility for the integrity of culture (pp. 364–65)."],
+ ["Creative and healing vectors","Development from below upward (experience to decision) and from above downward (love releasing the operations) (pp. 31–33, 221–53)."],
+ ["Dramatic artistry","Making one's world, relations and self a work of art; Doran's paradigm for praxis (pp. 72, 358)."],
+ ["General bias","The bias of common sense against theory, long-range questions and ultimate issues; source of the longer cycle (pp. 34, 370–77)."],
+ ["Group bias","Bias that serves one's own group, rooted in intersubjectivity; source of the shorter cycle (pp. 34, 370)."],
+ ["Gelassenheit","Releasement (Heidegger). Doran pairs it with Lonergan's attentiveness and with contemplation (p. 672)."],
+ ["History I / History II","Voegelin: history inside a society, and the history in which societies come and go. Cosmopolis thinks on the level of History II (p. 393)."],
+ ["Infrastructure / superstructure","Infrastructure: vital, social and everyday cultural values. Superstructure: reflexive culture of science, scholarship, philosophy and theology (p. 95)."],
+ ["Integrator / operator","The self as present integration (the mandala) and as the drive to further development. The operator keeps transforming the integrator (p. 281)."],
+ ["Interiorly differentiated consciousness","Habitual, explanatory self-knowledge of one's own operations and states (pp. 44, 535)."],
+ ["Law of the cross","Lonergan's phrase: God converts evils into a greater good rather than removing them by power (p. 203)."],
+ ["Mechanomorphic","Lamb's term, used for a culture ordered by instrumental if-then relations and the will to domination (pp. 146, 542)."],
+ ["Metaxy","Voegelin's in-between of time and eternity, question and answer (pp. 150–51, 520)."],
+ ["Moral impotence","The gap between one's actual freedom and the freedom one would have without bias (p. 197)."],
+ ["Mystery / myth","Lonergan: symbolic expression of a position or of a counterposition (pp. 123–24, 568)."],
+ ["Neural demand functions","Neural processes calling for psychic representation; the limitation pole of the subject (pp. 72, 180)."],
+ ["Oratio obliqua / recta","Indirect discourse (what others said) and direct discourse (what is so), the two phases of theology (p. 447)."],
+ ["Parteilichkeit","Partisanship, here for the oppressed; the legacy of Marxism Doran keeps (p. 398)."],
+ ["Philosophia perennis","Lonergan's Latin notes found it on the distinction of the intelligible from the sensible (p. 626)."],
+ ["Pneumopathology","Sickness of the spirit (Voegelin's category), more radical than psychopathology (pp. 48, 214)."],
+ ["Post-historic","A humanity that has lost the search for direction as a question (Mumford, Kojève) (pp. 37, 515–17)."],
+ ["Post-interiority mentality","Common sense shaped by interiority, as post-systematic literature was shaped by theory (pp. 381–82, 498)."],
+ ["Primary / secondary process","Reconstructed from Freud: the lived movement of life including insight, and its objectification (p. 265)."],
+ ["Psychic conversion","See the definition card: the censor's psychic component turns from repressive to constructive (pp. 59–63)."],
+ ["Ressentiment","Scheler, via Lonergan: a lasting hostility toward values one lacks, which can distort a whole scale of values (pp. 55–56)."],
+ ["Scale of values","Vital, social, cultural, personal, religious, ranked by degree of self-transcendence (pp. 29, 94)."],
+ ["Second immediacy","A mediated return to immediacy through self-appropriation (p. 264)."],
+ ["Soteriological differentiation","Knowing that God has sought us and redeemed us; clearest in Christian revelation (pp. 534, 546)."],
+ ["Spoudaios","Aristotle's mature person, the measure of what is just (p. 475)."],
+ ["Universal viewpoint","A potential totality of genetically and dialectically ordered viewpoints, grounded in self-knowledge (p. 570)."],
+ ["Universal willingness","An antecedent openness that matches the unrestricted desire to know; given as grace (pp. 186, 197)."],
+ ["Unus mundus","Medieval term for the unity of all things in God's mind; Jung relocates it in the collective unconscious (p. 335)."],
+ ["Wahrnehmung","Balthasar's perception, read as taking to oneself something true (p. 167)."]
+];
+function renderGloss(f){f=(f||"").toLowerCase();$("#glossList").innerHTML=GL.filter(g=>!f||g[0].toLowerCase().includes(f)||g[1].toLowerCase().includes(f)).map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join("")||"<dt>No match</dt><dd>Try a shorter word.</dd>"}
+renderGloss();$("#glSearch").addEventListener("input",e=>renderGloss(e.target.value));
+
+window.__counts={chapters:document.querySelectorAll(".ch").length,quiz:QZ.length,flash:FC.length,props:PROPS.length,foils:FOILS.length,gloss:GL.length};
+})();
+</script>
+</body>
+</html>
