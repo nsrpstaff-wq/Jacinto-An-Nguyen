@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sổ tay Lai rai chén rượu giang hồ | Gia Ân</title>
+<meta name="description" content="Sổ tay học tập cho Lai rai chén rượu giang hồ, tiểu luận về Kim Dung của Huỳnh Ngọc Chiến: bản đồ, xương sống, mệnh đề, từng bài, quán ký ức, thẻ nhớ, trắc nghiệm và thuật ngữ.">
+<link rel="icon" type="image/png" href="../images/favicon-64.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Dancing+Script:wght@500;700&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one notebook page on a dot grid; a single 64rem column, sections as torn-out leaves; wide map and grid scroll inside their own boxes. */
+:root{
+  --paper:#f6f7f2; --dot:#c6cdd3; --ink:#1d2733; --muted:#5b6672;
+  --blue:#2a4f9e; --blue-soft:#dfe7f6; --hl:#fff27a; --wine:#9a2b3b; --wine-soft:#f6e3e5;
+  --leaf:#ffffff; --line:#d4d9de; --ok:#2f7a4a; --bad:#b3363f;
+  --f-hand:"Patrick Hand","Comic Sans MS",cursive;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#14181d; --dot:#2d353e; --ink:#e4e8ec; --muted:#9aa5b1;
+  --blue:#8fb0ff; --blue-soft:#1d2a45; --hl:#6b5e12; --wine:#ec8c99; --wine-soft:#3a1d22;
+  --leaf:#1b2027; --line:#323a44; --ok:#7fd19c; --bad:#f08a92; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14181d; --dot:#2d353e; --ink:#e4e8ec; --muted:#9aa5b1;
+  --blue:#8fb0ff; --blue-soft:#1d2a45; --hl:#6b5e12; --wine:#ec8c99; --wine-soft:#3a1d22;
+  --leaf:#1b2027; --line:#323a44; --ok:#7fd19c; --bad:#f08a92; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background-color:var(--paper);background-image:radial-gradient(var(--dot) 1.1px,transparent 1.2px);background-size:22px 22px;color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
+.wrap{max-width:64rem;margin:0 auto}
+h1,h2,h3,.hand{font-family:var(--f-hand);font-weight:400;text-wrap:balance;line-height:1.15}
+h2{font-size:2.1rem;margin:0 0 .25rem;color:var(--ink)}
+h3{font-size:1.45rem;margin:0}
+p{margin:.4rem 0}
+.mono,.pg{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);letter-spacing:.01em}
+mark,.mk{background:linear-gradient(transparent 38%,var(--hl) 38%,var(--hl) 88%,transparent 88%);color:inherit;padding:0 .12em}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px;border-radius:4px}
+.doodle{width:56px;height:56px;color:var(--blue);flex:none}
+.doodle .hl{fill:var(--hl)}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1.5px dashed var(--line);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:.5rem max(16px,env(safe-area-inset-left,0px));overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+nav.toc a{display:inline-block;font-family:var(--f-hand);font-size:1.1rem;text-decoration:none;color:var(--ink);padding:.15rem .6rem;border-radius:999px;margin-right:.15rem}
+nav.toc a:hover{background:var(--blue-soft);color:var(--blue)}
+
+section{margin-top:3rem}
+.leaf{background:var(--leaf);border:1.5px solid var(--line);border-radius:6px 14px 8px 12px;padding:1.4rem clamp(1rem,3vw,2rem);box-shadow:2px 3px 0 var(--line)}
+.sec-head{display:flex;align-items:flex-end;gap:.8rem;margin-bottom:1rem;flex-wrap:wrap}
+.sec-head .num{font-family:var(--f-hand);font-size:1.1rem;color:var(--wine);border:1.5px solid var(--wine);border-radius:50%;width:2.1rem;height:2.1rem;display:grid;place-items:center;flex:none}
+.sec-head .sub{color:var(--muted);font-size:.95rem;flex-basis:100%}
+
+/* hero */
+.hero{padding-top:2.2rem;display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center}
+.hero .kicker{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--wine)}
+.hero h1{font-size:clamp(2.6rem,7vw,4.4rem);margin:.2rem 0 .4rem;color:var(--ink)}
+.hero h1 .ink{color:var(--blue)}
+.hero .by{font-family:var(--f-hand);font-size:1.35rem;color:var(--muted)}
+.hero .thesis{max-width:40rem;font-size:1.06rem}
+.hero .quote{font-family:var(--f-hand);font-size:1.6rem;color:var(--wine);margin:1rem 0 .2rem}
+.hero-art{width:min(230px,40vw);height:auto;color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.chip{font-family:var(--f-hand);font-size:1.08rem;border:1.5px solid var(--blue);color:var(--blue);background:var(--leaf);border-radius:999px;padding:.15rem .8rem;transform:rotate(-.6deg)}
+.chip:nth-child(even){transform:rotate(.7deg)}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.hero-art{justify-self:start;width:150px}}
+
+/* epigraph */
+.epi{margin:2.2rem auto .6rem;max-width:46rem;text-align:center;position:relative;padding:1.2rem 1rem}
+.epi::before,.epi::after{content:"";display:block;height:2px;width:7rem;margin:0 auto;background:var(--blue);opacity:.45;border-radius:2px}
+.epi blockquote{margin:1rem 0 .6rem;font-family:"Dancing Script","Patrick Hand",cursive;font-weight:700;font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;color:var(--blue);text-wrap:balance}
+.epi cite{display:block;font-style:normal;font-family:var(--f-mono);font-size:.8rem;color:var(--muted);margin-bottom:1rem}
+
+/* map */
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px}
+.map{display:block;min-width:1500px;height:auto}
+.map text{font-family:var(--f-hand);fill:var(--ink)}
+.map .t1{font-size:17px}
+.map .t2{font-size:15px;fill:var(--muted)}
+.map .pgx{font-family:var(--f-mono);font-size:11px;fill:var(--wine)}
+.map .box{fill:var(--leaf);stroke:var(--ink);stroke-width:1.6}
+.map .box.key{fill:var(--hl)}
+.map .arr{fill:none;stroke:var(--blue);stroke-width:2}
+.map .grp{font-size:17px;fill:var(--wine)}
+.hint{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+
+/* spine grid */
+table.grid{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;font-size:.92rem}
+.grid th,.grid td{border-bottom:1.5px dashed var(--line);padding:.6rem .7rem;vertical-align:top;text-align:left}
+.grid thead th{font-family:var(--f-hand);font-weight:400;font-size:1.2rem;border-bottom:2px solid var(--ink)}
+.grid thead th.huu{color:var(--wine)} .grid thead th.vo{color:var(--blue)}
+.grid tbody th{font-family:var(--f-hand);font-weight:400;font-size:1.2rem;white-space:nowrap}
+.grid td.vo{background:var(--blue-soft)}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.2rem}
+@media (max-width:760px){.cards3{grid-template-columns:1fr}}
+.note{border:1.5px solid var(--ink);border-radius:10px 4px 12px 6px;padding:1rem;background:var(--leaf);min-width:0}
+.note h3{color:var(--wine);margin-bottom:.4rem}
+.note.big .hand{font-size:1.65rem;color:var(--blue);line-height:1.2}
+.note ol{padding-left:1.2rem;margin:.3rem 0}
+
+/* propositions */
+.tools{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 1rem}
+.btn{border:1.5px solid var(--ink);background:var(--leaf);color:var(--ink);border-radius:8px;padding:.3rem .8rem;font-size:.92rem}
+.btn:hover{background:var(--blue-soft)}
+.btn.primary{background:var(--blue);color:var(--leaf);border-color:var(--blue)}
+ol.props{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+ol.props li{counter-increment:p;display:grid;grid-template-columns:2.2rem 1fr;gap:.4rem;align-items:start}
+ol.props li::before{content:counter(p);font-family:var(--f-hand);font-size:1.3rem;color:var(--wine);text-align:center}
+.blank{border:none;border-bottom:2px solid var(--blue);background:var(--blue-soft);color:var(--blue);border-radius:3px 3px 0 0;padding:0 .3rem;font:inherit;font-weight:600;min-width:4.5rem}
+.blank.hid{color:transparent;user-select:none}
+.blank.hid::after{content:"?";color:var(--blue)}
+
+/* chapters */
+.part{margin-top:1.6rem}
+.part-title{font-family:var(--f-hand);font-size:1.5rem;color:var(--wine);border-bottom:2px solid var(--wine);display:inline-block;margin-bottom:.8rem;padding-right:1rem}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1rem}
+.ch{background:var(--leaf);border:1.5px solid var(--line);border-radius:12px 6px 10px 8px;padding:1rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.ch-top{display:flex;gap:.7rem;align-items:flex-start}
+.ch-top .doodle{width:52px;height:52px}
+.ch .no{font-family:var(--f-mono);font-size:.75rem;color:var(--wine)}
+.ch h3{font-size:1.3rem}
+.ch .claim{font-weight:600}
+.ch ol{margin:0;padding-left:1.15rem;font-size:.92rem}
+.ch ol li{margin:.15rem 0}
+.terms{display:flex;flex-wrap:wrap;gap:.3rem}
+.term{font-size:.78rem;border:1px solid var(--blue);color:var(--blue);border-radius:999px;padding:.05rem .55rem}
+.hook{font-family:var(--f-hand);font-size:1.15rem;color:var(--wine);margin-top:auto}
+
+/* palace */
+ol.palace{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));gap:.8rem}
+ol.palace li{border-left:3px solid var(--blue);padding:.3rem .8rem;background:var(--leaf);border-radius:0 8px 8px 0}
+ol.palace .room{font-family:var(--f-hand);font-size:1.2rem;color:var(--blue)}
+ol.palace .ess{font-family:var(--f-mono);font-size:.72rem;color:var(--wine)}
+
+/* foes */
+.foes{display:grid;gap:.8rem}
+.foe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:1rem;border-bottom:1.5px dashed var(--line);padding-bottom:.8rem}
+.foe:last-child{border-bottom:none}
+.foe .lbl{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.foe h3{font-size:1.25rem;color:var(--wine)}
+.foe .reply{border-left:3px solid var(--blue);padding-left:.7rem}
+@media (max-width:720px){.foe{grid-template-columns:1fr;gap:.3rem}}
+
+/* flashcards */
+.fc-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.8rem}
+.fc-bar select,.fc-bar label{font:inherit;font-size:.9rem}
+select{border:1.5px solid var(--ink);border-radius:8px;background:var(--leaf);color:var(--ink);padding:.25rem .4rem}
+.prog{height:10px;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--leaf);flex:1 1 10rem;min-width:8rem}
+.prog i{display:block;height:100%;width:0;background:var(--hl);transition:width .3s}
+.fc-stage{perspective:1200px}
+.fc{position:relative;width:100%;min-height:15rem;border:none;background:none;padding:0;text-align:left;color:inherit}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid var(--ink);border-radius:14px 6px 12px 8px;background:var(--leaf);padding:1.4rem 1.4rem 2.2rem;display:flex;flex-direction:column;justify-content:center;gap:.6rem;transition:transform .45s}
+.fc .back{transform:rotateY(180deg);background:var(--blue-soft)}
+.fc.flip .front{transform:rotateY(180deg)} .fc.flip .back{transform:rotateY(360deg)}
+.fc .q{font-family:var(--f-hand);font-size:clamp(1.4rem,3.5vw,1.9rem);line-height:1.25}
+.fc .a{font-size:1.02rem}
+.fc .meta{position:absolute;left:1.4rem;right:1.4rem;bottom:.6rem;display:flex;justify-content:space-between}
+.fc-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem;justify-content:center}
+.fc-empty{padding:2rem;text-align:center;font-family:var(--f-hand);font-size:1.4rem;color:var(--ok)}
+@media (prefers-reduced-motion:reduce){.fc .face{transition:none}}
+
+/* quiz */
+.qz{display:grid;gap:1rem}
+.qq{border:1.5px solid var(--line);border-radius:10px;padding:1rem;background:var(--leaf)}
+.qq .stem{font-weight:600;margin-bottom:.5rem}
+.qq .opts{display:grid;gap:.4rem}
+.opt{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:.45rem .7rem;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--leaf))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--leaf))}
+.qq .ex{margin-top:.5rem;font-size:.92rem;border-left:3px solid var(--blue);padding-left:.7rem}
+.score{font-family:var(--f-hand);font-size:1.5rem;color:var(--blue)}
+details.rec{border:1.5px solid var(--ink);border-radius:10px;padding:.7rem 1rem;background:var(--leaf);margin-top:.7rem}
+details.rec summary{cursor:pointer;font-weight:600}
+details.rec[open] summary{margin-bottom:.4rem}
+
+/* glossary */
+dl.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:.4rem 1.4rem;margin:0}
+dl.gl div{padding:.5rem 0;border-bottom:1.5px dashed var(--line)}
+dl.gl dt{font-family:var(--f-hand);font-size:1.25rem;color:var(--blue)}
+dl.gl dd{margin:0;font-size:.92rem}
+
+.ed ul{padding-left:1.2rem}
+.ed li{margin:.35rem 0}
+footer{margin-top:2.5rem;color:var(--muted);font-size:.85rem;text-align:center}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+</svg>
+
+<div class="wrap">
+
+<header class="hero" id="top">
+  <div>
+    <div class="kicker">Sổ tay học · Huỳnh Ngọc Chiến · NXB Văn Học 2002</div>
+    <h1>Lai rai chén rượu <span class="ink">giang hồ</span></h1>
+    <div class="by">Tiểu luận về Kim Dung — 18 bài và 2 phụ lục, 214 trang</div>
+    <p class="thesis">Huỳnh Ngọc Chiến đọc Kim Dung như đọc một nhà tư tưởng. Qua võ học, chính tà, quyền lực, tình yêu và định mệnh, sách lặp lại một ý: <mark>cái Vô</mark> (vô chiêu, vô tâm, cơ duyên) vượt trên <mark>cái Hữu</mark> (chiêu thức, lí trí, cơ tâm, nhãn hiệu chính tà). Người đọc cũng phải <b>nhập thất</b>, tức là tìm sợi chỉ xuyên suốt, thay vì chỉ <b>đăng đường</b> mà thống kê chủ đề.</p>
+    <p class="quote">“Cơ duyên vẫn thắng cơ tâm” <span class="pg">tr. 210</span></p>
+    <div class="chips" aria-label="Cách học">
+      <span class="chip">① Thuộc bảng “Ba chữ B”</span>
+      <span class="chip">② Che chữ, đọc thuộc mệnh đề</span>
+      <span class="chip">③ Dạo một vòng quán rượu ký ức</span>
+      <span class="chip">④ Lật thẻ mỗi ngày, rồi làm trắc nghiệm</span>
+    </div>
+  </div>
+  <svg class="hero-art" viewBox="0 0 220 220" aria-hidden="true">
+    <g filter="url(#wob)" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M40 120 h120 c-3 38 -27 58 -60 58 s-57 -20 -60 -58z" style="fill:var(--hl)"/>
+      <path d="M80 178 l-6 22 h52 l-6 -22"/>
+      <path d="M62 104 c-8 -12 8 -18 0 -30 M100 104 c-8 -12 8 -18 0 -30 M138 104 c-8 -12 8 -18 0 -30"/>
+      <path d="M30 40 L196 196" stroke="var(--wine)"/>
+      <path d="M22 54 l18 -18" stroke="var(--wine)"/>
+      <path d="M186 176 l14 6 -6 -14" stroke="var(--wine)"/>
+      <circle cx="176" cy="40" r="20"/><path d="M176 20 a10 10 0 0 1 0 20 a10 10 0 0 0 0 20"/>
+    </g>
+  </svg>
+</header>
+
+<figure class="epi">
+  <blockquote>“Cuộc đời chỉ là một câu chuyện do một thằng khờ kể lại, tràn ngập âm thanh và cuồng nộ mà không có một ý nghĩa gì”</blockquote>
+  <cite>Shakespeare, Macbeth, Act V, Scene V · bản dịch của tác giả, tr. 94</cite>
+</figure>
+
+<nav class="toc" aria-label="Mục lục trang">
+  <a href="../../2026/12/lai-rai-chen-ruou-giang-ho/" target="_top" style="font-weight:700">← Về trang chính</a>  <a href="#map">Bản đồ</a><a href="#spine">Xương sống</a><a href="#props">Mệnh đề</a><a href="#chapters">Từng bài</a><a href="#palace">Quán ký ức</a><a href="#foes">Đối thủ</a><a href="#cards">Thẻ nhớ</a><a href="#quiz">Trắc nghiệm</a><a href="#gloss">Thuật ngữ</a><a href="#edition">Ấn bản</a>
+</nav>
+
+<section id="map">
+  <div class="sec-head"><span class="num">1</span><h2>Cả cuốn sách trên một trang</h2><span class="sub">Đi từ trái sang phải: từ lời tựa đến bài “Kiếm đạo” ở cuối sách. Ô tô vàng là chỗ lập luận chốt lại.</span></div>
+  <div class="leaf scrollx" tabindex="0" aria-label="Bản đồ khái niệm, cuộn ngang">
+    <svg class="map" viewBox="0 0 1560 560" role="img" aria-labelledby="mapT">
+      <title id="mapT">Bản đồ khái niệm cả cuốn sách, từ lời tựa đến bài Kiếm đạo</title>
+      <g id="mapg"></g>
+    </svg>
+  </div>
+  <p class="hint">Cuộn ngang để xem hết. Các nhóm I–IV là cách chia của trang này; trong mục lục, sách không chia phần.</p>
+</section>
+
+<section id="spine">
+  <div class="sec-head"><span class="num">2</span><h2>Xương sống: Hữu và Vô</h2><span class="sub">Một bảng chứa toàn bộ lập luận. Mỗi hàng là một lĩnh vực; cột giữa là kẻ thua, cột phải là kẻ đạt, cột cuối là chỗ sách hóa giải.</span></div>
+  <div class="leaf scrollx" tabindex="0">
+    <table class="grid">
+      <thead><tr><th scope="col">Lĩnh vực</th><th scope="col" class="huu">Hữu · cơ tâm · đăng đường</th><th scope="col" class="vo">Vô · vô tâm · nhập thất</th><th scope="col">Chỗ hóa giải</th></tr></thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+  <div class="cards3">
+    <div class="note big"><h3>Câu nhớ</h3><p class="hand">Ba chữ B về Một:<br><mark>Bớt</mark> chiêu · <mark>Bỏ</mark> nhãn · <mark>Buông</mark> cơ tâm</p><p class="mono">Bớt chiêu (võ học, tr. 20–21) · Bỏ nhãn chính tà (đạo lý, tr. 38–43) · Buông cơ tâm (quyền lực, số phận, tr. 76, 162) → về cái Một (nhất dĩ quán chi, tr. 15, 189)</p></div>
+    <div class="note"><h3>Ba câu hỏi lõi</h3><ol><li>Vì sao kẻ uyên bác thua kẻ hồn nhiên? <span class="pg">tr. 15–17, 159–162</span></li><li>Chính tà có thật không, hay chỉ là nhãn hiệu? <span class="pg">tr. 36–44</span></li><li>Điều gì hóa giải tham vọng và hận thù? <span class="pg">tr. 76, 105, 169–171</span></li></ol></div>
+    <div class="note"><h3>Định nghĩa để thi</h3><p><i>Lai rai chén rượu giang hồ</i> (Huỳnh Ngọc Chiến, 2002) là tập tiểu luận đọc Kim Dung qua lăng kính triết học phương Đông (Lão, Trang, Thiền, Dịch, Khổng) và triết học hiện sinh phương Tây. Luận điểm xuyên suốt: trong thế giới Kim Dung, cái Vô vượt trên cái Hữu, và cơ duyên thắng cơ tâm.</p></div>
+  </div>
+  <p class="hint">“Ba chữ B” và bảng này là công cụ học do trang đặt ra. Các thuật ngữ trong bảng là chữ của tác giả, kèm số trang.</p>
+</section>
+
+<section id="props">
+  <div class="sec-head"><span class="num">3</span><h2>Đọc thuộc các mệnh đề chính</h2><span class="sub">Diễn đạt lại để dễ nhớ. Chạm vào ô trống để hiện chữ.</span></div>
+  <div class="leaf">
+    <div class="tools"><button class="btn" id="hideAll" type="button">Ẩn tất cả</button><button class="btn" id="showAll" type="button">Hiện tất cả</button></div>
+    <ol class="props" id="propList"></ol>
+  </div>
+</section>
+
+<section id="chapters">
+  <div class="sec-head"><span class="num">4</span><h2>Sketchnote từng bài</h2><span class="sub">Lời tựa, 18 tiểu luận và 2 phụ lục, theo thứ tự trong sách. Mỗi thẻ: luận điểm một dòng, các bước lập luận, thuật ngữ, và một “móc” gợi nhớ ⟶.</span></div>
+  <div id="chapterParts"></div>
+</section>
+
+<section id="palace">
+  <div class="sec-head"><span class="num">5</span><h2>Quán rượu ký ức</h2><span class="sub">Đi từ cổng quán vào trong rồi ra bến sông. Mỗi gian ứng với một bài, theo đúng thứ tự trong sách, và có một hình ảnh để nhớ.</span></div>
+  <div class="leaf"><ol class="palace" id="palaceList"></ol></div>
+</section>
+
+<section id="foes">
+  <div class="sec-head"><span class="num">6</span><h2>Đối thủ và đối trọng</h2><span class="sub">Những quan điểm tác giả phản bác hoặc dùng làm phông nền, và câu trả lời của ông.</span></div>
+  <div class="leaf foes" id="foeList"></div>
+</section>
+
+<section id="cards">
+  <div class="sec-head"><span class="num">7</span><h2>Thẻ nhớ</h2><span class="sub">Nhấp vào thẻ hoặc nhấn Space để lật. Dùng ← → để chuyển thẻ. Tiến độ được lưu trong trình duyệt này.</span></div>
+  <div class="leaf">
+    <div class="fc-bar">
+      <label for="fcPart">Nhóm</label>
+      <select id="fcPart"><option value="all">Tất cả</option><option value="I">I · Lăng kính</option><option value="II">II · Bi kịch</option><option value="III">III · Chân dung</option><option value="IV">IV · Huyền nghĩa</option><option value="PL">Phụ lục</option></select>
+      <label><input type="checkbox" id="fcMiss"> Chỉ thẻ còn sai</label>
+      <div class="prog" aria-hidden="true"><i id="fcProg"></i></div>
+      <span class="mono" id="fcCount"></span>
+    </div>
+    <div class="fc-stage" id="fcStage"></div>
+    <div class="fc-nav">
+      <button class="btn" id="fcPrev" type="button">← Trước</button>
+      <button class="btn" id="fcAgain" type="button">Lại</button>
+      <button class="btn primary" id="fcGot" type="button">Đã thuộc</button>
+      <button class="btn" id="fcNext" type="button">Sau →</button>
+      <button class="btn" id="fcShuf" type="button">Xáo trộn</button>
+      <button class="btn" id="fcReset" type="button">Làm lại từ đầu</button>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="sec-head"><span class="num">8</span><h2>Tự kiểm tra</h2><span class="sub">Chọn một đáp án; trang cho biết ngay đúng hay sai kèm giải thích.</span></div>
+  <div class="tools"><span class="score" id="qScore">0 / 0</span><button class="btn" id="qShuf" type="button">Xáo câu hỏi</button></div>
+  <div class="qz" id="quizList"></div>
+  <h3 style="margin-top:2rem;font-size:1.6rem">Câu hỏi tự luận</h3>
+  <p class="hint">Tự trả lời trước, rồi mở đáp án mẫu để so.</p>
+  <div id="recallList"></div>
+</section>
+
+<section id="gloss">
+  <div class="sec-head"><span class="num">9</span><h2>Thuật ngữ</h2><span class="sub">Theo cách viết và cách giải của tác giả, kèm trang xuất hiện.</span></div>
+  <div class="leaf"><dl class="gl" id="glossList"></dl></div>
+</section>
+
+<section id="edition">
+  <div class="sec-head"><span class="num">10</span><h2>Ghi chú về ấn bản</h2></div>
+  <div class="leaf ed">
+    <ul>
+      <li><b>Ấn bản.</b> Huỳnh Ngọc Chiến, <i>Lai rai chén rượu giang hồ – Tiểu luận về Kim Dung</i>, NXB Văn Học; liên doanh và giữ bản quyền: Công ty Văn hóa Thời Đại. Biên tập: Chu Giang. Bìa và trình bày: Nhất Nhân. In 1.000 cuốn, khổ 13×19 cm, giấy phép cấp ngày 08-04-2002, in xong quý III/2002. Lời tựa đề “Trọng thu, năm con Rắn, 2001” <span class="pg">tr. 8, trang bản quyền</span>.</li>
+      <li><b>Nguồn gốc các bài.</b> Đây là tuyển tập bài đã đăng trên <i>Kiến thức ngày nay</i> và <i>Pháp luật</i>; khi in thành sách, tác giả bổ sung vài bài và sửa vài chỗ <span class="pg">tr. 5</span>. Bài “Góp phần đánh giá…” viết từ trước, nên vài chỗ không còn khớp thời điểm in, như chính tác giả ghi chú <span class="pg">tr. 196</span>.</li>
+      <li><b>Không có dịch giả hay người hiệu đính.</b> Sách viết bằng tiếng Việt. Mọi chú thích là của tác giả; thơ không ghi xuất xứ là thơ của tác giả <span class="pg">tr. 9</span>. Hai phụ lục cũng là sáng tác của ông: “Kiếm đạo” là một truyện ngắn, “Lục bát Kim Dung” gồm 21 bài lục bát ba câu.</li>
+      <li><b>Tên nhân vật.</b> Tác giả đọc nguyên tác, nên một số tên khác bản dịch Hàn Giang Nhạn: Vương Ngọc Yến → Vương Ngữ Yên, Triêu Dương thần giáo → Nhật Nguyệt thần giáo, Hân Thiên Chính → Ân Thiên Chính, Hân Ly → Ân Ly, Tiếu Siêu → Tiếu Chiêu, Triệu Minh → Triệu Mẫn <span class="pg">tr. 9</span>. Sách không nhất quán hoàn toàn; chẳng hạn vẫn viết “Hân Tố Tố” <span class="pg">tr. 23, 36</span>. Trang này giữ cách viết của sách ở từng chỗ.</li>
+      <li><b>Những chỗ dịch đáng chú ý.</b> Tác giả dịch câu đầu <i>Đạo đức kinh</i> là “Vô là tên gọi khởi thủy của trời đất” và lưu ý cách dịch thường gặp là “Vô danh là gốc của trời đất” <span class="pg">tr. 14</span>. Ông cũng nói các câu tiếng Pháp trong bài về hiện sinh đã được “biến đổi đôi chút” cho hợp ngôn ngữ võ hiệp <span class="pg">tr. 58</span>. Vì vậy đó không phải bản dịch sát nghĩa.</li>
+      <li><b>Bản scan dùng để làm trang này.</b> File PDF 110 trang, mỗi trang chứa hai trang sách xoay ngang; văn bản được nhận dạng bằng OCR. <b>Bản scan thiếu trang in 32–33</b> (phần cuối bài “Tình yêu: mệnh đề phụ”). Chữ Hán trong chú thích không đọc được qua OCR nên trang này không dùng.</li>
+      <li><b>Cách đọc trang này.</b> Các phần tóm tắt là diễn đạt lại, không phải lời của tác giả; số trang là số trang in. Cách chia nhóm I–IV, bảng “Ba chữ B”, quán rượu ký ức và câu hỏi là công cụ học do trang đặt ra. Trang có hai trích dẫn trực tiếp, cả hai ở phần mở đầu: một câu của tác giả và một câu Shakespeare theo bản dịch của tác giả.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>Sổ tay học · dựa trên bản in NXB Văn Học 2002 · số trang là số trang in</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ---------- doodles ---------- */
+var D={
+ one:'<circle cx="32" cy="32" r="22"/><path d="M27 22 l7 -4 v28 M26 46 h14"/>',
+ sword:'<path d="M14 50 L46 18 M40 12 l12 12 M18 40 l6 6 M10 54 l6 -6"/><path d="M46 18 l6 -10 -10 6" class="hl"/>',
+ heart:'<path d="M32 52 C14 40 8 28 15 19 c6 -7 14 -5 17 3 c3 -8 11 -10 17 -3 c7 9 1 21 -17 33z" class="hl"/><path d="M22 26 c2 -3 5 -4 7 -3"/>',
+ yinyang:'<circle cx="32" cy="32" r="22"/><path d="M32 10 a11 11 0 0 1 0 22 a11 11 0 0 0 0 22"/><circle cx="32" cy="21" r="2.5"/><circle cx="32" cy="43" r="2.5" class="hl"/>',
+ cup:'<path d="M12 26 h40 c-1 13 -9 20 -20 20 s-19 -7 -20 -20z" class="hl"/><path d="M26 46 l-2 8 h16 l-2 -8"/><path d="M24 20 c-3 -4 3 -6 0 -10 M34 20 c-3 -4 3 -6 0 -10 M44 20 c-3 -4 3 -6 0 -10"/>',
+ door:'<path d="M16 54 V12 h24 v42"/><path d="M40 12 l10 6 v40 l-10 -4"/><circle cx="34" cy="34" r="1.6"/><path d="M6 56 h52"/><path d="M52 30 c4 0 6 2 6 6"/>',
+ crown:'<path d="M12 44 l4 -24 10 12 6 -16 6 16 10 -12 4 24z" class="hl"/><path d="M10 50 h44"/><path d="M28 30 l8 8 M36 30 l-8 8"/>',
+ lion:'<circle cx="32" cy="34" r="11" class="hl"/><path d="M32 12 l4 6 6 -4 0 7 7 -1 -3 6 6 3 -6 3 3 6 -7 -1 0 7 -6 -4 -4 6 -4 -6 -6 4 0 -7 -7 1 3 -6 -6 -3 6 -3 -3 -6 7 1 0 -7 6 4z"/><path d="M27 32 l3 1 M37 32 l-3 1 M30 39 q2 2 4 0"/>',
+ peach:'<path d="M32 18 c-14 0 -20 12 -16 24 c4 10 14 12 16 12 s12 -2 16 -12 c4 -12 -2 -24 -16 -24z" class="hl"/><path d="M32 20 c-2 10 -2 20 0 32"/><path d="M32 18 c4 -8 12 -10 16 -8 c-2 6 -10 8 -16 8"/>',
+ maze:'<path d="M10 10 h44 v44 h-36 v-34 h28 v24 h-20 v-14 h12"/><circle cx="34" cy="40" r="2.2" class="hl"/>',
+ tear:'<path d="M32 8 C26 24 18 32 18 40 a14 14 0 0 0 28 0 c0 -8 -8 -16 -14 -32z" class="hl"/><path d="M25 40 a7 7 0 0 0 5 7"/>',
+ gourd:'<circle cx="32" cy="22" r="8"/><path d="M27 29 c-10 4 -12 20 -2 25 c4 2 10 2 14 0 c10 -5 8 -21 -2 -25" class="hl"/><path d="M32 14 v-6 M28 8 h8"/>',
+ erhu:'<path d="M34 6 V54 M30 6 h8"/><path d="M26 46 h16 v10 h-16z" class="hl"/><path d="M10 32 Q32 22 56 36"/>',
+ foot:'<ellipse cx="22" cy="42" rx="6" ry="9" class="hl"/><ellipse cx="42" cy="22" rx="6" ry="9"/><path d="M17 31 h2 M22 30 h2 M37 11 h2 M42 10 h2"/>',
+ sutra:'<path d="M8 18 c8 -4 16 -4 24 2 c8 -6 16 -6 24 -2 v32 c-8 -4 -16 -4 -24 2 c-8 -6 -16 -6 -24 -2z"/><path d="M32 20 v32 M14 26 h12 M14 32 h10"/><path d="M45 26 c-2 4 -4 6 -4 8 a4 4 0 0 0 8 0 c0 -2 -2 -4 -4 -8z" class="hl"/>',
+ thread:'<circle cx="14" cy="16" r="4"/><circle cx="50" cy="20" r="4" class="hl"/><circle cx="22" cy="50" r="4"/><circle cx="48" cy="48" r="4"/><path d="M18 17 C30 24 36 12 46 19 M50 24 C42 36 54 40 50 44 M44 49 C36 54 30 44 26 50 M20 46 C12 36 22 28 15 20"/>',
+ broom:'<path d="M46 6 L28 36"/><path d="M28 36 l-14 6 c2 4 4 8 6 12 l14 -8z" class="hl"/><path d="M17 45 l9 -4 M20 51 l9 -5"/><path d="M44 50 c3 -2 6 -2 9 0"/>',
+ cross:'<path d="M12 12 L52 52 M8 18 l10 -10 M44 54 l10 -10"/><path d="M52 12 C40 18 26 34 14 50 M48 8 l8 8"/><circle cx="32" cy="32" r="6" class="hl"/>',
+ lens:'<circle cx="26" cy="26" r="14" class="hl"/><path d="M36 36 L54 54"/><path d="M19 22 a8 8 0 0 1 8 -5"/>',
+ butterfly:'<path d="M32 18 v30"/><path d="M32 26 C20 10 6 16 12 28 c4 6 14 4 20 0z M32 26 C44 10 58 16 52 28 c-4 6 -14 4 -20 0z" class="hl"/><path d="M32 32 c-8 4 -16 12 -10 18 c4 2 10 -4 10 -10 M32 32 c8 4 16 12 10 18 c-4 2 -10 -4 -10 -10"/><path d="M32 18 l-4 -8 M32 18 l4 -8"/>',
+ brush:'<path d="M46 8 L24 38"/><path d="M24 38 c-6 2 -10 10 -12 18 c8 -2 16 -6 18 -12z" class="hl"/><path d="M38 52 c5 -2 11 -2 16 0 M42 46 c4 -1 8 -1 12 0"/>'
+};
+function doodle(n,label){return '<svg class="doodle" viewBox="0 0 64 64" aria-hidden="true"><g filter="url(#wob)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+D[n]+'</g></svg>'}
+
+/* ---------- concept map ---------- */
+var nodes=[
+ {id:"A",x:20,y:250,w:150,h:96,t:"Thay lời tựa",s:"một điều duy nhất",p:"tr. 5–8"},
+ {id:"B",x:198,y:236,w:208,h:124,t:"Lăng kính phương Đông",s:"Vô vượt Hữu · vô chiêu",p:"tr. 10–21",key:1},
+ {id:"C1",x:430,y:60,w:190,h:86,t:"Tình yêu",s:"mệnh đề phụ",p:"tr. 22–33"},
+ {id:"C2",x:430,y:176,w:190,h:86,t:"Nghi vấn đạo lý",s:"chính tà · Âm Dương",p:"tr. 34–45"},
+ {id:"C3",x:430,y:292,w:190,h:86,t:"Chén rượu giang hồ",s:"tục · thường · tiên tửu",p:"tr. 46–56"},
+ {id:"C4",x:430,y:408,w:190,h:86,t:"Hiện sinh",s:"tồn tại trước yếu tính",p:"tr. 57–67"},
+ {id:"D1",x:665,y:60,w:200,h:86,t:"Bá chủ võ lâm",s:"Duy Ngã Độc Tôn",p:"tr. 68–77"},
+ {id:"D2",x:665,y:176,w:200,h:86,t:"Bi kịch Tạ Tốn",s:"hận thù → buông bỏ",p:"tr. 78–86"},
+ {id:"D3",x:665,y:292,w:200,h:86,t:"Đào Cốc Lục tiên",s:"kẻ hề minh triết",p:"tr. 87–95"},
+ {id:"D4",x:665,y:408,w:200,h:86,t:"Tiêu Phong · A Châu",s:"Mê Cung Định Mệnh",p:"tr. 96–115"},
+ {id:"E1",x:910,y:60,w:200,h:86,t:"Lệnh Hồ Xung",s:"Thành thắng Ngụy",p:"tr. 116–125"},
+ {id:"E2",x:910,y:176,w:200,h:86,t:"Mạc Đại tiên sinh",s:"tâm lớn, tình sâu",p:"tr. 126–134"},
+ {id:"E3",x:910,y:292,w:200,h:86,t:"Đoàn Dự",s:"phụng hiến trong tình yêu",p:"tr. 135–145"},
+ {id:"E4",x:910,y:408,w:200,h:86,t:"Nghi Lâm",s:"Đạo và Đời",p:"tr. 146–154"},
+ {id:"F1",x:1150,y:120,w:185,h:96,t:"Cơ duyên",s:"cơ duyên > cơ tâm",p:"tr. 155–163",key:1},
+ {id:"F2",x:1150,y:320,w:185,h:96,t:"Vô danh tăng",s:"thỏng tay vào chợ",p:"tr. 164–173",key:1},
+ {id:"G1",x:1375,y:60,w:170,h:96,t:"Thiên kiếm · Tuyệt đao",s:"hợp thành Một",p:"tr. 174–184"},
+ {id:"G2",x:1375,y:196,w:170,h:96,t:"Đánh giá Kim Dung",s:"đăng đường / nhập thất",p:"tr. 185–197"},
+ {id:"G3",x:1375,y:370,w:170,h:110,t:"Kiếm đạo",s:"kiếm lại là kiếm",p:"tr. 198–206",key:1}
+];
+var N={};nodes.forEach(function(n){N[n.id]=n});
+function R(n){return {x:n.x+n.w,y:n.y+n.h/2}} function L(n){return {x:n.x,y:n.y+n.h/2}}
+function curve(a,b){var mx=(a.x+b.x)/2;return '<path class="arr" d="M'+a.x+' '+a.y+' C'+mx+' '+a.y+' '+mx+' '+b.y+' '+(b.x-6)+' '+b.y+'" marker-end="url(#ah)"/>'}
+var edges=[["A","B"],["B","C1"],["B","C2"],["B","C3"],["B","C4"],["C1","D1"],["C2","D2"],["C3","D3"],["C4","D4"],["D1","E1"],["D2","E2"],["D3","E3"],["D4","E4"],["E1","F1"],["E2","F1"],["E3","F2"],["E4","F2"],["F1","G1"],["F1","G2"],["F2","G3"]];
+var g='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--blue)"/></marker></defs>';
+g+='<g filter="url(#wob)">';
+edges.forEach(function(e){g+=curve(R(N[e[0]]),L(N[e[1]]))});
+g+='<path class="arr" style="stroke-dasharray:5 6" d="M'+(N.F1.x+N.F1.w/2)+' '+(N.F1.y+N.F1.h)+' V'+(N.F2.y-6)+'" marker-end="url(#ah)"/>';
+nodes.forEach(function(n){g+='<rect class="box'+(n.key?' key':'')+'" x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="10"/>'});
+g+='</g>';
+nodes.forEach(function(n){var cx=n.x+n.w/2,cy=n.y+n.h/2;g+='<text class="t1" x="'+cx+'" y="'+(cy-12)+'" text-anchor="middle">'+esc(n.t)+'</text><text class="t2" x="'+cx+'" y="'+(cy+10)+'" text-anchor="middle">'+esc(n.s)+'</text><text class="pgx" x="'+cx+'" y="'+(cy+30)+'" text-anchor="middle">'+n.p+'</text>'});
+[["Mở đầu",95],["I · Lăng kính",525],["II · Bi kịch, quyền lực",765],["III · Chân dung",1010],["IV · Huyền nghĩa",1242],["Phê bình · Phụ lục",1460]].forEach(function(l){g+='<text class="grp" x="'+l[1]+'" y="34" text-anchor="middle">'+l[0]+'</text>'});
+g+='<text class="t2" x="1242" y="530" text-anchor="middle">cơ duyên mở đường cho bậc “thỏng tay vào chợ”</text>';
+$("#mapg").innerHTML=g;
+
+/* ---------- spine grid ---------- */
+var grid=[
+ ["Võ học","Chiêu thức, kiến thức bách khoa: Tô Tinh Hà, Cưu Ma Trí, Long Mộc đảo chủ chỉ “đăng đường” <span class='pg'>tr. 15–16, 159–162</span>","Vô chiêu, quên mà thành: Lệnh Hồ Xung, Trương Vô Kị, Thạch Phá Thiên <span class='pg'>tr. 12–18</span>","“Vi kiếm nhật tốn”: bớt mãi cho đến vô chiêu; kiếm lại là kiếm <span class='pg'>tr. 20–21, 206</span>"],
+ ["Đạo lý","Nhãn hiệu chính tà, giáo huấn sư môn: Diệt Tuyệt sư thái, Tả Lãnh Thiền, Nhạc Bất Quần <span class='pg'>tr. 36–38</span>","Lương tri và tự do: Vô Kị can thiệp, Hoàng Dược Sư, Mạc Đại tiên sinh <span class='pg'>tr. 40–42, 131–132</span>","Âm Dương; “Thiện ác giai thiên lí”; Đức Lí Uyên Nguyên <span class='pg'>tr. 42–44</span>"],
+ ["Quyền lực","Duy Ngã Độc Tôn: Tả Lãnh Thiền mù, Đông Phương Bất Bại, Nhậm Ngã Hành đột tử <span class='pg'>tr. 70–76</span>","Không màng ngôi chí tôn: Lệnh Hồ Xung cười khẩy, Đào Cốc Lục tiên <span class='pg'>tr. 75, 92–93</span>","Dịch cân kinh của cửa Thiền; “Kháng long hữu hối” <span class='pg'>tr. 76–77</span>"],
+ ["Số phận","Mưu toan phục quốc, báo thù: Mộ Dung Phục, Tiêu Viễn Sơn, Tạ Tốn <span class='pg'>tr. 79–84, 104, 158</span>","Cơ duyên đến với người vô tâm: Hư Trúc phá thế cờ, Thạch Phá Thiên <span class='pg'>tr. 157–160</span>","Phật pháp; vô danh tăng “thỏng tay vào chợ” <span class='pg'>tr. 105, 169–171</span>"],
+ ["Tình yêu","Chiếm hữu, hờn ghen: Mã phu nhân báo thù người mình thầm yêu <span class='pg'>tr. 98–99</span>","Phụng hiến không cần đáp lại: Đoàn Dự, Nghi Lâm, Nhậm Doanh Doanh <span class='pg'>tr. 26–27, 136–139, 151</span>","Tạo hóa đố toàn: tình trọn vẹn vẫn mang một mất mát <span class='pg'>tr. 31</span>"],
+ ["Đọc Kim Dung","Thống kê chủ đề kiểu xã hội học, thư tịch học: đăng đường <span class='pg'>tr. 188</span>","Đập xương ăn tủy: Bùi Giáng, Đỗ Long Vân nhập thất <span class='pg'>tr. 189–195</span>","Nhất dĩ quán chi: nhà tư tưởng suy tư một điều duy nhất <span class='pg'>tr. 5, 188–189</span>"]
+];
+$("#gridBody").innerHTML=grid.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td><td class="vo">'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join("");
+
+/* ---------- propositions ---------- */
+var props=[
+ ["Trong võ học Kim Dung, cái {Vô} không phải là không biết gì; đó là cái Vô đã vượt trên cái {Hữu}.","tr. 15"],
+ ["Phàm có thành ắt có {hoại}: chiêu thức đã thành thì có sơ hở, nên kiếm pháp {vô chiêu} không có chỗ cho địch phá.","tr. 12–13"],
+ ["Tích lũy mà không thâu hóa sáng tạo chỉ cho ra {tổng số} chứ không phải {tổng hòa}; kẻ ấy chỉ {đăng đường} mà không {nhập thất}.","tr. 16"],
+ ["Theo học thì ngày một thêm; theo kiếm thì ngày một {bớt}, bớt rồi lại bớt cho đến {vô chiêu}.","tr. 20–21"],
+ ["Tình yêu trong Kim Dung là một “{mệnh đề phụ}”, nhưng thường làm thay đổi cả {toàn văn}.","tr. 22"],
+ ["Kim Dung không đẩy đức lí đến {hư vô}; ông nhìn nó theo nguyên lí {Âm Dương} của tự nhiên.","tr. 42"],
+ ["Thế giới Kim Dung là thế giới mà {tồn tại} đi trước {yếu tính}: anh hùng bị ném vào giang hồ rồi mới tự xác định chân diện mục của đời.","tr. 60"],
+ ["Mọi cuộc tranh ngôi {Võ lâm chí tôn} trong Kim Dung đều kết thúc trong {bi kịch} đổ vỡ.","tr. 70"],
+ ["Tiêu Phong thực sự đã chết từ sau cái chết của {A Châu}; mũi tên ở {Nhạn Môn quan} chỉ là cái cớ.","tr. 106"],
+ ["Giữa Lệnh Hồ Xung và Nhạc Bất Quần, chữ {Ngụy} rốt cuộc bị chữ {Thành} đánh bại.","tr. 124–125"],
+ ["Những gì đến bằng {cơ duyên} vẫn thắng những gì {cơ tâm} mưu tính; kiến thức có thể thành {Sở tri chướng}.","tr. 161–162"],
+ ["Giác ngộ chưa phải chặng cuối; chặng cuối là “{thỏng tay vào chợ}”, sống lẫn giữa đời thường như vị {vô danh tăng}.","tr. 171"],
+ ["Thiên kiếm của Kim Dung và Tuyệt đao của Ngọa Long Sinh chỉ là hai lối rẽ tạm thời; ở chỗ sơ đầu chúng hợp thành {Một}.","tr. 183–184"],
+ ["Đọc tác giả lớn phải tìm sợi chỉ {nhất dĩ quán chi}, vì nhà tư tưởng luôn suy tư về {một điều duy nhất}.","tr. 5, 188–189"]
+];
+$("#propList").innerHTML=props.map(function(p,i){
+  var k=0;var h=esc(p[0]).replace(/\{([^}]+)\}/g,function(_,w){k++;return '<button type="button" class="blank hid" aria-label="Ô trống, chạm để hiện" data-w="'+w+'">'+w+'</button>'});
+  return '<li><div>'+h+' <span class="pg">'+p[1]+'</span></div></li>'}).join("");
+function setBlank(b,show){b.classList.toggle("hid",!show);b.setAttribute("aria-label",show?b.dataset.w:"Ô trống, chạm để hiện")}
+$("#propList").addEventListener("click",function(e){var b=e.target.closest(".blank");if(b)setBlank(b,b.classList.contains("hid"))});
+$("#hideAll").onclick=function(){document.querySelectorAll(".blank").forEach(function(b){setBlank(b,false)})};
+$("#showAll").onclick=function(){document.querySelectorAll(".blank").forEach(function(b){setBlank(b,true)})};
+
+/* ---------- chapters ---------- */
+var parts=[
+ {t:"Mở đầu",items:[
+  {n:"Lời tựa",d:"one",t:"Thay lời tựa",p:"tr. 5–9",c:"Viết về Kim Dung là cách nói lên suy niệm riêng, và đọc ông phải tìm một điều duy nhất.",s:["Sách gom các bài đã đăng báo, có bổ sung và sửa.","Tác phẩm lớn hấp dẫn không chỉ nhờ cốt truyện mà vì đặt ra những vấn đề hệ trọng cho tư tưởng.","Hãy đọc thẳng Kim Dung: chân tướng một tác giả không hiện ra qua “học” về tác giả ấy (dẫn Emerson).","Truyện hoang đường vẫn có thể gần tâm hồn hơn văn hiện thực thô thiển: “Bất dĩ từ hại ý”.","Ngọa Long Sinh mở song song một chân trời khác; kết bằng lời Bùi Giáng về đọc truyện võ hiệp.","Ghi chú: bảng đối chiếu tên trong nguyên tác và bản dịch Hàn Giang Nhạn."],k:["nhất dĩ quán","Bất dĩ từ hại ý","đọc trực tiếp"],h:"Tấm biển quán chỉ ghi một chữ: Một."}
+ ]},
+ {t:"I · Lăng kính tư tưởng",items:[
+  {n:"Bài 1",d:"sword",t:"Tiểu thuyết Kim Dung nhìn qua lăng kính triết học truyền thống phương Đông",p:"tr. 10–21",c:"Kim Dung soi sáng triết học phương Đông qua võ thuật; đỉnh cao võ học là cái Vô vượt trên cái Hữu.",s:["Ở phương Đông, triết lí hòa vào đời thường; chỉ trong Kiếm đạo, sinh tử mới treo trên sợi tóc.","Thư kiếm ân cừu lục còn nặng lí luận; đến Tiếu ngạo giang hồ, tư tưởng mới mở ra phiêu bồng.","Có thành phải có hoại: Phong Thanh Dương khai ngộ Lệnh Hồ Xung như tiếng hét Lâm Tế.","Vô không phải dốt, mà như cái hang rỗng chứa tất cả; như bậc Vô học, như tính Không.","Kẻ uyên bác (Tô Tinh Hà, Cưu Ma Trí) thất bại; tâm thuần phác (Thạch Phá Thiên, như Huệ Năng) đạt tận diệu.","Trương Vô Kị quên hết Thái cực kiếm mới thành: mọi thứ quay về lẽ Một."],k:["vô chiêu","đăng đường / nhập thất","hư kì tâm","Thái cực"],h:"Lão Tử học kiếm thì viết: vi kiếm nhật tốn."},
+  {n:"Bài 2",d:"heart",t:"Tình yêu: mệnh đề phụ trong tác phẩm Kim Dung",p:"tr. 22–33",c:"Tình yêu là “mệnh đề phụ” (chữ của Heidegger) nhưng đổi nghĩa cả toàn văn.",s:["Tình yêu điều hòa, dung hợp, cứu vãn nhiều thế bế tắc mà võ công không giải được.","Bảng màu tình yêu: Dương Qua và Tiểu Long Nữ, Quách Tĩnh và Hoàng Dung, Du Thản Chi và A Tử…","Tình bất chấp tội lỗi (Mục Niệm Từ) và thắng đạo lí sư môn (Kỉ Hiểu Phù đặt tên con là Bất Hối).","“Con tim có lí lẽ riêng” (Pascal): Doanh Doanh, Ân Ly, A Tử.","Tình câm của Nghi Lâm, như “Hồn bướm mơ tiên”.","Tạo hóa đố toàn: tình trọn vẹn nào cũng mang một mất mát. (Bản scan thiếu tr. 32–33.)"],k:["mệnh đề phụ","Tạo hóa đố toàn","coup de foudre"],h:"Cái tên Bất Hối trên nấm mộ hoa dại."},
+  {n:"Bài 3",d:"yinyang",t:"Nghi vấn đạo lý qua kiến giải của Kim Dung",p:"tr. 34–45",c:"Kim Dung xóa nhòa biên giới chính tà và nhìn đức lí theo Âm Dương, hướng về Đức Lí Uyên Nguyên.",s:["Võ hiệp cổ điển có công thức sẵn: tả cái phải là (what should be), không tả cái đang là (what is).","Kim Dung cho phe Tà nét quyến rũ, phe Chính nét tàn độc (Tả Lãnh Thiền, Nhạc Bất Quần, Diệt Tuyệt).","Lệnh Hồ Xung, Vô Kị trăn trở giữa lời sư môn và điều mắt thấy.","Hồng Thất Công và Âu Dương Phong ôm nhau chết trên núi tuyết; Hoàng Dược Sư phản kháng định kiến.","Không phải hư vô: Âm công và Dương công bổ sung nhau; “Thiện ác giai thiên lí” (Trình Hạo).","Trang Tử, Nguyễn Du, Shakespeare, Emerson gặp nhau ở cách nhìn này."],k:["what should be / what is","Thiện ác giai thiên lí","Đức Lí Uyên Nguyên","l'homme révolté"],h:"Thiện và Ác ôm nhau trên đỉnh tuyết."},
+  {n:"Bài 4",d:"cup",t:"Lai rai chén rượu giang hồ",p:"tr. 46–56",c:"Rượu làm nên tính hào sảng của khách giang hồ; Kim Dung gần như nâng chén rượu lên thành Tửu đạo.",s:["Phương Đông không có tửu thần như Dionysos nhưng có Lưu Linh và Tửu đức tụng.","Ba lối uống: tục tửu, thường tửu, tiên tửu; Kim Dung thêm chén rượu giang hồ lãng mạn hào hùng.","Chén rượu kết giao vượt chính tà: Điền Bá Quang mang hai vò quí lên Hoa Sơn; Hướng Vấn Thiên.","Lệnh Hồ Xung uống phiêu bồng, Tiêu Phong uống hào hùng (Tụ Hiền trang, Thiếu Thất, như Kinh Kha).","Đan Thanh và Tổ Thiên Thu: rượu nào chén nấy, uống thành nghệ thuật.","Tiếc là Tửu đạo không thành trào lưu như Trà đạo: con dao hai lưỡi."],k:["tục / thường / tiên tửu","Tửu đạo","Tửu đức tụng"],h:"Hai vò rượu quí trên đỉnh Hoa Sơn."},
+  {n:"Bài 5",d:"door",t:"Thử nhìn thế giới Kim Dung qua triết học Hiện sinh",p:"tr. 57–67",c:"Thế giới Kim Dung là thế giới “tồn tại đi trước yếu tính”: anh hùng bị ném vào đời và tự tìm chân diện mục.",s:["Mọi so sánh đều khập khiễng; đây chỉ là một góc nhỏ (“đồng qui nhi thù đồ”).","Võ hiệp cổ điển: yếu tính đi trước tồn tại, một thế giới chết.","Kim Dung gần Sartre: bị ném vào giang hồ đầy ngẫu nhiên (contingences).","“Tôi là người khác”: Lệnh Hồ Xung thân với Ma giáo, Hư Trúc thành chưởng môn Tiêu Dao.","Thế giới “đang trở thành”: Thạch Phá Thiên, Tiêu Phong, Vô Kị.","Đi tới Hư không (Le Néant); Tiêu Phong đối mặt Số mệnh như người chinh phục của Malraux."],k:["L'existence précède l'essence","contingences","Je suis l'autre","Le Néant"],h:"Gã “Cẩu tạp chủng” bỗng thành bang chủ."}
+ ]},
+ {t:"II · Bi kịch, quyền lực và kẻ đứng ngoài",items:[
+  {n:"Bài 6",d:"crown",t:"Bá chủ võ lâm: bi kịch của quyền lực",p:"tr. 68–77",c:"Mọi cuộc tranh ngôi Võ lâm chí tôn đều kết thúc trong đổ vỡ; quyền lực là một mê cung.",s:["Ái và Dục; bí kíp (Quì Hoa Bảo Điển, Đồ Long đao, Tịch Tà kiếm phổ) thành đối tượng đổ máu.","Võ lâm chí tôn là khoáng trương bản ngã: Duy Ngã Độc Tôn; Kim Dung không cổ xúy siêu nhân.","Tả Lãnh Thiền bị Nhạc Bất Quần đâm mù trên Phong Thiền Đài: cả hai “chết” lúc ấy.","Nhạc Bất Quần đi theo vết xe Đông Phương Bất Bại, kẻ ngồi thêu khăn.","Nhậm Ngã Hành từ ghê tởm đến khoái khẩu hiệu; chết vì Hấp tinh đại pháp.","Chỉ Dịch cân kinh hóa giải; “Kháng long hữu hối”."],k:["Duy Ngã Độc Tôn","Mê Cung Quyền Lực","Kháng long hữu hối"],h:"Tiếng rú của kẻ mù trên Phong Thiền Đài."},
+  {n:"Bài 7",d:"lion",t:"Bi kịch Tạ Tốn",p:"tr. 78–86",c:"Kẻ văn võ kiêm toàn bị Định Mệnh biến thành vật hiến tế, chỉ thanh thản khi buông võ công qui y.",s:["Tiếng rú bi phẫn của con sư tử bị thương trên Băng hỏa đảo.","Thành Khôn giết vợ con Tạ Tốn; Tạ Tốn giết người, đề tên Thành Khôn; Không Kiến đại sư chết oan.","Lí do tồn tại (raison d'être) chỉ còn là hận thù.","Tiếng khóc chào đời của Vô Kị đánh thức lương tri: đồ tể buông đao.","Trả được thù rồi lại thấy trống rỗng: thị phi thành bại quay đầu thành không.","Phế võ công, qui y, chịu khạc nhổ: “Tạ Tốn hay đống phân bò cũng như nhau”."],k:["raison d'être","đức Sinh","anh hùng mạt lộ"],h:"Tiếng khóc hài nhi giữa đêm băng."},
+  {n:"Bài 8",d:"peach",t:"Đào Cốc Lục tiên: một sáng tạo độc đáo của Kim Dung",p:"tr. 87–95",c:"Sáu quái nhân ngây ngô là sáng tạo vô tiền khoáng hậu, mang minh triết tự nhiên của Đạo gia.",s:["Không chính, không tà, không môn phái, không tham vọng.","Chữa bệnh làm Lệnh Hồ Xung nguy thêm, nhưng họa trung hữu phúc.","Giữ “xích tử chi tâm” (Mạnh Tử): giết người như trẻ con giết kiến, không ý niệm thiện ác.","Tranh luận đầu Ngô mình Sở: Kim Dung nhẹ nhàng giễu luận lí học Tây phương.","Cùng Lệnh Hồ Xung đứng ngoài cuộc giành Tịch tà kiếm phổ, như thằng Bờm.","Như kẻ hề (fool) của Shakespeare; ngây ngô mà cứu quần hùng nhờ đuổi một con chuột."],k:["xích tử chi tâm","fool","minh triết tự nhiên"],h:"Thằng Bờm chỉ lấy nắm xôi."},
+  {n:"Bài 9",d:"maze",t:"Tiêu Phong: người anh hùng trong Mê Cung Định Mệnh",p:"tr. 96–107",c:"Tiêu Phong là hình ảnh sâu đậm nhất về thân phận bi tráng của anh hùng trong Mê Cung Định Mệnh.",s:["Cái chết của A Châu mở đầu cung bậc đoạn trường.","Mã phu nhân báo thù vì bị ông lờ đi: “Narcissus phương Đông”.","Thân thế Khất Đan lộ ra; quần hào quay lưng; âm mưu đoạt ngôi bang chủ.","Tụ Hiền trang: chén rượu tuyệt tình, khác hẳn Vô Kị trên Quang Minh đỉnh.","Ngộ nhận với Đoàn Chính Thuần dẫn đến ngộ sát A Châu (như Le Malentendu của Camus).","Tiêu Viễn Sơn đổ họa cho con; vô danh tăng hóa giải; mũi tên ở Nhạn Môn quan."],k:["Mê Cung Định Mệnh","ngộ nhận","Narcissus"],h:"Mũi tên ở Nhạn Môn quan."},
+  {n:"Bài 10",d:"tear",t:"A Châu: nước mắt oan cừu",p:"tr. 108–115",c:"Muốn nói Tiêu Phong phải gợi A Châu (“mượn mây nẩy trăng”); cái chết của nàng buộc ông vào trần gian.",s:["Các nữ chính đều cao sang; riêng A Châu là tỳ nữ mồ côi, nên phẩm chất nàng càng cao quí.","Tiêu Phong sống như tự do tuyệt đối; A Châu là sợi dây nối ông với cõi đời.","Thiên nga trúng đạn: như Desdemona dưới tay Othello, đều do ngộ nhận.","Vì chữ hiếu, nàng chịu chết dưới tay người yêu.","Lý Hạ, Nguyễn Du, Shakespeare, Dostoievski cùng một giọt lệ.","Mũi tên tự sát là “lời chú giải” cho nước mắt A Châu."],k:["mượn mây nẩy trăng","chữ hiếu","ngộ nhận"],h:"Thiên nga trắng gục dưới mưa đêm."}
+ ]},
+ {t:"III · Chân dung",items:[
+  {n:"Bài 11",d:"gourd",t:"Lệnh Hồ Xung: chân dung gã tửu đồ lãng tử",p:"tr. 116–125",c:"Lệnh Hồ Xung hấp dẫn vì sống thực và chân thành; chữ Thành của y thắng chữ Ngụy của sư phụ.",s:["Thiên tài đi từ bi đến lạc hay ngược lại; Tiếu ngạo giang hồ là tác phẩm ít bi thương.","Chân dung hiện qua lời kể, “có mặt trong vắng mặt”, nhất là qua Nghi Lâm.","Đối thoại với Phong Thanh Dương về thủ đoạn: “điều thống khoái thứ 34” bổ sung cho Kim Thánh Thán.","Dám thích cái thích của mình (Trang Tử), gần người như Thúc Sinh.","Chữ Thành (Trung dung) khiến Phương Chứng, Xung Hư quí, Định Nhàn giao chức chưởng môn.","Độc Cô cửu kiếm thắng Tịch tà kiếm pháp: Thành thắng Ngụy."],k:["Thành / Ngụy","Độc Cô cửu kiếm","hồ náo nhậm tánh"],h:"Điều thống khoái thứ ba mươi bốn."},
+  {n:"Bài 12",d:"erhu",t:"Mạc Đại tiên sinh: cánh độc hạc u hoài",p:"tr. 126–134",c:"Kẻ cô độc này có cái tâm lớn nhất phe chính giáo; Kim Dung để tâm sự ông thành “khoảng không vắng lặng”.",s:["Tiếng hồ cầm, một đường kiếm, Phí Bân ngã: đến và đi lặng lẽ.","Ông lão hát rong chém đứt bảy miệng chén: “Cầm trung tàng kiếm, kiếm phát cầm thanh”.","Cứu năm mạng người rồi biến mất như cánh hạc.","Xung Hư vẫn coi Doanh Doanh là “nữ ma đầu”; Mạc Đại thúc Lệnh Hồ Xung đi cứu cô.","Sĩ vị tri kỉ giả tử; vong tình của thánh nhân và vô tình của kẻ ngu gần nhau đến lạ.","Khoảng không vắng lặng, như bi tâm Từ Hải của Nguyễn Du."],k:["Cầm trung tàng kiếm","vong tình / vô tình","khoảng không vắng lặng"],h:"Bảy miệng chén trà đứt vành."},
+  {n:"Bài 13",d:"foot",t:"Đoàn Dự: kẻ phụng hiến trong tình yêu",p:"tr. 135–145",c:"Đoàn Dự yêu để phụng hiến và tôn thờ cái đẹp, không cần chiếm hữu; ông là đối cực bổ sung cho Tiêu Phong.",s:["Yêu mọi giai nhân, cho đến khi gặp Vương Ngữ Yên.","Yêu theo mỹ học thuần nhiên, khác nỗi khát được yêu lại của Xuân Diệu.","Phản bác Vương Sóc: Đoàn Dự không ủy mị như Giả Bảo Ngọc.","Khen Du Thản Chi là “tình trung hiền thánh”.","Lạy pho thạch tượng 1000 lạy, học Lăng ba vi bộ: amor platonicus.","Kết nghĩa với Tiêu Phong, Hư Trúc: các cực đoan gặp nhau (Les extrémités se touchent)."],k:["amor platonicus","tình trung hiền thánh","Don Quichotte phương Đông"],h:"Một nghìn lạy trước pho tượng ngọc."},
+  {n:"Bài 14",d:"sutra",t:"Tâm sự Nghi Lâm: giọt lệ giữa trang kinh",p:"tr. 146–154",c:"Nghi Lâm là nhân vật nữ được yêu nhất; Kim Dung giữ cô trong cõi trần để lòng cô thành chiến trường của Đạo và Đời.",s:["Tác giả ngại ngùng khi viết, sợ chạm vỡ một linh hồn mong manh.","Xuất thân từ đồ tể và ni cô “dở hơi”: phủ bụi trần lên viên ngọc vì sợ Tạo hóa đố toàn.","Kim Dung cho cô vắng mặt khi Lưu phủ bị thảm sát.","Trộm dưa mà khấn Bồ Tát; chỉ “quán tưởng” một hình ảnh Lệnh Hồ Xung.","Tâm sự với bà già câm, chính là mẹ mình; liên tưởng Nietzsche và Cosima.","Như Tất Đạt (Hesse), Aleixei Karamazov: phải qua trường đời mới từ bỏ thật."],k:["Đạo và Đời","quán tưởng","Tạo hóa đố toàn"],h:"Trộm dưa mà vẫn khấn Bồ Tát."}
+ ]},
+ {t:"IV · Huyền nghĩa và phê bình",items:[
+  {n:"Bài 15",d:"thread",t:"Nhiệm màu hai chữ cơ duyên",p:"tr. 155–163",c:"Theo lí Duyên khởi, điều lí trí cưỡng cầu thường hỏng; cơ duyên thắng cơ tâm.",s:["Duyên khởi: các pháp nương nhau trong một mạng lưới không cùng.","“Hữu ý trồng hoa hoa chẳng nở, vô tâm cắm liễu liễu xanh um.”","Phong Thanh Dương xuất hiện; Hư Trúc vô tâm phá thế cờ phái Tiêu Dao.","Mộ Dung Phục thất bại vì không ngộ chữ duyên; Cưu Ma Trí mất hết nội lực mới đại ngộ.","Long Mộc đảo: “Hàn lâm viện” võ học bốn mươi năm thua gã mù chữ Thạch Phá Thiên.","Kiến thức là Sở tri chướng; “Bình thường tâm thị đạo”; mưu sự tại nhân, thành sự tại thiên."],k:["Duyên khởi","cơ duyên / cơ tâm","Sở tri chướng","Bình thường tâm thị đạo"],h:"Bạc đầu trước Thái huyền kinh."},
+  {n:"Bài 16",d:"broom",t:"Huyền nghĩa Vô danh tăng",p:"tr. 164–173",c:"Đỉnh cao tư tưởng Thiên long bát bộ là vị tăng quét rác vô danh, bậc chân nhân “thỏng tay vào chợ”.",s:["Con sâu và con bướm vốn là một: sinh tử và Niết bàn, vô minh và giác ngộ.","Trong Tàng Kinh Các, kinh Phật thành phương tiện cho tham vọng (Mộ Dung Bác) và thù hận (Tiêu Viễn Sơn).","Mạc Đại, Xung Hư, Phong Thanh Dương vẫn còn khoảng cách với đời; vô danh tăng thì không.","Ông cho hai người “chết tạm” để họ trùng sinh trong giác ngộ.","Bà lão bán nước rót trà: thần thông của tâm hồn giác ngộ.","Thập mục ngưu đồ kết ở “thỏng tay vào chợ”; Kinh Dịch kết ở quẻ Vị tế; phép lạ thật là từ chối phép lạ."],k:["thỏng tay vào chợ","Thập mục ngưu đồ","Vị tế","thần thông"],h:"Lão tăng quét lá thành con bướm."},
+  {n:"Bài 17",d:"cross",t:"Kim Dung và Ngọa Long Sinh: Thiên kiếm với Tuyệt đao",p:"tr. 174–184",c:"Chỉ Ngọa Long Sinh sánh vai Kim Dung về tư tưởng: Kim Dung là Thiên kiếm, Ngọa Long Sinh là Tuyệt đao, gặp nhau ở cái Một.",s:["Đừng khen chê theo dư luận; Vương Sóc chê Kim Dung mà đề cao Cổ Long.","Các tác giả khác “lập ngôn” lộ như chỉ nổi; Ngọa Long Sinh giấu tư tưởng rất kín.","Kim Dung chia võ học theo Âm Dương; hợp nhất ở Trương Tam Phong, Vô Kị, Thạch Phá Thiên.","Ngọa Long Sinh đẩy Sinh (Thiên kiếm, Đại bi kiếm pháp) và Diệt (Tuyệt đao) đến tận cùng.","Tả Thiếu Bạch qua cầu Sinh Tử trong trạng thái vô tâm: “tuyệt hậu tái tô”.","Thiên kiếm ẩn Tuyệt đao, Tuyệt đao ẩn Thiên kiếm; ở chỗ sơ đầu cả hai là Một."],k:["Thiên kiếm / Tuyệt đao","Sinh Tử kiều","tuyệt hậu tái tô"],h:"Cây cầu Sinh Tử."},
+  {n:"Bài 18",d:"lens",t:"Góp phần đánh giá sự đánh giá Kim Dung tại Việt Nam",p:"tr. 185–197",c:"Đọc Kim Dung phải nhập thất, tìm sợi chỉ một; hai người làm được là Bùi Giáng và Đỗ Long Vân.",s:["Kim Dung được mọi tầng lớp độc giả Việt Nam đọc; có hội “Kim Dung học” khắp nơi.","Miền Nam 1965–1973; lối giải thích “tìm lối thoát thời chiến”; sau 1975, từ bài xích dần sang khách quan.","Thống kê chủ đề chỉ là đăng đường, như Chu Chỉ Nhược thiếu nội lực; phải đập xương ăn tủy.","Bùi Giáng chỉ viết vài dòng rải rác nhưng chạm vấn đề trầm trọng.","Đỗ Long Vân, “Vô Kị giữa chúng ta” (1967): đọc qua bản dịch vẫn thấy “ý tại ngôn ngoại”.","Bài viết là nén tâm hương cho hai nhà bình phẩm."],k:["đăng đường / nhập thất","ý tại ngôn ngoại","huyền ngoại chi âm"],h:"Đôi mắt soi thủng tấm da trâu."}
+ ]},
+ {t:"Phụ lục",items:[
+  {n:"Phụ lục 1",d:"butterfly",t:"Kiếm đạo",p:"tr. 198–206",c:"Một truyện ngắn của tác giả: diệu lí kiếm thuật không nằm trong văn tự mà ở chỗ trở về bình thường.",s:["Đề tặng để tưởng nhớ Thiền sư Thanh Nguyên Duy Tín.","Hoàng đất Canh Tang, “Kiếm Cuồng”, giỏi cả thơ lẫn kiếm.","Ông lão gọt vành mọi chén rượu mà chén không rơi: “người múa kiếm” và “kiếm múa người”.","Ông lão xé kiếm phổ như đàn bướm: diệu lí không liên quan ngữ ngôn văn tự; Trang Tử hóa bướm.","Hoàng đạt kiếm thân hợp nhất, nhưng ông lão bảo “cái không biết ấy cũng còn là biết”.","Ba chặng: kiếm là kiếm → kiếm là ta → kiếm lại là kiếm; Hoàng gánh củi, uống rượu, không bàn kiếm."],k:["kiếm múa người","kiếm thân hợp nhất","đăng đường / nhập thất"],h:"Kiếm phổ bay như đàn bướm trong tuyết."},
+  {n:"Phụ lục 2",d:"brush",t:"Lục bát Kim Dung",p:"tr. 207–213",c:"Hai mươi mốt bài “cảm ứng lục bát ba câu”, mỗi bài phác một nhân vật.",s:["Đề tặng nhà thơ Nguyễn Tôn Nhan.","Mở đầu bằng Nghi Lâm, Lệnh Hồ Xung, A Châu, Mạc Đại tiên sinh.","Tiếp đến Đoàn Dự, Du Thản Chi, Hoàng Đông Tà, Bất Giới, Tiêu Phong, Phong Thanh Dương…","Thạch Phá Thiên được tóm trong ý: cơ duyên thắng cơ tâm.","Kết bằng Tô Tinh Hà (thông minh lỡ một đời, dẫn Tô Đông Pha) và Long Mộc đảo chủ."],k:["lục bát ba câu","chân dung nhân vật"],h:"Hai mươi mốt chiếc thuyền giấy trên sông."}
+ ]}
+];
+var ph="";
+parts.forEach(function(pt){
+  ph+='<div class="part"><div class="part-title">'+pt.t+'</div><div class="chs">';
+  pt.items.forEach(function(c){
+    ph+='<article class="ch"><div class="ch-top">'+doodle(c.d)+'<div><div class="no">'+c.n+' · '+c.p+'</div><h3>'+esc(c.t)+'</h3></div></div>'+
+    '<p class="claim">'+esc(c.c)+'</p><ol>'+c.s.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ol>'+
+    '<div class="terms">'+c.k.map(function(x){return '<span class="term">'+esc(x)+'</span>'}).join("")+'</div>'+
+    '<div class="hook">⟶ '+esc(c.h)+'</div></article>';
+  });
+  ph+='</div></div>';
+});
+$("#chapterParts").innerHTML=ph;
+
+/* ---------- memory palace ---------- */
+var palace=[
+ ["Cổng quán","Lời tựa","Tấm biển gỗ chỉ khắc một chữ “Một” to tướng; ai bước qua cũng phải tìm sợi chỉ duy nhất."],
+ ["Sân tập kiếm","Bài 1","Một thanh kiếm cắm xuống đất, các chiêu thức rụng quanh như lá khô; chỉ còn chữ “Vô” lơ lửng trên chuôi."],
+ ["Giàn hoa","Bài 2","Một câu văn dài treo trên tường bị bẻ cong bởi một bông hoa nhỏ ghi “mệnh đề phụ”; dưới giàn, nấm mộ hoa dại khắc “Bất Hối”."],
+ ["Bàn cờ giữa sân","Bài 3","Quân trắng quân đen tự đổi màu cho nhau; trên bàn cờ, hai ông già đẫm tuyết ôm nhau ngủ mãi."],
+ ["Quầy rượu","Bài 4","Ba chén xếp hàng: chén đục ghi “tục”, chén thường, chén ngọc ghi “tiên”; bên cạnh, hai vò rượu cuối cùng của thiên hạ."],
+ ["Cửa sau","Bài 5","Mở cửa sau ra là sa mạc lạnh; một người bị đẩy qua, sau lưng dán tờ giấy “Tôi là người khác”."],
+ ["Gác lửng","Bài 6","Một ngai vàng trên đài cao; kẻ mù cầm kiếm gào thét, góc kia một người ngồi thêu khăn trong mùi nước hoa."],
+ ["Kho băng","Bài 7","Con sư tử lông vàng mù lòa đứng trên băng, nghe tiếng trẻ sơ sinh khóc thì buông rơi thanh đao."],
+ ["Vườn đào","Bài 8","Sáu ông già cãi nhau ầm ĩ quanh gốc đào về chuyện một con chuột, mỗi người cầm một nắm xôi."],
+ ["Hành lang mê cung","Bài 9","Một gã khổng lồ ôm bầu rượu đi lạc; mỗi ngã rẽ dán chữ “ngộ nhận”, lối ra là cổng Nhạn Môn quan."],
+ ["Hiên mưa","Bài 10","Một con thiên nga trắng gục dưới chớp sấm; mỗi giọt mưa rơi xuống thành một giọt nước mắt."],
+ ["Ban công","Bài 11","Gã say tung chén rượu lên trời thành mưa bụi; trên bàn, chữ “Thành” đè bẹp chữ “Ngụy”."],
+ ["Góc quán trà","Bài 12","Ông lão gầy kéo hồ cầm; trước mặt bảy chén trà, vành chén đứt gọn mà nước không đổ."],
+ ["Phòng tượng","Bài 13","Một chàng thư sinh quì lạy pho tượng ngọc, đếm to từng lạy cho đến một nghìn."],
+ ["Phòng kinh","Bài 14","Một giọt lệ rơi trên trang kinh mở; cạnh đó là quả dưa trộm còn dính đất."],
+ ["Phòng mạng nhện","Bài 15","Sợi chỉ đỏ nối mọi đồ vật với nhau; trên vách, mấy ông già tóc bạc cãi nhau còn gã ăn mày đã luyện xong."],
+ ["Thư viện","Bài 16","Lão tăng còng lưng quét rác, đống lá khô bay lên hóa thành một con bướm."],
+ ["Kho vũ khí","Bài 17","Một thanh kiếm và một thanh đao gác chéo thành vòng tròn; phía sau là cây cầu treo ghi “Sinh Tử”."],
+ ["Phòng đọc","Bài 18","Một người đứng ngoài thềm ghi chép danh sách; người kia đã vào nhà, đập vỡ khúc xương hút tủy."],
+ ["Sân sau đầy tuyết","Phụ lục 1","Ông lão xé cuốn kiếm phổ, giấy bay như đàn bướm; trên bàn, vành chén bị gọt mà không rơi."],
+ ["Bến sông","Phụ lục 2","Hai mươi mốt chiếc thuyền giấy trôi đi, mỗi chiếc chở một bài lục bát ba câu."]
+];
+$("#palaceList").innerHTML=palace.map(function(r){return '<li><div class="room">'+r[0]+'</div><div class="ess">'+r[1]+'</div><div>'+esc(r[2])+'</div></li>'}).join("");
+
+/* ---------- opponents ---------- */
+var foes=[
+ ["Tiểu thuyết võ hiệp cổ điển","Công thức sẵn: chàng trai hạ sơn bách chiến bách thắng; chính tà rạch ròi; tả “cái phải là”.","Kim Dung phá công thức: phe Chính có kẻ tàn độc, phe Tà có người cao nhã; thế giới “đang trở thành”, không quy định sẵn.","tr. 34–38, 59"],
+ ["Quan niệm “võ hiệp là hoang đường”","Truyện võ hiệp không hiện thực nên không có giá trị nhân sinh.","Thần thoại hư đản vẫn gần tâm hồn hơn văn hiện thực thô thiển; “đừng để ngôn từ làm hại ý”.","Lời tựa, tr. 6–7"],
+ ["Lí trí bách khoa, luận lí học Tây phương","Tích lũy kiến thức và suy luận chặt chẽ sẽ đạt tới chân lí.","Kẻ uyên bác chỉ đăng đường (Tô Tinh Hà, Long Mộc đảo); kiến thức là Sở tri chướng; Đào Cốc Lục tiên giễu lối lí luận.","Bài 1, 8, 15 · tr. 15–16, 92, 161"],
+ ["Mối nguy hư vô đạo đức","Xóa nhòa chính tà thì mọi thứ đều được phép.","Kim Dung nhìn đức lí theo Âm Dương; “Thiện ác giai thiên lí”; hướng về Đức Lí Uyên Nguyên chứ không về hư vô.","Bài 3 · tr. 42–44"],
+ ["Hiểu lầm về “vô chiêu”","Hóa ra người không biết gì lại thắng cao thủ?","Vô không phải dốt; đó là cái Vô đã vượt Hữu, như cái hang rỗng chứa tất cả, như bậc Vô học.","Bài 1 · tr. 15"],
+ ["Vương Sóc","Đoàn Dự chỉ là bản lặp của Giả Bảo Ngọc; Cổ Long cao hơn Kim Dung nhiều.","Đoàn Dự không ủy mị; về phê bình, mỗi người có quyền nhận định, nhưng đừng khen chê theo dư luận.","Bài 13, 17 · tr. 137–138, 175"],
+ ["Lối giải thích xã hội học và nghiên cứu thống kê","Kim Dung thịnh ở miền Nam vì người đọc tìm lối thoát thời chiến; tư tưởng ông có thể liệt kê thành danh sách chủ đề.","Thống kê chỉ là lớp da ngoài; phải tìm mạch ngầm nhất dĩ quán chi, như Bùi Giáng và Đỗ Long Vân.","Bài 18 · tr. 186–189"],
+ ["Xung Hư đạo trưởng (đối trọng trong truyện)","Bậc chính phái coi Doanh Doanh là “nữ ma đầu” và khuyên quên cô đi.","Mạc Đại tiên sinh, kẻ hữu tình, thấy cô như nữ thánh của Tình yêu; vong tình gần với vô tình.","Bài 12 · tr. 129–132"],
+ ["Mê tín phép lạ","Đạo hạnh phải được chứng bằng thần thông.","Thần thông là gánh nước chẻ củi; phép lạ thật là từ chối làm phép lạ, như bà lão rót trà.","Bài 16 · tr. 170–172"]
+];
+$("#foeList").innerHTML=foes.map(function(f){return '<div class="foe"><div><div class="lbl">Ai / cái gì</div><h3>'+esc(f[0])+'</h3><div class="pg">'+f[3]+'</div></div><div><div class="lbl">Luận điểm hay mối nguy</div><p>'+esc(f[1])+'</p></div><div class="reply"><div class="lbl">Tác giả đáp</div><p>'+esc(f[2])+'</p></div></div>'}).join("");
+
+/* ---------- flashcards ---------- */
+var cards=[
+ ["I","“Vô” trong vô chiêu nghĩa là gì?","Không phải “không biết gì”, mà là cái Vô đã vượt trên cái Hữu, như cái hang rỗng chứa được tất cả; như bậc Vô học (A la hán) hay tính Không (sunyata).","tr. 15"],
+ ["I","Vì sao kiếm pháp vô chiêu bất bại?","Phàm có thành ắt có hoại: chiêu thức đã thành thì có sơ hở. Không theo chiêu nào thì địch không có chỗ phá.","tr. 12–13"],
+ ["I","Đăng đường và nhập thất khác nhau thế nào?","Khổng Tử chia môn đồ hai hạng: đăng đường chỉ hiểu lớp ngoài của đạo; nhập thất mới thấu tinh hoa cốt tủy.","tr. 16"],
+ ["I","Tác giả “viết lại” câu Đạo đức kinh nào cho kiếm?","Vi học nhật ích, vi kiếm nhật tốn; tổn chi hựu tổn, dĩ chí ư vô chiêu.","tr. 20–21"],
+ ["I","Ai trong truyện học Thái cực kiếm bằng cách quên?","Trương Vô Kị: mỗi lần tập quên một nửa, quên hết thì mới thành.","tr. 18"],
+ ["I","Tình yêu là “mệnh đề phụ” nghĩa là gì?","Chữ mượn của Heidegger: tưởng là phụ, nhưng thường làm thay đổi cả toàn văn hoặc soi lại các mệnh đề chính.","tr. 22"],
+ ["I","Quy luật phương Đông nào chi phối những mối tình trọn vẹn?","Tạo hóa đố toàn: luôn có một mất mát (Tiểu Long Nữ, Vô Kị mất ngôi giáo chủ…).","tr. 31"],
+ ["I","Võ hiệp cổ điển tả cái gì, Kim Dung tả cái gì?","Cổ điển tả cái phải là (what should be); Kim Dung tả cái đang là (what is).","tr. 36"],
+ ["I","Kim Dung có đẩy đức lí tới hư vô không?","Không. Ông nhìn đức lí theo Âm Dương tự nhiên; “Thiện ác giai thiên lí” (Trình Hạo).","tr. 42–43"],
+ ["I","Cảnh nào hòa giải Thiện và Ác trong vòng tay Thiên nhiên?","Hồng Thất Công và Âu Dương Phong đấu mấy ngày đêm rồi ôm nhau chết trên đỉnh núi tuyết.","tr. 41"],
+ ["I","Ba lối uống rượu?","Tục tửu (phóng đãng), thường tửu (uống cho sảng khoái), tiên tửu (trợ hứng bàn thi ca, nghệ thuật).","tr. 47–48"],
+ ["I","Chén rượu Lệnh Hồ Xung khác chén rượu Tiêu Phong ở đâu?","Lệnh Hồ Xung: lãng mạn, khoái hoạt phiêu bồng. Tiêu Phong: hào hùng, tràn hào khí (Tụ Hiền trang, Thiếu Thất).","tr. 52"],
+ ["I","Nguyên lí hiện sinh chính tác giả dùng?","Tồn tại đi trước yếu tính (Sartre): phải sống, đem sinh mệnh ra chơi, rồi mới xác định chân diện mục của đời.","tr. 60"],
+ ["II","Võ lâm chí tôn là sự khoáng trương nào?","Bản ngã đến tận cùng: Duy Ngã Độc Tôn. Kim Dung không cổ xúy học thuyết siêu nhân.","tr. 70"],
+ ["II","Tả Lãnh Thiền và Nhạc Bất Quần “chết” lúc nào?","Ngay khi trận tỉ kiếm trên Phong Thiền Đài dừng lại: một kẻ mù, một kẻ đứng nép với áo đẫm máu.","tr. 72"],
+ ["II","Nhậm Ngã Hành chết vì đâu, và cái gì hóa giải được?","Hậu quả Hấp tinh đại pháp; chỉ Dịch cân kinh của cửa Thiền hóa giải nổi.","tr. 76"],
+ ["II","Câu Kinh Dịch “tổng kết” bi kịch quyền lực?","Kháng long hữu hối: rồng bay quá cao sẽ có hối hận (hào thượng cửu quẻ Kiền).","tr. 76–77"],
+ ["II","Điều gì đánh thức lương tri Tạ Tốn trên Băng hỏa đảo?","Tiếng khóc chào đời của Vô Kị, gợi lại đứa con trai bị giết.","tr. 82"],
+ ["II","Câu nói cuối khép lại bi kịch Tạ Tốn?","Tạ Tốn hay đống phân bò cũng chẳng khác gì nhau.","tr. 86"],
+ ["II","Đào Cốc Lục tiên giữ “tâm” gì?","Xích tử chi tâm (Mạnh Tử): tấm lòng hồn nhiên của trẻ thơ, nên đạt minh triết tự nhiên.","tr. 90"],
+ ["II","Vì sao Đào Cốc Lục tiên giống kẻ hề (fool) của Shakespeare?","Lời ngớ ngẩn mà xác đáng như tiếng lương tri; họ xuất hiện như bước đệm trước cao trào bi kịch.","tr. 93"],
+ ["II","Ai châm ngòi thảm kịch Tiêu Phong, vì sao?","Mã phu nhân, vì ông không để ý đến nhan sắc bà: “Narcissus phương Đông”.","tr. 97–99"],
+ ["II","Tiêu Phong thực sự chết lúc nào?","Từ sau cái chết của A Châu; mũi tên ở Nhạn Môn quan chỉ là cái cớ để giữ chữ trung.","tr. 106"],
+ ["II","Vì sao A Châu đón nhận chưởng của Tiêu Phong?","Vì chữ hiếu: hóa trang Đoàn Chính Thuần để đem thân hóa giải mối oan cừu không có thực.","tr. 103, 113"],
+ ["III","Đoạn nào được đề nghị làm “điều thống khoái thứ 34”?","Lệnh Hồ Xung nói nếu quân tử muốn giết mình thì cũng đành dùng thủ đoạn; Phong Thanh Dương khen “hay lắm” và gạt quy củ môn phái.","tr. 119–121"],
+ ["III","Cặp chữ đối lập giữa Lệnh Hồ Xung và Nhạc Bất Quần?","Thành và Ngụy. Độc Cô cửu kiếm thắng Tịch tà kiếm pháp như Thành thắng Ngụy.","tr. 124–125"],
+ ["III","Tám chữ gắn với Mạc Đại tiên sinh?","Cầm trung tàng kiếm, kiếm phát cầm thanh: trong đàn giấu kiếm, kiếm phát ra như tiếng đàn.","tr. 127"],
+ ["III","Mạc Đại khác Xung Hư thế nào trước Doanh Doanh?","Xung Hư vẫn coi cô là “nữ ma đầu”; Mạc Đại thúc Lệnh Hồ Xung đi cứu và thấy cô như nữ thánh của Tình yêu.","tr. 129–132"],
+ ["III","Tác giả đáp Vương Sóc về Đoàn Dự thế nào?","Đoàn Dự không ủy mị như Giả Bảo Ngọc; hai người chỉ giống ở chỗ coi phái nữ là biểu trưng của cái đẹp.","tr. 137–138"],
+ ["III","Vì sao Kim Dung cho Nghi Lâm xuất thân “hạ tiện”?","Sợ luật Tạo hóa đố toàn: phủ bụi trần lên viên ngọc để cô vẫn là con người, không hóa thành Quan Âm.","tr. 147–148"],
+ ["IV","Câu chuyện Long Mộc đảo dạy điều gì?","Bốn mươi năm “Hàn lâm viện” võ học thua gã mù chữ Thạch Phá Thiên: kiến thức là Sở tri chướng, cơ duyên thắng cơ tâm.","tr. 159–162"],
+ ["IV","Cưu Ma Trí đại ngộ khi nào?","Khi bị Đoàn Dự hút hết nội lực; lúc ấy mới đủ cơ duyên thành chân tăng xứ Thổ Phồn.","tr. 159"],
+ ["IV","“Thỏng tay vào chợ” là gì?","Chặng cuối của Thập mục ngưu đồ, sau “phản bổn hoàn nguyên”: bậc giác ngộ sống lẫn giữa đời. Vô danh tăng là hiện thân.","tr. 171"],
+ ["IV","Thiên kiếm và Tuyệt đao theo nguyên lí nào?","Thiên kiếm: Sinh, bi tâm (Đại bi kiếm pháp). Tuyệt đao: Diệt, sát tâm. Tả Thiếu Bạch qua cầu Sinh Tử mới học được cả hai.","tr. 179–181"],
+ ["IV","Hai nhà bình phẩm Kim Dung “nhập thất”?","Bùi Giáng và Đỗ Long Vân (“Vô Kị giữa chúng ta hay Hiện tượng Kim Dung”, 1967).","tr. 190"],
+ ["PL","Ba chặng trong bài thơ từ biệt của ông lão (Kiếm đạo)?","Kiếm là kiếm, ta là ta → kiếm là ta, ta là kiếm → kiếm lại là kiếm, ta lại là ta.","tr. 206"],
+ ["PL","Ông lão làm gì với cuốn kiếm phổ, và vì sao?","Xé vụn, ném ra như đàn bướm: diệu lí của kiếm thuật không liên quan đến ngữ ngôn văn tự.","tr. 203–204"]
+];
+var KEY="lrcrgh-fc-v1",known={};
+try{known=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){known={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(known))}catch(e){}}
+var order=cards.map(function(_,i){return i}),pos=0,deck=[];
+function build(){var part=$("#fcPart").value,miss=$("#fcMiss").checked;deck=order.filter(function(i){return (part==="all"||cards[i][0]===part)&&(!miss||!known[i])});if(pos>=deck.length)pos=Math.max(0,deck.length-1);render()}
+function render(){
+  var tot=cards.length,k=Object.keys(known).filter(function(x){return known[x]}).length;
+  $("#fcProg").style.width=(100*k/tot)+"%";
+  $("#fcCount").textContent="Đã thuộc "+k+"/"+tot+(deck.length?" · thẻ "+(pos+1)+"/"+deck.length:"");
+  if(!deck.length){$("#fcStage").innerHTML='<div class="fc-empty">Không còn thẻ nào trong nhóm này. Bỏ chọn “Chỉ thẻ còn sai” hoặc bấm “Làm lại từ đầu”.</div>';return}
+  var c=cards[deck[pos]];
+  $("#fcStage").innerHTML='<button class="fc" id="fcCard" type="button" aria-label="Thẻ nhớ, nhấp để lật"><div class="face front"><div class="q">'+esc(c[1])+'</div><div class="meta"><span class="mono">Nhóm '+c[0]+'</span><span class="mono">'+(known[deck[pos]]?"✓ đã thuộc":"nhấp để lật")+'</span></div></div><div class="face back"><div class="a">'+esc(c[2])+'</div><div class="meta"><span class="mono">'+c[3]+'</span><span class="mono">Nhóm '+c[0]+'</span></div></div></button>';
+  $("#fcCard").onclick=flip;
+}
+function flip(){var el=$("#fcCard");if(el)el.classList.toggle("flip")}
+function step(d){if(!deck.length)return;pos=(pos+d+deck.length)%deck.length;render()}
+$("#fcPrev").onclick=function(){step(-1)};$("#fcNext").onclick=function(){step(1)};
+$("#fcGot").onclick=function(){if(!deck.length)return;known[deck[pos]]=true;save();if($("#fcMiss").checked){build()}else step(1)};
+$("#fcAgain").onclick=function(){if(!deck.length)return;known[deck[pos]]=false;save();step(1)};
+$("#fcShuf").onclick=function(){for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}pos=0;build()};
+$("#fcReset").onclick=function(){known={};save();pos=0;build()};
+$("#fcPart").onchange=function(){pos=0;build()};$("#fcMiss").onchange=function(){pos=0;build()};
+document.addEventListener("keydown",function(e){
+  var r=$("#cards").getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  if(e.target.closest&&e.target.closest("input,select,textarea"))return;
+  if(e.code==="Space"){e.preventDefault();flip()}else if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1);
+});
+build();
+
+/* ---------- quiz ---------- */
+var quiz=[
+ ["Theo tác giả, tư tưởng kiếm pháp vô chiêu được khai mở phiêu bồng nhất trong tác phẩm nào?",["Thư kiếm ân cừu lục","Tiếu ngạo giang hồ","Hiệp khách hành","Thiên long bát bộ"],1,"Thư kiếm ân cừu lục còn nặng lí luận, đọc như nghe giảng; đến Tiếu ngạo giang hồ tư tưởng mới mở ra qua đường kiếm của Lệnh Hồ Xung (tr. 12)."],
+ ["“Vô” trong vô chiêu nên hiểu là:",["Không biết võ công","Cái Vô đã vượt trên cái Hữu","Né tránh mọi trận đấu","Một chiêu bí truyền"],1,"Tác giả gọi cách hiểu “không biết gì” là ngộ nhận phổ biến; Vô như cái hang rỗng chứa tất cả (tr. 15)."],
+ ["Ai KHÔNG thuộc nhóm “tham vọng bách khoa” thất bại?",["Tô Tinh Hà","Cưu Ma Trí","Mộ Dung Bác","Thạch Phá Thiên"],3,"Thạch Phá Thiên mù chữ lại thấu triệt võ công trên vách đá Long Mộc đảo, như Huệ Năng (tr. 16–17)."],
+ ["Chữ “mệnh đề phụ” tác giả mượn từ ai?",["Heidegger","Sartre","Camus","Pascal"],0,"Tác giả nói rõ ông dùng chữ của Heidegger, triết gia hiện sinh người Đức (tr. 22)."],
+ ["Kỉ Hiểu Phù đặt tên con gái là gì?",["Bất Hối","Bất Bại","Bất Giới","Bất Quần"],0,"Cái tên Bất Hối (không hối hận) tôn vinh chữ Tình yêu, theo cách đọc của tác giả (tr. 25)."],
+ ["“Thiện ác giai thiên lí” là quan điểm của:",["Trình Hạo","Trang Tử","Mạnh Tử","Lão Tử"],0,"Bậc đại nho đời Tống Trình Hạo; Kim Dung nối tiếp và triển khai quan điểm này (tr. 43)."],
+ ["Uống rượu để trợ hứng bàn thi ca, nghệ thuật gọi là:",["Tục tửu","Thường tửu","Tiên tửu","Tửu đạo"],2,"Tục tửu là phóng đãng, thường tửu là uống cho sảng khoái, tiên tửu là trợ hứng để di dưỡng tinh thần (tr. 47–48)."],
+ ["Ai đập vỡ gần hai trăm vò rượu, chỉ giữ hai vò mang lên Hoa Sơn?",["Điền Bá Quang","Tổ Thiên Thu","Đan Thanh","Hướng Vấn Thiên"],0,"Chi tiết này khiến người đọc có hảo cảm với “tên dâm tặc” Điền Bá Quang (tr. 49–50)."],
+ ["“L'existence précède l'essence” là nguyên lí của:",["Sartre","Malraux","Camus","Heidegger"],0,"Tác giả gọi Sartre là đại biểu nổi bật nhất của triết học hiện sinh với nguyên lí này (tr. 60)."],
+ ["Theo tác giả, Tả Lãnh Thiền và Nhạc Bất Quần thực sự “chết” khi nào?",["Trong thạch động sau núi Hoa Sơn","Dưới kiếm của Nghi Lâm","Ngay khi trận tỉ kiếm trên Phong Thiền Đài dừng lại","Khi Nhậm Ngã Hành kéo quân lên Hoa Sơn"],2,"Tác giả cho rằng cái chết thật của hai người đến ngay lúc trận đấu trên Phong Thiền Đài kết thúc, còn cái chết thể xác về sau chỉ là hệ quả (tr. 72)."],
+ ["Thứ duy nhất hóa giải được hiểm họa của Hấp tinh đại pháp là:",["Dịch cân kinh","Cửu dương thần công","Độc Cô cửu kiếm","Lăng ba vi bộ"],0,"Chỉ võ công của cửa Thiền, đứng ngoài vòng lợi danh, mới hóa giải tham vọng cuồng điên (tr. 76)."],
+ ["Tác giả so cái chết của A Châu dưới tay Tiêu Phong với cặp nhân vật nào?",["Desdemona và Othello","Ophelia và Hamlet","Juliet và Romeo","Cordelia và Lear"],0,"Một kẻ vô tình, một người cố ý; cả hai thảm họa đều sinh từ ngộ nhận (tr. 111)."],
+ ["“Cầm trung tàng kiếm, kiếm phát cầm thanh” gắn với:",["Khúc Dương","Lưu Chính Phong","Mạc Đại tiên sinh","Phong Thanh Dương"],2,"Ông lão hát rong chém đứt bảy miệng chén trà rồi bỏ đi, để lại tám chữ làm kinh động võ lâm (tr. 127)."],
+ ["Tác giả bênh Đoàn Dự trước lời phê của:",["Vương Sóc","Bùi Giáng","Đỗ Long Vân","Kim Thánh Thán"],0,"Vương Sóc cho Đoàn Dự chỉ lặp lại Giả Bảo Ngọc; tác giả cho thế là oan (tr. 137–138)."],
+ ["Ai gọi Du Thản Chi là “tình trung hiền thánh”?",["Đoàn Dự","Tiêu Phong","A Tử","Hư Trúc"],0,"Đoàn Dự thấy Du Thản Chi quì lạy Đinh Xuân Thu để cứu A Tử thì thầm khen (tr. 138)."],
+ ["Phật giáo gọi kiến thức cản đường vào tâm đạo là:",["Sở tri chướng","Phiền não chướng","Vô minh","Duyên khởi"],0,"Dùng để giải thích vì sao các cao thủ uyên bác ở Long Mộc đảo thất bại (tr. 161)."],
+ ["Theo tác giả, Kinh Dịch kết thúc bằng quẻ:",["Ký tế","Vị tế","Kiền","Khôn"],1,"Không phải “việc đã xong” mà “việc chưa thành”, giống chặng “thỏng tay vào chợ” (tr. 171)."],
+ ["Trong “Thiên kiếm Tuyệt đao”, ai học được cả hai tuyệt kỹ?",["Tả Thiếu Bạch","Cơ Đồng","Hướng Ngao","Tiêu Tiên"],0,"Chàng thiếu niên vượt cầu Sinh Tử trong trạng thái vô tâm (tr. 181)."],
+ ["“Vô Kị giữa chúng ta hay Hiện tượng Kim Dung” (1967) là sách của:",["Đỗ Long Vân","Bùi Giáng","Huỳnh Ngọc Chiến","Nhượng Tống"],0,"Tác giả ví nó như ngọn Hy Mã Lạp Sơn trong làng nghiên cứu Kim Dung tại Việt Nam (tr. 190, 195)."]
+];
+var qOrder=quiz.map(function(_,i){return i}),answered={},right=0;
+function renderQuiz(){
+  $("#quizList").innerHTML=qOrder.map(function(qi,n){var q=quiz[qi];
+    return '<div class="qq" data-q="'+qi+'"><div class="stem">'+(n+1)+'. '+esc(q[0])+'</div><div class="opts">'+q[1].map(function(o,oi){return '<button type="button" class="opt" data-o="'+oi+'">'+esc(o)+'</button>'}).join("")+'</div><div class="ex" hidden></div></div>'}).join("");
+  answered={};right=0;score();
+}
+function score(){$("#qScore").textContent="Đúng "+right+" / "+Object.keys(answered).length+" · tổng "+quiz.length+" câu"}
+$("#quizList").addEventListener("click",function(e){
+  var b=e.target.closest(".opt");if(!b)return;var box=b.closest(".qq"),qi=+box.dataset.q;if(answered[qi]!==undefined)return;
+  var q=quiz[qi],oi=+b.dataset.o;answered[qi]=oi;if(oi===q[2])right++;
+  box.querySelectorAll(".opt").forEach(function(x){x.disabled=true;var k=+x.dataset.o;if(k===q[2])x.classList.add("right");else if(k===oi)x.classList.add("wrong")});
+  var ex=box.querySelector(".ex");ex.hidden=false;ex.innerHTML='<b>'+(oi===q[2]?"Đúng.":"Chưa đúng.")+'</b> '+esc(q[3]);score();
+});
+$("#qShuf").onclick=function(){for(var i=qOrder.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=qOrder[i];qOrder[i]=qOrder[j];qOrder[j]=t}renderQuiz()};
+renderQuiz();
+
+var recall=[
+ ["Trình bày luận điểm “cái Vô vượt trên cái Hữu” qua ít nhất ba nhân vật, có đối chứng.","Phía Vô: Lệnh Hồ Xung học Độc Cô cửu kiếm vô chiêu (tr. 12–14); Trương Vô Kị quên hết Thái cực kiếm mới thành (tr. 18); Thạch Phá Thiên mù chữ mà lĩnh hội vách đá Long Mộc đảo (tr. 17, 160–162). Đối chứng phía Hữu: Tô Tinh Hà, Cưu Ma Trí, Tiêu Viễn Sơn, Mộ Dung Bác và hai đảo chủ Long Mộc chỉ “đăng đường” (tr. 15–16). Kết lại bằng câu “vi kiếm nhật tốn… dĩ chí ư vô chiêu” (tr. 20–21) và nói rõ Vô là vượt qua, không phải dốt (tr. 15)."],
+ ["Việc Kim Dung xóa nhòa biên giới chính tà có dẫn tới hư vô đạo đức không? Lập luận của tác giả ra sao?","Không. Tác giả cho rằng Kim Dung nhìn đức lí theo Âm Dương của tự nhiên, không theo nhãn hiệu xã hội: Âm công và Dương công bổ sung, chuyển hóa nhau trong vòng Thái cực (tr. 42–43). Ông dẫn Trình Hạo (“Thiện ác giai thiên lí”), Trang Tử (Tề vật luận), Nguyễn Du, rồi Shakespeare và Emerson (tr. 43–45). Đích đến là Đức Lí Uyên Nguyên (tr. 44). Ví dụ: Hồng Thất Công và Âu Dương Phong ôm nhau chết (tr. 41); Vô Kị nghe theo lương tri (tr. 40)."],
+ ["So sánh bi kịch Tạ Tốn và bi kịch Tiêu Phong.","Tác giả gọi hai bi kịch này là một “ngẫu đề song đôi” (tr. 104): thầy trò Thành Khôn và Tạ Tốn, cha con Tiêu Viễn Sơn và Tiêu Phong. Cả hai anh hùng bị Định Mệnh và ngộ nhận đẩy vào hận thù hoặc oan khiên. Tạ Tốn trả được thù thì thấy trống rỗng rồi qui y (tr. 84–86). Tiêu Phong mất A Châu, “chết” từ đó, và tự sát ở Nhạn Môn quan (tr. 106). Phật pháp hóa giải cả hai mạch: Không Kiến, rồi vô danh tăng (tr. 80, 105)."],
+ ["Vì sao tác giả nói chỉ Ngọa Long Sinh sánh được với Kim Dung, và quan hệ giữa hai người là gì?","Ở các tác giả khác, ý đồ tư tưởng lộ ra trên từng trang như đường chỉ thô trên tấm vải may vụng; Ngọa Long Sinh giấu kín, trầm mặc, có chỗ còn sâu hơn Kim Dung (tr. 175–177). Kim Dung chia võ học theo Âm Dương và cho hai mặt hợp nhất ở người có cơ duyên (tr. 177–178). Ngọa Long Sinh đẩy Sinh (Thiên kiếm) và Diệt (Tuyệt đao) đến tận cùng, chỉ hợp được qua người đã vượt sinh tử (tr. 179–181). Kim Dung là Thiên kiếm, Ngọa Long Sinh là Tuyệt đao; ở chỗ sơ đầu cả hai là Một (tr. 183–184)."],
+ ["Áp dụng cặp “đăng đường / nhập thất” vào chính việc đọc Kim Dung.","Nhà tư tưởng luôn suy tư một điều duy nhất (tr. 5, 188). Thống kê chủ đề theo kiểu xã hội học, thư tịch học chỉ là đăng đường, như Chu Chỉ Nhược có chiêu mà thiếu nội lực (tr. 188). Nhập thất là “đập xương ăn tủy”, tìm mạch ngầm nhất dĩ quán chi (tr. 188–189). Bùi Giáng và Đỗ Long Vân là ví dụ (tr. 190–195). Chính tập sách này cũng cố đi theo một sợi chỉ: cái Vô vượt trên cái Hữu."],
+ ["Ba chặng của truyện “Kiếm đạo” nối với hình ảnh vô danh tăng thế nào?","Kiếm đạo đi qua ba chặng: kiếm là kiếm → kiếm là ta → kiếm lại là kiếm, và kết bằng cảnh Hoàng gánh củi bán, uống rượu, không bàn kiếm (tr. 206). Vô danh tăng là bậc “thỏng tay vào chợ”, chặng cuối của Thập mục ngưu đồ, sống lẫn trong đời thường (tr. 171). Cả hai cho thấy đỉnh cao không phải sự hợp nhất huyền bí, mà là trở về bình thường: “Bình thường tâm thị đạo”, gánh nước chẻ củi là thần thông (tr. 161, 171–172)."]
+];
+$("#recallList").innerHTML=recall.map(function(r,i){return '<details class="rec"><summary>'+(i+1)+'. '+esc(r[0])+'</summary><p>'+esc(r[1])+'</p></details>'}).join("");
+
+/* ---------- glossary ---------- */
+var gloss=[
+ ["Vô chiêu","Kiếm pháp không theo chiêu thức nào, “tùy cảm mà ứng”; cái Vô vượt Hữu, không phải không biết.","Bài 1 · tr. 12–15"],
+ ["Đăng đường / nhập thất (登堂 / 入室)","Lên thềm và vào nhà: hai hạng môn đồ của Khổng Tử, hiểu lớp ngoài và hiểu cốt tủy.","Bài 1, 18, PL1 · tr. 16, 188, 204"],
+ ["Nhất dĩ quán chi","Dùng lẽ một để thấu suốt tất cả (Khổng Tử).","Bài 1, 18 · tr. 14–15, 189"],
+ ["Hư kì tâm","Giữ lòng trống rỗng (Lão Tử).","Bài 1 · tr. 14"],
+ ["Tẩu hỏa nhập ma","Luyện công sai dẫn đến tê liệt; tác giả nói khái niệm này lấy từ Hatha-Yoga.","Bài 1, 17 · tr. 16, 178"],
+ ["Sát na","Khoảng thời gian cực ngắn theo triết học Phật giáo.","Bài 1 · tr. 11"],
+ ["Tính Không (sunyata)","Khái niệm trung tâm của tư tưởng Bát Nhã; một cách hiểu chữ “Vô” trong vô chiêu.","Bài 1, 10 · tr. 15, 115"],
+ ["Thái cực","Cái một đơn nhất sinh ra Lưỡng nghi, Tứ tượng, Bát quái (Kinh Dịch).","Bài 1, 3 · tr. 17–18, 43"],
+ ["Mệnh đề phụ","Chữ mượn Heidegger: tình yêu tưởng phụ mà làm đổi nghĩa toàn văn.","Bài 2 · tr. 22"],
+ ["Tạo hóa đố toàn","Tạo hóa ghen với cái toàn mỹ; luôn có một mất mát.","Bài 2, 14 · tr. 31, 147"],
+ ["What should be / what is","Cái phải là (võ hiệp cổ điển) và cái đang là (Kim Dung).","Bài 3 · tr. 36"],
+ ["Thiện ác giai thiên lí","Thiện hay ác đều là thiên lí (Trình Hạo).","Bài 3 · tr. 43"],
+ ["Đức Lí Uyên Nguyên (Éthique Originelle)","Đức lí ở tầng nguồn cội, vượt đức lí thông thường.","Bài 3, 9 · tr. 44, 105"],
+ ["L'homme révolté","Con người phản kháng (Camus); dùng cho Hoàng Dược Sư.","Bài 3 · tr. 42"],
+ ["Tục tửu · thường tửu · tiên tửu","Ba lối uống: phóng đãng; uống cho sảng khoái; trợ hứng bàn thi ca.","Bài 4 · tr. 47–48"],
+ ["Tửu đạo","Uống rượu được nâng thành nghệ thuật, như Trà đạo; nơi Đan Thanh, Tổ Thiên Thu.","Bài 4 · tr. 55–56"],
+ ["L'existence précède l'essence","Tồn tại đi trước yếu tính (Sartre).","Bài 5 · tr. 60"],
+ ["Contingences","Những yếu tố ngẫu nhiên của thế giới mà anh hùng bị ném vào.","Bài 5 · tr. 60"],
+ ["Je suis l'autre","Tôi là người khác: nhân vật trở thành người khác giữa giang hồ.","Bài 5 · tr. 61"],
+ ["Le Néant","Hư không trống rỗng; con số không mà Tiêu Phong bị đẩy tới.","Bài 5 · tr. 65"],
+ ["Raison d'être","Lí do tồn tại; với Tạ Tốn chỉ còn là hận thù.","Bài 7 · tr. 80"],
+ ["Duy Ngã Độc Tôn","Bản ngã khoáng trương đến tận cùng: mục đích thật của ngôi Võ lâm chí tôn.","Bài 6 · tr. 70"],
+ ["Kháng long hữu hối","Rồng bay quá cao sẽ hối (hào thượng cửu quẻ Kiền).","Bài 6 · tr. 76–77"],
+ ["Xích tử chi tâm","Tấm lòng hồn nhiên của trẻ thơ (Mạnh Tử, Li Lâu hạ).","Bài 8 · tr. 90"],
+ ["Fool","Kẻ hề trong bi kịch Shakespeare, nói lời ngớ ngẩn mà xác đáng.","Bài 8 · tr. 93"],
+ ["Mê Cung Định Mệnh","Hình ảnh tác giả dùng cho thân phận Tiêu Phong, Tạ Tốn.","Bài 9 · tr. 96–104"],
+ ["Mượn mây nẩy trăng","Cách của Kim Thánh Thán: tả trăng thì tả mây; nói Tiêu Phong thì nói A Châu.","Bài 10 · tr. 108"],
+ ["Thành / Ngụy","Chân thành (Trung dung: “bất thành vô vật”) và giả trá.","Bài 11 · tr. 123–125"],
+ ["Cầm trung tàng kiếm, kiếm phát cầm thanh","Trong đàn giấu kiếm, kiếm phát như tiếng đàn: Mạc Đại tiên sinh.","Bài 12 · tr. 127"],
+ ["Vong tình / vô tình","Thánh nhân quên tình; kẻ ngu không biết tình.","Bài 12 · tr. 131"],
+ ["Amor platonicus","Tình yêu thiên về tinh thần (thuật ngữ của Marsilio Ficino), dùng theo nghĩa ban đầu.","Bài 13 · tr. 140–141"],
+ ["Les extrémités se touchent","Các cực đoan chạm nhau: Đoàn Dự và Tiêu Phong.","Bài 13 · tr. 144"],
+ ["Duyên khởi","Mọi pháp nương nhau mà sinh diệt, không tồn tại độc lập.","Bài 15 · tr. 155"],
+ ["Cơ duyên / cơ tâm","Điều đến nhờ duyên hội đủ và lòng mưu tính trí xảo.","Bài 15, PL2 · tr. 162, 210"],
+ ["Sở tri chướng","Kiến thức trở thành chướng ngại trên đường vào tâm đạo.","Bài 15 · tr. 161"],
+ ["Bình thường tâm thị đạo","Tâm bình thường là đạo (Mã Tổ Đạo Nhất).","Bài 15, 16 · tr. 161, 171"],
+ ["Thập mục ngưu đồ","Mười bức tranh chăn trâu: mười chặng điều phục tâm của Thiền tông.","Bài 16 · tr. 171"],
+ ["Thỏng tay vào chợ","Chặng cuối Thập mục ngưu đồ: bậc giác ngộ sống lẫn giữa đời.","Bài 16 · tr. 171"],
+ ["Ký tế / Vị tế","Việc đã xong và việc chưa thành; Kinh Dịch kết ở Vị tế.","Bài 16 · tr. 171"],
+ ["Tuyệt hậu tái tô","Chết đi sống lại (Thiền tông): điều kiện để Tả Thiếu Bạch học cả kiếm lẫn đao.","Bài 17 · tr. 181"],
+ ["Ý tại ngôn ngoại · huyền ngoại chi âm","Ý ở ngoài lời; âm thanh ngoài dây đàn: phần vô ngôn của tư tưởng.","Bài 18 · tr. 194"],
+ ["Bất dĩ từ hại ý","Đừng để ngôn từ làm hại ý tưởng (Mạnh Tử).","Lời tựa · tr. 7"]
+];
+$("#glossList").innerHTML=gloss.map(function(g){return '<div><dt>'+esc(g[0])+'</dt><dd>'+esc(g[1])+' <span class="pg">'+g[2]+'</span></dd></div>'}).join("");
+})();
+</script>
+</body>
+</html>
