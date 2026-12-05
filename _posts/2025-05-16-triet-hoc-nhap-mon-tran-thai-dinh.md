@@ -1,14 +1,14 @@
 ---
-title: "Sổ phác họa học tập: Triết-học Nhập-môn của Trần Thái Đỉnh"
+title: "Triết-học Nhập-môn của Trần Thái Đỉnh"
 subtitle: "Cả cuốn sách trên một trang: bản đồ, ba thời kỳ × ba vấn đề, mệnh đề chính, thẻ ghi nhớ và trắc nghiệm"
 category: sach
 summary: >-
-  Sổ phác họa tương tác cho Triết-học Nhập-môn của L.M. Trần Thái Đỉnh: bản đồ cả cuốn sách,
+  Sổ phác họa tương tác cho Triết-học Nhập-môn của Trần Thái Đỉnh: bản đồ cả cuốn sách,
   ba thời kỳ của triết học (Hữu thể, Tri thức, Hiện sinh), các mệnh đề chính để đọc thuộc,
   ghi chép từng chương, lâu đài ký ức, các đối thủ của tác giả, thẻ ghi nhớ, trắc nghiệm và thuật ngữ.
 book:
   title: "Triết-học Nhập-môn"
-  author: "L.M. Trần Thái Đỉnh"
+  author: "Trần Thái Đỉnh"
   details: "Tủ sách Ra Khơi, Sài Gòn · niên khóa 1960–1961 · Cả cuốn sách"
 tags: [sách tiếng Việt, Trần Thái Đỉnh, triết học nhập môn, hiện sinh, ghi chép học tập]
 ---
