@@ -76,6 +76,11 @@ sections:
     url: /doran/
     tag: Robert Doran
     blurb: Reading Robert M. Doran, SJ — psychic conversion, the scale of values, and the dialectics of history.
+  - key: sach
+    title: Sách tiếng Việt
+    url: /sach-tieng-viet/
+    tag: sách tiếng Việt
+    blurb: Sách, bài đọc và ghi chú bằng tiếng Việt.
 
 # ---------------------------------------------------------------
 #  Technical settings — you normally do not need to touch these.
