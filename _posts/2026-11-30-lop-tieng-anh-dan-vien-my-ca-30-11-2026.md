@@ -4,7 +4,7 @@ subtitle: "Đọc hiểu bản tin về Chúa nhật Truyền giáo lần thứ 
 category: learning
 summary: >-
   Bài học dựa trên bản tin Vatican News về ơn toàn xá nhân Chúa nhật Truyền giáo lần
-  thứ 100: bản văn có tô màu, cụm danh từ, cụm động từ và 15 mẫu câu ngữ pháp thông dụng.
+  thứ 100: bản văn có tô màu, cụm danh từ, cụm động từ, 15 mẫu câu ngữ pháp thông dụng, kèm thẻ ghi nhớ và trắc nghiệm để ôn từ vựng.
 tags: [tiếng Anh, ngữ pháp, Đan viện Mỹ Ca]
 banner: /assets/images/dan-vien-my-ca.jpg
 banner_alt: "Đan viện Mỹ Ca: nhà thờ mái đỏ và tảng đá khắc dòng chữ Trường học phụng sự Chúa, Dominici Schola Servitii"
@@ -38,7 +38,16 @@ Bài học hôm nay dựa trên bản tin của Vatican News về việc Đức 
 
 <p class="downloads">
   <a class="button" href="{{ page.doc_pdf | relative_url }}">Tải bản PDF</a>
+  <a class="button button-caret" href="{{ '/assets/sketchbooks/on-tap-tu-vung-2026-11-30.html' | relative_url }}">Ôn tập từ vựng toàn màn hình</a>
 </p>
+
+## Ôn tập từ vựng: thẻ ghi nhớ và trắc nghiệm
+
+Ôn lại 38 cụm từ của bài: lật thẻ ghi nhớ, đánh dấu cụm đã thuộc, rồi làm trắc nghiệm với ba dạng câu hỏi (chọn nghĩa, chọn cụm tiếng Anh, điền vào chỗ trống).
+
+<div class="pdf-frame sketchbook-frame">
+  <iframe src="{{ '/assets/sketchbooks/on-tap-tu-vung-2026-11-30.html' | relative_url }}" title="Ôn tập từ vựng: thẻ ghi nhớ và trắc nghiệm cho bài ngày 30/11/2026" loading="lazy"></iframe>
+</div>
 
 ## Xem tài liệu ({{ page.pages.size }} trang)
 
