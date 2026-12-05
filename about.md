@@ -11,7 +11,7 @@ permalink: /about/
 
 # ---- Opening ----
 eyebrow: "A little about me"
-greeting: "Hi, I'm Jacinto An Nguyen,"
+greeting: "Hi, I'm Jacinto Gia - An Nguyen,"
 identity: "a Cistercian monk studying theology and philosophy."
 intro: >-
   I am a monk of the Cistercian Abbey of Mỹ Ca in Việt Nam and a doctoral
