@@ -2,9 +2,10 @@
 title: "Lai rai chén rượu giang hồ"
 subtitle: "Sổ tay học tập cho tiểu luận về Kim Dung của Huỳnh Ngọc Chiến"
 category: sach
-banner: /assets/images/macbeth-quote.webp
+banner: /assets/images/macbeth-quote-banner.jpg
 banner_alt: "Tranh khắc cổ: chiếc vương miện và ngọn nến vừa tắt trên sân khấu, cùng câu trích Macbeth (Hồi V, Cảnh V): “Cuộc đời chỉ là một câu chuyện do một thằng khờ kể lại, tràn ngập âm thanh và cuồng nộ mà không có một ý nghĩa gì”"
-banner_focus: "88%"
+banner_focus: "35%"
+banner_focus_x: "100%"   # keep the quote panel in view on narrow screens
 summary: >-
   Sổ tay học tập tương tác cho Lai rai chén rượu giang hồ, tiểu luận về Kim Dung của Huỳnh Ngọc Chiến:
   bản đồ cả cuốn sách, xương sống lập luận, các mệnh đề chính, ghi chép từng bài, quán rượu ký ức,
