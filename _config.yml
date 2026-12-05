@@ -32,10 +32,11 @@ channels:
     icon: instagram
     url: https://www.instagram.com/an.nguyen503/
 
-# If your repository is named <username>.github.io, leave baseurl empty.
-# If it has another name (e.g. "notes"), set baseurl: "/notes".
-url: "https://nsrpstaff-wq.github.io"
-baseurl: "/Jacinto-An-Nguyen"
+# The site's own domain (bought at Namecheap). The CNAME file in this folder
+# tells GitHub Pages to serve the site here; keep the two the same.
+# baseurl stays empty on a custom domain.
+url: "https://jacintogiaannguyen.com"
+baseurl: ""
 
 # The sections of the site (one per menu item). "key" must match the
 # `category:` you write at the top of each post.
