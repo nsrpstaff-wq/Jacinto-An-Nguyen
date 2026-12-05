@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hearers of the Word Sketchbook | Notes Along the Way</title>
+<meta name="description" content="Study sketchbook for Karl Rahner, Hearers of the Word: concept map, the three-by-two spine, six propositions, chapter sketchnotes, memory palace, foils, flashcards, quiz and glossary.">
+<link rel="icon" type="image/png" href="../images/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a dot-grid field notebook. Hand-lettered heads + doodles carry the sketchnote voice; body stays plain and readable for study. */
+:root{
+  --paper:#f5f7fa; --card:#ffffff; --ink:#1b2234; --muted:#5a6377; --rule:#d5dbe5;
+  --blue:#2b55c9; --hl:#ffe45c; --hl-soft:#fff3b0; --good:#1f7a4d; --bad:#b3261e;
+  --dot:#c9d1de;
+  --f-hand:"Kalam","Comic Neue","Segoe Print","Bradley Hand",cursive;
+  --f-body:"Atkinson Hyperlegible",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#13161c; --card:#1b1f28; --ink:#e7eaf1; --muted:#9ba4b6; --rule:#2c3340;
+  --blue:#86a6ff; --hl:#8a7400; --hl-soft:#3a3410; --good:#5fd39a; --bad:#ff8a80; --dot:#262c37; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#13161c; --card:#1b1f28; --ink:#e7eaf1; --muted:#9ba4b6; --rule:#2c3340;
+  --blue:#86a6ff; --hl:#8a7400; --hl-soft:#3a3410; --good:#5fd39a; --bad:#ff8a80; --dot:#262c37; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6;
+  background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-hand);font-weight:700;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.8rem,3.6vw,2.4rem)}
+h3{font-size:1.45rem}
+p{margin:0}
+a{color:var(--blue)}
+.hl{background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 92%,transparent 92%);padding:0 .1em}
+.mono{font-family:var(--f-mono);font-size:.82em;color:var(--muted)}
+.lat{font-style:italic}
+.muted{color:var(--muted)}
+svg.doodle{color:var(--ink);overflow:visible}
+svg.doodle .acc{stroke:var(--blue)}
+svg.doodle .fillhl{fill:var(--hl)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+
+/* sticky nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1.5px solid var(--rule)}
+nav.top .wrap{display:flex;gap:4px 18px;align-items:center;flex-wrap:wrap;padding-block:8px}
+nav.top b{font-family:var(--f-hand);font-size:1.15rem;margin-right:auto}
+nav.top a{font-size:.9rem;text-decoration:none;color:var(--muted);padding:2px 0}
+nav.top a:hover{color:var(--ink);text-decoration:underline wavy var(--blue)}
+
+/* hero */
+header.hero{padding-block:44px 18px}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.5vw,4.4rem)}
+.hero .kicker{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.hero .lede{font-size:1.15rem;max-width:58ch;margin-top:16px}
+.hero blockquote{margin:18px 0 0;font-family:var(--f-hand);font-size:1.5rem;line-height:1.3;color:var(--blue)}
+.hero blockquote small{display:block;font-family:var(--f-mono);font-size:.75rem;color:var(--muted);margin-top:4px}
+.howto{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:1px 10px;font-size:.82rem;background:var(--card)}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr}}
+
+section{padding-block:40px 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head .mono{font-size:.8rem}
+.sec-intro{max-width:68ch;color:var(--muted);margin-bottom:20px}
+
+/* map */
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mapbox{background:var(--card);border:2px solid var(--ink);border-radius:14px 18px 12px 16px;padding:10px}
+svg.map{display:block;min-width:900px;width:100%;height:auto}
+svg.map text{fill:var(--ink);font-family:var(--f-hand)}
+svg.map .t-sm{font-size:15px}
+svg.map .t-md{font-size:19px}
+svg.map .t-lg{font-size:25px;font-weight:700}
+svg.map .t-mono{font-family:var(--f-mono);font-size:11.5px;fill:var(--muted)}
+svg.map .box{fill:var(--card);stroke:var(--ink);stroke-width:2}
+svg.map .boxhl{fill:var(--hl-soft);stroke:var(--ink);stroke-width:2}
+svg.map .arrow{stroke:var(--blue);stroke-width:2.4;fill:none}
+svg.map .arrowhead{fill:var(--blue)}
+svg.map .ink{stroke:var(--ink);stroke-width:2;fill:none}
+
+/* spine table */
+.spine{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:2px solid var(--ink);border-radius:12px;overflow:hidden;min-width:760px}
+.spine th,.spine td{padding:12px 14px;vertical-align:top;border-bottom:1.5px solid var(--rule);text-align:left}
+.spine tr:last-child td{border-bottom:0}
+.spine th{font-family:var(--f-hand);font-size:1.15rem;background:var(--hl-soft)}
+.spine td:first-child{font-family:var(--f-hand);font-size:1.15rem;width:20%}
+.spine .tag{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);display:block;margin-top:4px}
+.mnemo{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.note{background:var(--card);border:2px dashed var(--ink);border-radius:12px;padding:14px 16px}
+.note h3{font-size:1.25rem;margin-bottom:6px}
+.big-mnemo{font-family:var(--f-hand);font-size:1.5rem;line-height:1.35}
+.big-mnemo b{color:var(--blue)}
+
+/* propositions cloze */
+.props{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.prop{background:var(--card);border:2px solid var(--ink);border-radius:10px 14px 10px 12px;padding:14px 16px;min-width:0}
+.prop .who{font-family:var(--f-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.prop p{margin-top:6px;font-size:1.05rem}
+button.blank{font:inherit;color:transparent;background:var(--hl-soft);border:0;border-bottom:2px solid var(--ink);border-radius:3px;padding:0 4px;cursor:pointer;min-width:5ch}
+button.blank.shown{color:var(--ink);background:var(--hl);cursor:default}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.btn{font:inherit;font-size:.9rem;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 12px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--hl)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+/* chapter cards */
+.part{margin-top:26px}
+.part-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:14px}
+.part-head h3{font-size:1.55rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.ch{background:var(--card);border:2px solid var(--ink);border-radius:12px 16px 11px 15px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.ch-top{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.ch-top svg{width:96px;height:72px}
+.ch .num{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.ch h4{font-family:var(--f-hand);font-size:1.35rem;line-height:1.15;margin:0}
+.ch .one{font-weight:700}
+.ch ul{margin:0;padding-left:1.1em}
+.ch li{margin:2px 0}
+.ch .terms{display:flex;flex-wrap:wrap;gap:6px}
+.ch .terms span{font-size:.78rem;border:1.5px solid var(--muted);border-radius:999px;padding:0 8px;color:var(--muted)}
+.ch .hook{border-top:1.5px dashed var(--rule);padding-top:8px;font-family:var(--f-hand);font-size:1.12rem;color:var(--blue)}
+
+/* palace */
+.palace{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;counter-reset:room}
+.room{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:12px 14px;position:relative}
+.room .where{font-family:var(--f-hand);font-size:1.25rem}
+.room .ch-ref{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.room p{font-size:.95rem;margin-top:4px}
+
+/* flashcards */
+.fc-wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.fc-wrap{grid-template-columns:1fr}}
+.flip{perspective:1200px;cursor:pointer;min-height:270px}
+.flip-in{position:relative;width:100%;min-height:270px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px;box-shadow:4px 4px 0 var(--ink);overflow:auto}
+.face.back{transform:rotateY(180deg)}
+.face .term{font-family:var(--f-hand);font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.15}
+.face .meta{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.face .def{font-size:1.02rem}
+@media (prefers-reduced-motion:reduce){.flip-in{transition:none}}
+.fc-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.fc-side .note{border-style:solid}
+.progress{height:10px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--card);margin-top:8px}
+.progress i{display:block;height:100%;background:var(--hl);width:0;transition:width .3s}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+
+/* quiz */
+.quiz{display:grid;gap:14px}
+.q{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:14px 16px}
+.q .qn{font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.q .qt{font-weight:700;margin:2px 0 8px}
+.q .opts{display:grid;gap:6px}
+.q button.opt{font:inherit;text-align:left;background:transparent;color:var(--ink);border:1.5px solid var(--rule);border-radius:8px;padding:7px 10px;cursor:pointer}
+.q button.opt:hover:not(:disabled){border-color:var(--ink)}
+.q button.opt.right{border-color:var(--good);box-shadow:inset 4px 0 0 var(--good)}
+.q button.opt.wrong{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.q button.opt:disabled{cursor:default}
+.q .why{margin-top:8px;font-size:.95rem;border-left:3px solid var(--blue);padding-left:10px}
+.score{font-family:var(--f-hand);font-size:1.4rem}
+details.recall{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:10px 16px}
+details.recall+details.recall{margin-top:10px}
+details.recall summary{cursor:pointer;font-weight:700}
+details.recall div{margin-top:8px;color:var(--ink)}
+
+/* foils */
+.foils{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.foil{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:14px 16px}
+.foil .vs{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.foil h4{font-family:var(--f-hand);font-size:1.3rem;margin:2px 0 6px}
+.foil p+p{margin-top:6px}
+
+/* glossary */
+.gloss{columns:2 340px;column-gap:28px}
+.gloss dl{margin:0}
+.gloss div{break-inside:avoid;padding:8px 0;border-bottom:1.5px dashed var(--rule)}
+.gloss dt{font-weight:700}
+.gloss dd{margin:2px 0 0;color:var(--ink)}
+.gloss dd .mono{margin-left:4px}
+
+footer{padding-block:40px 60px;color:var(--muted);font-size:.9rem}
+.edition{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.edition svg{width:80px;height:80px}
+</style>
+</head>
+<body>
+
+<!-- shared hand-drawn wobble filter -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="arrowhead" style="fill:var(--blue)"/>
+    </marker>
+  </defs>
+</svg>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <a href="../../2026/12/hearers-of-the-word-study-sketchbook/" target="_top" style="color:var(--blue);font-weight:700">← Back to the site</a>
+    <b>Hearers of the Word</b>
+    <a href="#map">Map</a><a href="#spine">Spine</a><a href="#props">6 propositions</a><a href="#chapters">Chapters</a><a href="#palace">Memory palace</a><a href="#foils">Foils</a><a href="#cards">Flashcards</a><a href="#quiz">Quiz</a><a href="#terms">Terms</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">Karl Rahner · Hörer des Wortes · 1941 / Metz rev. 1963 · tr. Richards 1969</div>
+      <h1>Hearers of the <span class="hl">Word</span></h1>
+      <p class="lede">The whole book makes one argument. By its very nature the human being is the one who must <b>listen within history</b> for a word God may freely speak, or may freely hold back. Philosophy of religion, properly done, is the study of that listening. Rahner calls it the ontology of the <span class="lat">potentia oboedientialis</span>.</p>
+      <blockquote>“…listens in his history for the word of the free God.”<small>p. 162</small></blockquote>
+      <div class="howto">
+        <span class="chip">1 · Learn the map</span><span class="chip">2 · Recite the 6 propositions</span><span class="chip">3 · Walk the memory palace</span><span class="chip">4 · Drill cards and quiz</span>
+      </div>
+    </div>
+    <svg class="doodle" viewBox="0 0 320 250" role="img" aria-label="Sketch: a figure with a large ear turned toward a speech bubble that holds three dots, set on a timeline">
+      <g filter="url(#rough)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 214 H306" />
+        <path d="M60 208 v12 M130 208 v12 M200 208 v12 M270 208 v12" />
+        <circle cx="96" cy="96" r="26"/>
+        <path d="M96 122 v50 M96 140 l-26 18 M96 140 l26 14 M96 172 l-18 36 M96 172 l18 36"/>
+        <path d="M118 82 c18 -10 34 6 28 24 c-4 12 -16 12 -16 24 c0 10 -10 14 -16 8" class="acc" stroke-width="3"/>
+        <path d="M128 98 c6 -4 10 2 8 7" class="acc"/>
+        <path d="M188 40 h96 a14 14 0 0 1 14 14 v44 a14 14 0 0 1 -14 14 h-58 l-22 22 v-22 h-16 a14 14 0 0 1 -14 -14 v-44 a14 14 0 0 1 14 -14z"/>
+        <path d="M160 92 l18 -4 M162 106 l18 2" class="acc" stroke-dasharray="3 6"/>
+      </g>
+      <circle cx="214" cy="76" r="5" class="fillhl" stroke="currentColor" stroke-width="2"/>
+      <circle cx="236" cy="76" r="5" class="fillhl" stroke="currentColor" stroke-width="2"/>
+      <circle cx="258" cy="76" r="5" class="fillhl" stroke="currentColor" stroke-width="2"/>
+      <text x="222" y="236" font-family="Kalam, cursive" font-size="17" fill="currentColor">history</text>
+      <text x="196" y="30" font-family="Kalam, cursive" font-size="16" fill="currentColor">word… or silence</text>
+    </svg>
+  </div>
+</header>
+
+<!-- MAP -->
+<section id="map">
+  <div class="wrap">
+    <div class="sec-head"><h2>The book on one page</h2><span class="mono">read top to bottom, then left to right</span></div>
+    <p class="sec-intro">Rahner starts from the one question nobody can avoid: <i>what is the being of what is?</i> He reads that question three ways (Ch 3). Each reading yields one claim about being and God, and one matching claim about the human being. Put together, the three claims about the human being define the hearer.</p>
+    <div class="mapbox scroll-x">
+      <svg class="map" viewBox="0 0 1000 600" role="img" aria-label="Concept map: the question about being splits into three aspects; each yields a claim about being/God and a claim about man; these converge on 'hearer of the word', which opens onto theology.">
+        <g filter="url(#rough)">
+          <!-- Part 1 header -->
+          <rect class="box" x="20" y="16" width="960" height="64" rx="12"/>
+        </g>
+        <text class="t-mono" x="38" y="38">PART ONE · CH 1–2 · THE ENQUIRY</text>
+        <text class="t-md" x="38" y="64">Philosophy of religion and theology grow from one root, an anthropology of the hearer. Philosophy must leave room for theology.</text>
+
+        <g filter="url(#rough)">
+          <ellipse class="boxhl" cx="110" cy="330" rx="96" ry="78"/>
+        </g>
+        <text class="t-lg" x="110" y="312" text-anchor="middle">THE</text>
+        <text class="t-lg" x="110" y="340" text-anchor="middle">QUESTION</text>
+        <text class="t-sm" x="110" y="364" text-anchor="middle">about being · Ch 3</text>
+
+        <!-- column labels -->
+        <text class="t-mono" x="250" y="112">ASPECT OF THE QUESTION</text>
+        <text class="t-mono" x="470" y="112">→ ABOUT BEING / GOD</text>
+        <text class="t-mono" x="710" y="112">→ ABOUT THE HUMAN BEING</text>
+
+        <!-- row 1 -->
+        <g filter="url(#rough)">
+          <rect class="box" x="240" y="124" width="200" height="96" rx="10"/>
+          <rect class="box" x="462" y="124" width="220" height="96" rx="10"/>
+          <rect class="boxhl" x="704" y="124" width="200" height="96" rx="10"/>
+          <path class="arrow" d="M196 300 C215 230 220 180 238 172" marker-end="url(#ah)"/>
+          <path class="arrow" d="M440 172 H458" marker-end="url(#ah)"/>
+          <path class="arrow" d="M682 172 H700" marker-end="url(#ah)"/>
+        </g>
+        <text class="t-md" x="254" y="152">1 · We ask about</text>
+        <text class="t-md" x="254" y="176">being as such</text>
+        <text class="t-mono" x="254" y="206">PART TWO · CH 3–5</text>
+        <text class="t-lg" x="476" y="156">Being is LIGHT</text>
+        <text class="t-sm" x="476" y="182">to be is to be present to</text>
+        <text class="t-sm" x="476" y="200">itself, analogically · Ch 3–4</text>
+        <text class="t-lg" x="718" y="156">Man is SPIRIT</text>
+        <text class="t-sm" x="718" y="182">unlimited openness to being,</text>
+        <text class="t-sm" x="718" y="200">the Vorgriff · Ch 5 · p. 67</text>
+
+        <!-- row 2 -->
+        <g filter="url(#rough)">
+          <rect class="box" x="240" y="256" width="200" height="96" rx="10"/>
+          <rect class="box" x="462" y="256" width="220" height="96" rx="10"/>
+          <rect class="boxhl" x="704" y="256" width="200" height="96" rx="10"/>
+          <path class="arrow" d="M206 330 C220 318 226 306 238 304" marker-end="url(#ah)"/>
+          <path class="arrow" d="M440 304 H458" marker-end="url(#ah)"/>
+          <path class="arrow" d="M682 304 H700" marker-end="url(#ah)"/>
+        </g>
+        <text class="t-md" x="254" y="284">2 · We must ask:</text>
+        <text class="t-md" x="254" y="308">being is hidden</text>
+        <text class="t-mono" x="254" y="338">PART THREE · CH 6–8</text>
+        <text class="t-lg" x="476" y="288">God is FREE</text>
+        <text class="t-sm" x="476" y="314">may speak or stay silent</text>
+        <text class="t-sm" x="476" y="332">Ch 7 · p. 94</text>
+        <text class="t-lg" x="718" y="288">Man LOVES</text>
+        <text class="t-sm" x="718" y="314">stands in free love before</text>
+        <text class="t-sm" x="718" y="332">that God · Ch 8 · p. 108</text>
+
+        <!-- row 3 -->
+        <g filter="url(#rough)">
+          <rect class="box" x="240" y="388" width="200" height="96" rx="10"/>
+          <rect class="box" x="462" y="388" width="220" height="96" rx="10"/>
+          <rect class="boxhl" x="704" y="388" width="200" height="96" rx="10"/>
+          <path class="arrow" d="M196 362 C215 420 220 432 238 436" marker-end="url(#ah)"/>
+          <path class="arrow" d="M440 436 H458" marker-end="url(#ah)"/>
+          <path class="arrow" d="M682 436 H700" marker-end="url(#ah)"/>
+        </g>
+        <text class="t-md" x="254" y="416">3 · We ask about the</text>
+        <text class="t-md" x="254" y="440">being OF a being</text>
+        <text class="t-mono" x="254" y="470">PART FOUR · CH 9–13</text>
+        <text class="t-lg" x="476" y="420">Being APPEARS</text>
+        <text class="t-sm" x="476" y="446">all things can be said in</text>
+        <text class="t-sm" x="476" y="464">the WORD · Ch 12–13 · p. 150</text>
+        <text class="t-lg" x="718" y="420">Man is HISTORY</text>
+        <text class="t-sm" x="718" y="446">must listen in history,</text>
+        <text class="t-sm" x="718" y="464">in human words · p. 161</text>
+
+        <!-- convergence -->
+        <g filter="url(#rough)">
+          <path class="arrow" d="M904 172 C960 200 966 470 930 512" marker-end="url(#ah)"/>
+          <path class="arrow" d="M904 304 C950 330 950 470 924 512" marker-end="url(#ah)"/>
+          <path class="arrow" d="M904 436 C930 452 930 490 918 512" marker-end="url(#ah)"/>
+          <rect class="boxhl" x="560" y="514" width="420" height="72" rx="14"/>
+          <rect class="box" x="20" y="514" width="510" height="72" rx="14"/>
+          <path class="arrow" d="M560 550 H534" marker-end="url(#ah)"/>
+        </g>
+        <text class="t-lg" x="580" y="546">HEARER OF THE WORD</text>
+        <text class="t-sm" x="580" y="570">= potentia oboedientialis for revelation · p. 162</text>
+        <text class="t-mono" x="38" y="536">PART FIVE · CH 14</text>
+        <text class="t-md" x="38" y="566">Philosophy of religion = fundamental-theological anthropology.</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- SPINE -->
+<section id="spine">
+  <div class="wrap">
+    <div class="sec-head"><h2>The spine: 3 × 2</h2><span class="mono">memorize this grid and the rest hangs on it</span></div>
+    <p class="sec-intro">Each aspect of the question about being yields a claim about being and a claim about us. Rahner numbers the three anthropological propositions himself (pp. 67, 108, 161).</p>
+    <div class="scroll-x">
+      <table class="spine">
+        <thead><tr><th>Aspect of the question</th><th>About being / God</th><th>About the human being</th><th>Problem it answers</th></tr></thead>
+        <tbody>
+          <tr><td>We ask about <b>being as such</b><span class="tag">Ch 3–5</span></td>
+              <td><span class="hl">Being is luminous.</span> Being and knowing are one at the root. To be is to be present to oneself, in degrees (the analogy of having-being).<span class="tag">Ontology 1 · pp. 37–40, 47</span></td>
+              <td><span class="hl">Man is spirit.</span> In every act of knowing he reaches beyond the object toward unlimited being (the Vorgriff), and so implicitly toward God.<span class="tag">Anthropology 1 · p. 67</span></td>
+              <td>Can God speak at all, and can we receive it? Yes: being is logos, and our horizon is unlimited.</td></tr>
+          <tr><td>We <b>must</b> ask, so being is not simply given to us<span class="tag">Ch 6–8</span></td>
+              <td><span class="hl">God is free.</span> We have to affirm our own contingent existence, and that affirmation points to God's free positing of us. So God is free, personal and still able to act.<span class="tag">Ontology 2 · p. 94</span></td>
+              <td><span class="hl">Man stands in free love</span> before the God of a possible revelation. Love sits at the heart of knowing, and our order of love shapes what we can hear.<span class="tag">Anthropology 2 · p. 108</span></td>
+              <td>If we are open to everything, isn't revelation superfluous? No: a free person can be known only through his own self-disclosure.</td></tr>
+          <tr><td>We ask about the <b>being of a being</b> (the ontological difference)<span class="tag">Ch 9–13</span></td>
+              <td><span class="hl">Being appears.</span> We meet being only in appearance (<span class="lat">nihil sine phantasmate</span>). Yet anything at all can be said in the human word, by way of negation.<span class="tag">Ontology 3 · pp. 145–150</span></td>
+              <td><span class="hl">Man is historical.</span> As receptive, material spirit he must listen for a revelation within his history, possibly in human words.<span class="tag">Anthropology 3 · p. 161</span></td>
+              <td>Where should we listen? Not in ecstasy or feeling. In history, for a word.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mnemo">
+      <div class="note">
+        <h3>The one-line mnemonic</h3>
+        <p class="big-mnemo"><b>L</b>ight · <b>F</b>reedom · <b>W</b>ord<br>→ <b>S</b>pirit · <b>L</b>ove · <b>H</b>istory</p>
+        <p class="muted" style="margin-top:6px">Say it as a sentence: <i>“Light Frees Words; Spirits Love History.”</i> The first half covers God's side, the second half ours.</p>
+      </div>
+      <div class="note">
+        <h3>The three aspects as questions</h3>
+        <p class="big-mnemo">What? · Must? · Of what?</p>
+        <p class="muted" style="margin-top:6px">What is being (luminosity)? Why <i>must</i> we ask (hiddenness, freedom)? Being <i>of what</i>: of an existent, met through matter and appearance?</p>
+      </div>
+      <div class="note">
+        <h3>The definition to quote in an exam</h3>
+        <p>Man is a receptive spirit, open to history, who stands in freedom before the God of a possible revelation. If that revelation comes, it comes <span class="hl">in his history, in the word</span>. <span class="mono">p. 162, paraphrased</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROPOSITIONS CLOZE -->
+<section id="props">
+  <div class="wrap">
+    <div class="sec-head"><h2>Recite the six propositions</h2><span class="mono">tap a yellow blank to reveal it</span></div>
+    <p class="sec-intro">These are paraphrases, worded for memorizing. Say each one aloud before you reveal the blanks. Check your wording against the printed pages listed.</p>
+    <div class="tools">
+      <button class="btn" id="hideAll" type="button">Hide all blanks</button>
+      <button class="btn primary" id="showAll" type="button">Reveal all</button>
+    </div>
+    <div class="props" id="propGrid"></div>
+  </div>
+</section>
+
+<!-- CHAPTERS -->
+<section id="chapters">
+  <div class="wrap">
+    <div class="sec-head"><h2>Chapter sketchnotes</h2><span class="mono">14 chapters · page numbers follow the 1969 Herder &amp; Herder print</span></div>
+    <p class="sec-intro">For each chapter: a doodle to anchor it, the claim in one line, the moves of the argument, the terms to own, and a hook for recall.</p>
+    <div id="chapterParts"></div>
+  </div>
+</section>
+
+<!-- MEMORY PALACE -->
+<section id="palace">
+  <div class="wrap">
+    <div class="sec-head"><h2>Memory palace: a house at night</h2><span class="mono">walk it in order · one room per chapter</span></div>
+    <p class="sec-intro">Picture a house you know well. Walk from the front door to the chapel and place one image in each room. To recall the argument, walk the house again in the same order.</p>
+    <div class="palace" id="palaceGrid"></div>
+  </div>
+</section>
+
+<!-- FOILS -->
+<section id="foils">
+  <div class="wrap">
+    <div class="sec-head"><h2>Who Rahner is arguing against</h2><span class="mono">exams love these contrasts</span></div>
+    <p class="sec-intro">The book sharpens its own position against several foils. Know the foil, what goes wrong with it, and Rahner's fix.</p>
+    <div class="foils" id="foilGrid"></div>
+  </div>
+</section>
+
+<!-- FLASHCARDS -->
+<section id="cards">
+  <div class="wrap">
+    <div class="sec-head"><h2>Flashcards</h2><span class="mono">click or press Space to flip · ← → to move</span></div>
+    <div class="filters" id="fcFilters" role="group" aria-label="Filter cards by part"></div>
+    <div class="fc-wrap">
+      <div>
+        <div class="flip" id="flip" tabindex="0" role="button" aria-label="Flashcard. Activate to flip.">
+          <div class="flip-in">
+            <div class="face front"><div class="meta" id="fcMetaF"></div><div class="term" id="fcTerm"></div><div class="muted">Say the meaning out loud, then flip.</div></div>
+            <div class="face back"><div class="meta" id="fcMetaB"></div><div class="def" id="fcDef"></div></div>
+          </div>
+        </div>
+        <div class="fc-controls">
+          <button class="btn" id="fcPrev" type="button">← Prev</button>
+          <button class="btn" id="fcAgain" type="button">Again</button>
+          <button class="btn primary" id="fcGot" type="button">Got it ✓</button>
+          <button class="btn" id="fcNext" type="button">Next →</button>
+          <button class="btn" id="fcShuffle" type="button">Shuffle</button>
+          <span class="mono" id="fcPos"></span>
+        </div>
+      </div>
+      <div class="fc-side">
+        <div class="note">
+          <h3>Your deck</h3>
+          <p><span id="fcKnown">0</span> of <span id="fcTotal">0</span> marked “got it”</p>
+          <div class="progress" aria-hidden="true"><i id="fcBar"></i></div>
+          <p class="muted" style="margin-top:10px;font-size:.9rem">“Again” sends a card to the back of the pile. Cards you mark “got it” are skipped until you reset. Progress is saved in this browser only.</p>
+          <div class="tools" style="margin-top:10px">
+            <button class="btn" id="fcOnlyNew" type="button" aria-pressed="false">Only cards I'm missing</button>
+            <button class="btn" id="fcReset" type="button">Reset progress</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="wrap">
+    <div class="sec-head"><h2>Self-quiz</h2><span class="score" id="score">0 / 0</span></div>
+    <p class="sec-intro">Pick an answer and the explanation appears. The open-recall prompts after it are the better test: write the answer before you open it.</p>
+    <div class="tools"><button class="btn" id="qShuffle" type="button">Shuffle &amp; restart</button></div>
+    <div class="quiz" id="quizList"></div>
+    <h3 style="margin:28px 0 10px">Open recall: explain it in your own words</h3>
+    <div id="recallList"></div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="terms">
+  <div class="wrap">
+    <div class="sec-head"><h2>Terms &amp; Latin you must own</h2><span class="mono">with the English used in the Richards translation</span></div>
+    <div class="gloss"><dl id="glossList"></dl></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="note edition">
+      <svg class="doodle" viewBox="0 0 80 80" aria-hidden="true"><g filter="url(#rough)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 18 h26 a6 6 0 0 1 6 6 v44 a5 5 0 0 0 -5 -5 h-27z"/><path d="M70 18 h-26 a6 6 0 0 0 -6 6 v44 a5 5 0 0 1 5 -5 h27z"/><path d="M16 30 h16 M16 38 h14 M48 30 h16 M48 38 h12" class="acc"/></g></svg>
+      <div>
+        <h3 style="font-size:1.3rem">Which edition are you reading?</h3>
+        <p>This translation follows <b>J. B. Metz's 1963 revision</b> of Rahner's 1941 lectures. Metz cut the old Ch 14, condensed the repetitions, and added many notes. Three ideas you may cite as “Rahner” in fact come from Metz's edition: <i>transcendental</i> vs <i>categorical</i> revelation, the “analogy of <i>having</i>-being”, and the stress on the personal co-world. They are mostly in the footnotes. In a seminar paper, say which layer you mean. Richards translates <span class="lat">Vorgriff</span> as “pre-concept”. Other English work renders it “pre-apprehension” or “anticipation”. A translation from the 1941 original also exists (Donceel, ed. Tallon, 1994).</p>
+        <p class="mono" style="margin-top:8px">Built from a full reading of the PDF. Page numbers refer to the printed pages of the 1969 Herder &amp; Herder edition. Summaries are paraphrase. Check exact wording in the book before quoting.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- doodles (viewBox 0 0 120 90) ---------- */
+const D={
+roots:`<path d="M36 70 V40 M84 70 V40"/><circle cx="36" cy="28" r="16"/><circle cx="84" cy="28" r="16"/><path d="M20 82 C40 66 80 66 100 82 M60 72 V86" class="acc"/><path d="M36 70 C44 76 52 76 60 72 C68 76 76 76 84 70" class="acc"/>`,
+signs:`<path d="M60 86 V10"/><path d="M60 16 h40 l8 7 -8 7 h-40z"/><path d="M60 38 h-40 l-8 7 8 7 h40z"/><path d="M60 60 h34 l8 7 -8 7 h-34z"/><path d="M70 23 h22 M30 45 h22 M70 67 h18" class="acc"/>`,
+lamp:`<path d="M60 14 c-16 0 -26 12 -26 26 c0 10 6 16 12 22 v8 h28 v-8 c6 -6 12 -12 12 -22 c0 -14 -10 -26 -26 -26z"/><path d="M48 76 h24 M50 82 h20"/><path d="M60 4 v-2 M24 20 l-6 -5 M96 20 l6 -5 M18 42 h-8 M102 42 h8" class="acc"/><path d="M52 44 l8 8 8 -8" class="acc"/>`,
+stairs:`<path d="M8 84 h22 v-16 h22 v-16 h22 v-16 h22 v-16 h16"/><circle cx="16" cy="78" r="4"/><path d="M38 62 l6 -8 6 8"/><circle cx="64" cy="40" r="4"/><path d="M64 44 v10"/><circle cx="104" cy="10" r="7" class="acc"/><path d="M104 0 v-3 M114 10 h3 M94 10 h-3" class="acc"/>`,
+ear:`<path d="M30 20 c18 -14 44 0 40 24 c-3 14 -16 16 -18 30 c-2 12 -16 14 -22 6"/><path d="M42 36 c8 -6 16 2 12 10 c-2 4 -8 4 -8 10"/><path d="M78 44 H112" class="acc"/><path d="M104 36 l8 8 -8 8" class="acc"/><path d="M84 30 c10 6 10 22 0 28 M94 24 c14 10 14 30 0 40" class="acc" stroke-dasharray="2 5"/>`,
+veil:`<path d="M10 10 H110"/><path d="M16 10 c6 20 -6 40 2 76 M36 10 c6 22 -4 46 2 76 M56 10 c4 24 -4 48 2 76"/><circle cx="88" cy="46" r="14" class="acc"/><path d="M82 44 h2 M92 44 h2 M84 52 c3 2 6 2 8 0" class="acc"/>`,
+door:`<path d="M24 86 V12 h44 v74"/><path d="M60 50 h-2"/><path d="M76 18 h36 a6 6 0 0 1 6 6 v18 a6 6 0 0 1 -6 6 h-20 l-10 10 v-10 h-6 a6 6 0 0 1 -6 -6 v-18 a6 6 0 0 1 6 -6z" class="acc"/><path d="M86 33 h1 M95 33 h1 M104 33 h1" class="acc" stroke-width="4"/>`,
+heart:`<path d="M60 82 C20 56 10 38 18 24 c8 -14 28 -14 42 4 c14 -18 34 -18 42 -4 c8 14 -2 32 -42 58z"/><path d="M40 42 c10 -10 30 -10 40 0 c-10 10 -30 10 -40 0z" class="acc"/><circle cx="60" cy="42" r="4" class="acc"/>`,
+pin:`<path d="M60 86 C40 58 30 44 30 32 a30 30 0 0 1 60 0 c0 12 -10 26 -30 54z"/><path d="M52 26 c0 -8 16 -8 16 0 c0 6 -8 6 -8 13 M60 46 v1" class="acc" stroke-width="3"/>`,
+clay:`<path d="M28 34 h64 c0 26 -8 48 -32 48 c-24 0 -32 -22 -32 -48z"/><path d="M22 34 h76"/><path d="M40 48 c6 4 12 4 18 0 s12 -4 18 0" class="acc"/><path d="M48 22 c4 -10 20 -10 24 0" class="acc" stroke-dasharray="3 5"/>`,
+people:`<path d="M6 84 H114"/><circle cx="26" cy="30" r="7"/><path d="M26 37 v22 M26 44 l-9 8 M26 44 l9 8 M26 59 l-7 16 M26 59 l7 16"/><circle cx="60" cy="30" r="7"/><path d="M60 37 v22 M60 44 l-9 8 M60 44 l9 8 M60 59 l-7 16 M60 59 l7 16"/><circle cx="94" cy="30" r="7"/><path d="M94 37 v22 M94 44 l-9 8 M94 44 l9 8 M94 59 l-7 16 M94 59 l7 16"/><path d="M14 10 h92" class="acc"/><path d="M98 4 l8 6 -8 6" class="acc"/>`,
+window:`<rect x="18" y="10" width="84" height="70" rx="4"/><path d="M60 10 v70 M18 45 h84"/><path d="M22 76 c14 -16 26 -18 36 -6 c8 -10 20 -14 40 4" class="acc"/><circle cx="84" cy="26" r="7" class="acc"/>`,
+bubble:`<path d="M16 12 h88 a10 10 0 0 1 10 10 v34 a10 10 0 0 1 -10 10 h-56 l-18 16 v-16 h-14 a10 10 0 0 1 -10 -10 v-34 a10 10 0 0 1 10 -10z"/><text x="34" y="46" font-family="Kalam, cursive" font-size="22" fill="currentColor" stroke="none">not…</text><path d="M30 52 h56" class="acc"/>`,
+bridge:`<path d="M4 70 h26 M90 70 h26"/><path d="M30 70 C46 34 74 34 90 70"/><path d="M40 56 v14 M50 48 v22 M60 46 v24 M70 48 v22 M80 56 v14"/><path d="M98 70 V30 h16 v40" class="acc"/><path d="M104 30 l-6 6" class="acc"/>`
+};
+const doodle=(k,label)=>`<svg class="doodle" viewBox="0 0 120 90" role="img" aria-label="${esc(label)}"><g filter="url(#rough)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${D[k]}</g></svg>`;
+
+/* ---------- propositions ---------- */
+const PROPS=[
+ {who:"Ontology 1 · being · pp. 37–40",t:"The essence of being is [knowing and being known] in an original unity: being is [present to itself], [luminous]."},
+ {who:"Anthropology 1 · man · p. 67",t:"Man is [spirit]: [absolute openness] to [being as such], present in every act of knowing as the [Vorgriff]."},
+ {who:"Ontology 2 · God · p. 94",t:"The absolute being of God is [free being] with respect to the [finite]. God can [speak or be silent]."},
+ {who:"Anthropology 2 · man · p. 108",t:"Man is the one who stands in [free love] before the God of a [possible revelation]."},
+ {who:"Ontology 3 · word · pp. 145–150",t:"Being is disclosed to us only in [appearance], yet every being can be made objective through the [word], by way of [negation]."},
+ {who:"Anthropology 3 · man · p. 161",t:"Man must listen for a revelation of God given in his [history], possibly in [human speech]."}
+];
+function renderProps(){
+  $("#propGrid").innerHTML=PROPS.map(p=>`<div class="prop"><div class="who">${esc(p.who)}</div><p>${esc(p.t).replace(/\[([^\]]+)\]/g,(m,w)=>`<button type="button" class="blank" aria-label="Reveal hidden words">${w}</button>`)}</p></div>`).join("");
+}
+renderProps();
+document.addEventListener("click",e=>{const b=e.target.closest("button.blank");if(b&&!b.classList.contains("shown")){b.classList.add("shown");b.removeAttribute("aria-label")}});
+$("#showAll").onclick=()=>document.querySelectorAll("button.blank").forEach(b=>{b.classList.add("shown");b.removeAttribute("aria-label")});
+$("#hideAll").onclick=()=>document.querySelectorAll("button.blank").forEach(b=>{b.classList.remove("shown");b.setAttribute("aria-label","Reveal hidden words")});
+
+/* ---------- chapters ---------- */
+const PARTS=[
+ {n:"Part One",t:"The Enquiry",ch:[
+  {n:1,p:"3–16",d:"roots",t:"Philosophy of religion as the ontology of the potentia oboedientialis",
+   one:"Philosophy of religion and theology must be grounded in one root: an anthropology of the human being as a possible hearer.",
+   moves:["The relation between two sciences is a metaphysical question about their common foundation.","Philosophy of religion is metaphysics itself. In metaphysics God appears only as the principle of what is, never as its direct subject.","Theology in the first sense is the hearing of God's free word. Philosophy cannot ground the word, only the a priori capacity to hear it.","The paradox: if metaphysics already sets up natural religion, theology arrives too late. And metaphysics is timeless while revelation is historical.","The way out: philosophy must know God as the free Unknown and man as historical in his very spirit. It must send him to listen to history."],
+   terms:["potentia oboedientialis","positive vs scholastic theology","auditus & intellectus"],
+   hook:"Even if God stays silent, man reaches his highest fulfilment by listening to that silence (p. 16)."},
+  {n:2,p:"17–27",d:"signs",t:"The subject in relation to kindred questions",
+   one:"Three comparisons sharpen the task: the gap in fundamental theology, the meaning of “Christian philosophy”, and two Protestant types.",
+   moves:["The usual fundamental theology runs: natural theology → revelation possible → prophecy and miracle → revelation in Christ → the Church. It never asks why man is a priori disposed to hear, or to look to history.","Lessing held that accidental truths of history cannot ground necessary truths. That holds only if man is not historical by nature.","A philosophy is Christian when it points beyond itself, as a praeparatio evangelii that makes man “baptizable”. It is “sublated” in Hegel's threefold sense. Christian is not a label baptized onto it afterward.","Two Protestant types: revelation as an expression of religious subjectivity (plus sign), or as God's sheer “No” to man (minus sign). Both make revelation the necessary complement of man."],
+   terms:["fundamental theology","Lessing","praeparatio evangelii","naturaliter christianus","Aufhebung"],
+   hook:"Three signposts: F-C-P. Fundamental theology, Christian philosophy, Protestant types."}
+ ]},
+ {n:"Part Two",t:"The Openness of Being and of Man",ch:[
+  {n:3,p:"31–44",d:"lamp",t:"The luminosity of being",
+   one:"Being is knowing and being known in an original unity. To be is to be present to oneself.",
+   moves:["Metaphysics knows methodically what we have always known (Hegel). We cannot avoid it: even refusing the question answers it.","The question is the only starting point: <i>what is the being of what is?</i> Every judgment carries an implicit knowledge of being.","Three aspects of the question: being as such; that we <i>must</i> ask; being as the being <i>of</i> an existent (the ontological difference).","We can only ask about what is in principle knowable, so <span class='lat'>omne ens est verum</span>. Since being and knowability are necessarily related, they must be originally one.","Aquinas: <span class='lat'>intellectus et intelligibile unius generis</span>. Knowing is not a reaching out by contact. It is the subject's <span class='lat'>reditio in seipsum</span>, its return into itself."],
+   terms:["Beisichsein","luminosity","omne ens est verum","reditio","ontological difference"],
+   hook:"A lamp lights itself first. Knowing begins with being present to oneself."},
+  {n:4,p:"45–52",d:"stairs",t:"The analogy of “having being”",
+   one:"Self-presence comes in degrees. A thing is luminous to the extent that it “has” being, which excludes pantheism.",
+   moves:["Objection: if being is self-presence, is everything absolute consciousness (idealism, pantheism)?","Reply: the one who asks is not identical with being, or he would not need to ask. So “being” is an analogous concept that varies from within.","The grades of being run from matter, which shows itself only to others and stays hidden from itself, to man, who returns to himself, to God, who is absolute having-being with nothing left to ask.","For revelation, all being must be able to become “true speech”. Only if being is logos can the incarnate Logos speak God's depths."],
+   terms:["analogy of having-being","grades of being","noēsis noēseōs","finite spirit"],
+   hook:"A staircase: stone at the bottom, man midway, God at the top with no further stair."},
+  {n:5,p:"53–68",d:"ear",t:"Man as spirit",
+   one:"Man is absolute openness to being: in every act of knowing he reaches beyond the object toward unlimited being, and so implicitly toward God.",
+   moves:["In judgment and free action man stands over against things: <span class='lat'>reditio completa</span>, subsisting in himself.","That depends on abstraction, grasping the universal in the particular. Abstraction depends on the Vorgriff (“pre-concept”), the spirit's dynamic reach toward “more”.","The “more” is unlimited being, not nothing. Affirmation makes negation possible, not the reverse.","So God, absolute having-being, is affirmed implicitly, though never presented as an object. This is not an a priori proof: it happens only in knowing some a posteriori thing.","Aquinas: all knowers know God implicitly in whatever they know. The <span class='lat'>intellectus agens</span> is the faculty of the Vorgriff.","Only an unlimited horizon leaves room for any revelation at all. Man has an ear open to any word God might speak."],
+   terms:["Vorgriff / pre-concept","excessus","abstraction","intellectus agens","transcendence"],
+   hook:"An ear turned to the far horizon. Man is always on the road to God, whether he knows it or not."}
+ ]},
+ {n:"Part Three",t:"The Hiddenness of Being",ch:[
+  {n:6,p:"71–82",d:"veil",t:"The problem, and preparing the way for a solution",
+   one:"If man is open to everything and being is light, revelation looks superfluous. We need God's hiddenness in himself, not just our blindness.",
+   moves:["If man is <span class='lat'>quodammodo omnia</span>, revelation would be only the unfolding of his own infinity: the God of the philosophers, Hegel's absolute consciousness. Vatican I condemned this as semi-rationalism (Günther, Hermes, Frohschammer).","First answer: we know God only negatively, through the limit of the finite. That shows only a de facto hiddenness.","Two threats remain: (1) natural mysticism, an ecstatic grasp of the infinite without any object (Plotinus, dark-night ecstasy), which would make the word superfluous; (2) the beatific vision as man's natural goal (the Beghards, condemned).","Neither threat can be proved, and neither is yet excluded. What we have shown so far is man's blindness, not God's hiddenness in himself."],
+   terms:["quodammodo omnia","semi-rationalism","natural mysticism","visio beatifica","desiderium naturale"],
+   hook:"A curtain. Is God hidden because we are nearsighted, or because he hides himself?"},
+  {n:7,p:"83–93",d:"door",t:"The free Unknown",
+   one:"We must affirm our own contingent existence absolutely. That affirmation reveals God as a free person, who can speak or stay silent.",
+   moves:["Our evidence for the luminosity of being is formal, not material. It rests on our need to affirm our own existence. Ontologism and rationalism are excluded.","To affirm a contingent thing absolutely is an act of <b>will</b>, an inner factor of knowing.","A necessary affirmation of something contingent makes sense only if the contingent was posited by a free act. That act is God's creation.","So God is not a motionless ideal (<span class='lat'>semper quiescens</span>) but a free, personal power. A free person can be known only through his own self-disclosure.","Creation does not exhaust God's freedom, and our horizon reaches beyond everything short of the vision. So there is room for a further free act of God.","God either speaks or keeps silent, and man always hears one or the other."],
+   terms:["contingency","will in knowing","free positing / creation","semper quiescens","speech or silence"],
+   hook:"A closed door with someone behind it. Only he can open it, and his silence is also a message."},
+  {n:8,p:"94–108",d:"heart",t:"The free listener",
+   one:"Love sits at the heart of knowing. Our freely formed order of love decides whether we can hear.",
+   moves:["Will is an inner factor of knowledge: <span class='lat'>ens–verum–bonum convertuntur</span>.","A free act is luminous to its agent and opaque to others. It can be understood only by someone who enters into it, that is, by loving it.","God's free creating is love, so knowledge is “the radiance of love”. At the heart of human transcendence is a love of God.","We are free toward particular goods, so suicide and hatred of God are possible. Each choice forms our own order of love, and we become good or evil.","There is no neutral knowledge of God. A change of view is a conversion, and each person has the God his love deserves. Asceticism belongs to philosophy.","Man hears only if he has not narrowed his horizon by a perverse love (John 3:21)."],
+   terms:["ordo amoris","synteresis","ens-verum-bonum","freedom","conversion"],
+   hook:"A heart with an eye in it. We see God the way we love."}
+ ]},
+ {n:"Part Four",t:"The Place Where the Free Message Is Found",ch:[
+  {n:9,p:"111–120",d:"pin",t:"The question",
+   one:"Where must we listen? The place may not limit what God can say. It is man as man, and man knows receptively.",
+   moves:["The place may not be pure inwardness, ecstasy or feeling. That is the modernist error, which fixes the content of revelation “from below” (Schleiermacher's feeling of dependence, Otto's numinous).","God can disclose himself either in person (the vision) or through a representative sign, the “word”. Short of the vision, man must count on the word.","No single faculty is privileged. Man as man is the place.","God's free act is historical: unique and not deducible, unlike an instance of a natural law.","Turning to aspect 3 (“the cat is black”), human knowing is receptive. Unlike an angel's, it returns to itself only by going out into the world."],
+   terms:["locus of revelation","modernism","word as sign","receptive knowledge","historical vs natural event"],
+   hook:"A map pin with a question mark. Where should I stand to hear?"},
+  {n:10,p:"121–129",d:"clay",t:"Man as a material essence",
+   one:"Receptive knowing requires the knower's being to be “the being of another”: prime matter. So man is spirit in matter, knowing through the senses.",
+   moves:["Puzzle: if knowing is self-presence, how can knowledge be received from another?","Solution: the knower's being is the being of an empty, real possibility of being, <span class='lat'>materia prima</span>. This is a metaphysical principle, not the matter of chemistry.","<span class='lat'>Anima forma corporis</span> (Council of Vienne). Receptive knowledge is sense knowledge.","The knower and his first object share a structure, so the first object is material. Matter is the subject of a repeatable “whatness”, the principle of individuation.","Man is a sensate spirit. The soul, as spirit, goes out into matter of itself (<span class='lat'>anima tabula rasa</span>)."],
+   terms:["materia prima","forma","anima forma corporis","principium individuationis","tabula rasa"],
+   hook:"A clay pot, empty but real. Matter is the open space in which spirit receives."},
+  {n:11,p:"130–139",d:"people",t:"Man as historical spirit",
+   one:"Matter makes us spatial, temporal and one of many. Freedom in that setting is what makes human history.",
+   moves:["Matter is the root of repetition, number and quantity, and so of spatiality.","Matter is also the root of temporality: a material thing can never realize all its possibilities at once.","So man is one of many. Humanity as a whole shows what each person is, and man is real only as part of humanity.","Space and time are interior to him, not a stage he is set on. Nature has change but no history. History exists where freedom unfolds among persons in space and time.","This is Thomist: no innate ideas, no Augustinian illumination. Angels have <span class='lat'>scientia quasi activa</span>. Motion is the act of the mover, taking place in the moved."],
+   terms:["spatiality","temporality","humanity / race","historicity","co-world (Metz)"],
+   hook:"Three stick figures on a timeline: many, in time, together."},
+  {n:12,p:"140–149",d:"window",t:"Spirit and historicality: being and appearance",
+   one:"We reach being, and God, only by turning to the world, which Rahner calls “appearance”. Never apart from it.",
+   moves:["The spirit produces sensibility as its own faculty and enters matter in order to become spirit. We reach God only by going out into the world.","“Appearance” means everything that shows itself to receptive knowing, man and history included. It does not mean illusion.","The Vorgriff is not an innate idea or an intuition of being. It is the a priori horizon for grasping an a posteriori object.","Three factors in knowing: the sensible appearance, the opening onto being, and the existent thing as their synthesis.","(1) Being is disclosed only in appearance: <span class='lat'>nihil sine phantasmate intelligit anima</span>. (2) In appearance, the most general structures of being are opened up. Open question: can a being that does not appear show itself in its own particular character?"],
+   terms:["appearance (Erscheinung)","conversio ad phantasma","a priori horizon","transcendentals"],
+   hook:"A window. The light of being comes only through the view of the world."},
+  {n:13,p:"150–163",d:"bubble",t:"The human historicity of a possible revelation",
+   one:"Anything can be said in the human word, by negation. Revelation comes at a point in history, so man must turn to history to hear it.",
+   moves:["Proposition (3): every being can be made objective through the word, within the horizon of worldly appearance.","How: through negation and the analogy of having-being. Rahner's geometry example: fixed points in a known region can locate any point in the whole plane.","The word is the synthesis of an intra-worldly objectivity and a transcendental negation, which makes it the place of encounter.","Revelation must come in human speech, or it would tear man out of his nature. So it happens at a point in history, and others recall it through historical memory.","Why we must turn to history: spirit must turn to appearance, and man in history is the fullest appearance. Rationalism, which gives existence a non-historical foundation, is unspiritual.","Further questions he leaves open: miracle as a sign that confirms the negation in the word; tradition; “human-historical simultaneity”."],
+   terms:["negation","word","historical memory","miracle as sign","tradition"],
+   hook:"A speech bubble that says “not…”. God is spoken in our words by negating them."}
+ ]},
+ {n:"Part Five",t:"Conclusion",ch:[
+  {n:14,p:"167–180",d:"bridge",t:"The philosophy of religion and theology",
+   one:"Genuine philosophy of religion is fundamental-theological anthropology: our readiness for theology, which it can never calculate in advance.",
+   moves:["Every other science is anthropology. Theology exists only because God has spoken.","Theology presupposes a fundamental-theological anthropology, and that is the philosophy of religion proper. It contains natural theology and metaphysical anthropology.","It can impose no law on theology. Its role is readiness, the <span class='lat'>facienti quod in se est</span> applied to knowledge. Even the readiness is finally God's gift.","Back to Ch 2: it fills the gap in fundamental theology; philosophy is Christian when it gives itself up to theology; it unites both Protestant types, positive openness together with unearned grace.","Apologetic close: anyone who expects God in one place in history is well on the way to Catholic faith. Rahner calls the Church the <span class='lat'>signum elevatum in nationibus</span>; Metz's note adds universal grace in other religions.","The end is a new beginning: the task must be done again from theology's side."],
+   terms:["fundamental-theological anthropology","theologia naturalis","signum elevatum","extra ecclesiam","silence of God"],
+   hook:"A bridge from philosophy's bank to a door on theology's side. Philosophy builds the bridge, but cannot open the door."}
+ ]}
+];
+$("#chapterParts").innerHTML=PARTS.map(P=>`<div class="part"><div class="part-head"><h3>${esc(P.n)} · ${esc(P.t)}</h3><span class="mono">Ch ${P.ch[0].n}${P.ch.length>1?"–"+P.ch[P.ch.length-1].n:""}</span></div><div class="cards">${P.ch.map(c=>`
+<article class="ch" id="ch${c.n}">
+  <div class="ch-top">${doodle(c.d,"Sketch for chapter "+c.n)}<div><div class="num">CH ${c.n} · pp. ${c.p}</div><h4>${esc(c.t)}</h4></div></div>
+  <p class="one">${c.one}</p>
+  <ul>${c.moves.map(m=>`<li>${m}</li>`).join("")}</ul>
+  <div class="terms">${c.terms.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+  <div class="hook">⟶ ${esc(c.hook)}</div>
+</article>`).join("")}</div></div>`).join("");
+
+/* ---------- memory palace ---------- */
+const ROOMS=[
+ ["Front door","1","Two keys hang on one ring, labelled Philosophy and Theology. One root."],
+ ["Porch","2","Three signposts. One for fundamental theology, which skips a step; one for a philosopher being baptized; and two arrows marked + and −, the Protestant types."],
+ ["Hallway","3","A lamp that lights itself first, then the hall. Being is present to itself."],
+ ["Staircase","4","A stone on the bottom step, a person halfway up, the sun at the top with no stair beyond it. Analogy of having-being."],
+ ["Window at the landing","5","A huge ear pressed to the glass, straining toward the horizon. The Vorgriff."],
+ ["Living room","6","A heavy curtain, with two intruders behind it: a mystic in ecstasy and someone claiming the vision by right."],
+ ["Study","7","A locked door with a person behind it. Only he can open it. He may speak or stay silent."],
+ ["Kitchen hearth","8","A fire, with an eye in its heart. You see by the warmth you have kept."],
+ ["Dining table","9","A map with a pin stuck in it and a question mark: where do I listen?"],
+ ["Garden","10","Damp clay in an empty pot, real but formless. Prime matter."],
+ ["Gallery of family photos","11","Rows of people, each with a date. Many, in time, together."],
+ ["Picture window","12","Through it, the whole world. The light of being comes only through this view."],
+ ["Mat by the back door","13","A letter has arrived, postmarked with a date and place. It speaks of God by saying “not this”."],
+ ["Chapel","14","A bridge from the house to the chapel door. The door can only be opened from inside."]
+];
+$("#palaceGrid").innerHTML=ROOMS.map(r=>`<div class="room"><div class="ch-ref">STOP → CH ${r[1]}</div><div class="where">${esc(r[0])}</div><p>${esc(r[2])}</p></div>`).join("");
+
+/* ---------- foils ---------- */
+const FOILS=[
+ ["Ch 2, 14","Neo-scholastic fundamental theology","It proves that revelation is possible and that it has happened, but never asks why man is a priori a hearer, or why he must look to history.","Rahner supplies the missing piece: the ontology of the potentia oboedientialis."],
+ ["Ch 2","Lessing's “ditch”","Accidental truths of history can never ground necessary truths of reason.","If man is historical in his very spirit, a historical foundation for existence is unavoidable (Ch 11–13)."],
+ ["Ch 2, 14","Protestant type A: revelation as an expression of religious subjectivity","Revelation becomes the outward form of what is already in man (feeling, value, a call to decide). The sign is +.","Man's openness is positive but does not anticipate the content. Revelation remains free grace."],
+ ["Ch 2, 14","Protestant type B: dialectical “No”","God appears only as judgment on all that is finite. The sign is −. Theology ends up as a sheer No to man.","Man has a real, positive receptivity, and the Word can become flesh. Rahner's view holds both types together."],
+ ["Ch 6","Semi-rationalism and Hegel","If man is open to all, revelation is only the self-unfolding of his reason, the God of the philosophers.","God is free and personal. A free person is known only through his own self-disclosure (Ch 7)."],
+ ["Ch 6","Natural mysticism","An ecstasy in which man touches the infinite without any object would make every word superfluous.","Human knowing is always a unity of transcendence and appearance (Ch 12–13). We wait for a word, not for an escape from the world."],
+ ["Ch 6","The beatific vision as natural goal","If the vision were owed to us, revelation would only be an early announcement.","It cannot be shown to be the natural goal, so God remains the free Unknown."],
+ ["Ch 9","Modernist placement: feeling and the numinous","Schleiermacher and Otto fix the content of revelation “from below”, by a religious structure in man.","The place of revelation may set no a priori limit on its content. Man as man is the place."],
+ ["Ch 8","The neutral observer","The assumption that we first know God neutrally and then decide whether to love him.","Knowledge of God is shaped by one's order of love. There is no neutral objectivity about God."],
+ ["Ch 13","Rationalism / Enlightenment","Giving existence a foundation outside history.","Rahner calls this “non-human and therefore unspiritual”. The spirit must turn to history."]
+];
+$("#foilGrid").innerHTML=FOILS.map(f=>`<div class="foil"><div class="vs">vs · ${esc(f[0])}</div><h4>${esc(f[1])}</h4><p><b>Claim / risk:</b> ${esc(f[2])}</p><p><b>Rahner:</b> ${esc(f[3])}</p></div>`).join("");
+
+/* ---------- flashcards ---------- */
+const CARDS=[
+ ["Potentia oboedientialis","1–2","The human capacity to hear a possible free revelation from God. It is not a claim on God, only an openness that a gift can freely fill. The book's subtitle could be “ontology of the potentia oboedientialis”."],
+ ["Hearer of the word","13–14","Man as a receptive, historical spirit who stands in freedom before the God of a possible revelation, and must listen for it in his history, in human words."],
+ ["Philosophy of religion (Rahner's sense)","1, 14","Not the construction of a natural religion. It is the analysis of man's readiness to listen. Its real name is fundamental-theological anthropology."],
+ ["Fundamental-theological anthropology","14","The understanding of the human being that theology must presuppose in order to be heard at all. Rahner says it is the philosophy of religion proper."],
+ ["Three aspects of the question about being","3","(1) We ask about being as such. (2) We must ask, because being is not simply given to us. (3) We ask about the being of an existent, which marks the ontological difference."],
+ ["Luminosity of being (Beisichsein)","3","Being and knowing are originally one: to be is to be present to oneself. First proposition of general ontology."],
+ ["Omne ens est verum","3","Every being is intelligible. Knowability is a transcendental feature of being, so metaphysical irrationalism is excluded."],
+ ["Reditio completa in seipsum","3, 5","The complete return of the subject into itself. It marks spirit, which can set itself over against its object in judgment and freedom."],
+ ["Analogy of “having-being”","4","Being belongs to things in degrees. The degree of self-presence equals the degree of having-being, from matter up to God. This answers the charge of pantheism. The term is Metz's."],
+ ["Vorgriff (“pre-concept”)","5","The spirit's a priori reach beyond each object toward unlimited being. It makes abstraction, judgment and freedom possible, and implicitly affirms God without presenting him as an object."],
+ ["Excessus","5–6","Aquinas's term for the reach beyond the finite. We know God's infinity only through this negating move past the finite."],
+ ["Why the Vorgriff is not an a priori proof","5","It shows itself only in the a posteriori knowing of a real finite thing. It is the epistemological version of the classic proofs."],
+ ["Affirmation before negation","5","The Vorgriff aims at being, not at nothing. Unlimited being shows the finite to be finite. Nothing does not come first."],
+ ["Quodammodo omnia","6","The soul is “in a way all things”. Taken naively, it seems to make revelation superfluous: the problem of Part Three."],
+ ["De facto vs intrinsic hiddenness","6","Knowing God only by negation shows our blindness. Revelation needs God's hiddenness in himself, which is grounded in his freedom."],
+ ["Will in the act of knowing","7–8","To affirm one's own contingent existence absolutely is an act of will. So knowledge of being has a volitional core: ens–verum–bonum."],
+ ["God as free person","7","Since our necessary affirmation of contingency points to a free act that posits us, God is a free, personal power, not a motionless ideal (semper quiescens)."],
+ ["Speech or silence","7, 14","Before a free God, man always hears something: either a word or a silence. Even silence tells him something, and listening to it can fulfil him."],
+ ["Ordo amoris","8","The order of one's love, partly God-given and partly formed by free choices. It shapes what one can know of God. There is no neutral knowledge of God."],
+ ["Second proposition of anthropology","8","Man stands in free love before the God of a possible revelation (p. 108)."],
+ ["Rules for the “place” of revelation","9","It must not limit the content a priori. Short of the vision, revelation comes through a representative sign (the word). Man as man, not one faculty, is the place."],
+ ["Receptive knowledge","9–10","Man has knowledge only when an object shows itself to him. He returns to himself only by going out into the world. Contrast the angel."],
+ ["Materia prima","10","The empty, real possibility of being, really distinct from act. It is a metaphysical principle, not physical matter. Receptive knowing requires it."],
+ ["Anima forma corporis","10","The soul is the form of the body (Council of Vienne). Man is sensate spirit: the spirit itself goes out into matter."],
+ ["Matter → space, time, plurality","11","Matter grounds repeatability, number and quantity (space), never-all-at-once (time), and being one of many (humanity)."],
+ ["History vs nature","11","Nature changes but has no history, because its phases are cases of general laws. History is freedom unfolding among persons in space and time."],
+ ["Appearance (Erscheinung)","12","Everything that shows itself to receptive knowing, man and history included. Being is disclosed only in appearance. It does not mean illusion."],
+ ["Nihil sine phantasmate intelligit anima","12","The soul understands nothing without a sensory image, even when it thinks of God."],
+ ["Third proposition of ontology / word","13","Every existent can be made objective through the word, within the horizon of worldly appearance, by negation."],
+ ["Negation in the word","13","A concept drawn from appearance, then negated or stretched along the analogy of having-being, can name what never appears. The “not” is carried by words."],
+ ["Third proposition of anthropology","13","Man must listen for a historical revelation of God, given in his history and possibly in human speech (p. 161)."],
+ ["Why revelation happens at a point in history","13","It must take human speech or it would tear man out of his nature. So it is located in space and time and handed on by memory and tradition."],
+ ["Miracle (in this book)","13","A sign, not only a suspension of natural law. Breaking the closed natural context confirms that the negation in the word of revelation is objective."],
+ ["Christian philosophy","2, 14","Philosophy is Christian when it makes man ready to hear: a praeparatio evangelii. It is not a negative norm or a baptism added afterward."],
+ ["Transcendental vs categorical revelation","notes","God's graced self-communication to human transcendence, and its historical expression in word and event. These are Metz's notes in this edition, not the 1941 text."],
+ ["Supernatural existential","1 n.8","A grace-given modification of human transcendence (Rahner's later concept). Metz flags it here, but the book methodically sets it aside."]
+];
+const PART_OF=ch=>{const n=parseInt(ch,10);if(isNaN(n))return 9;return n<=2?1:n<=5?2:n<=8?3:n<=13?4:5};
+const FILTERS=[["all","All"],["1","Part 1"],["2","Part 2"],["3","Part 3"],["4","Part 4"],["5","Part 5"]];
+let known=new Set(store.get("hotw-known",[]));
+let filter="all", onlyNew=false, order=CARDS.map((_,i)=>i), deck=[], pos=0;
+function buildDeck(){
+  deck=order.filter(i=>(filter==="all"||String(PART_OF(CARDS[i][1]))===filter||(filter==="5"&&PART_OF(CARDS[i][1])===9))&&(!onlyNew||!known.has(i)));
+  if(pos>=deck.length)pos=0; show();
+}
+function show(){
+  const f=$("#flip"); f.classList.remove("on");
+  if(!deck.length){$("#fcTerm").textContent="All done here 🎉";$("#fcDef").textContent="Reset progress or pick another filter.";$("#fcMetaF").textContent="";$("#fcMetaB").textContent="";$("#fcPos").textContent="0 / 0";stats();return}
+  const c=CARDS[deck[pos]];
+  $("#fcTerm").textContent=c[0];$("#fcDef").textContent=c[2];
+  const m="CH "+c[1]+(known.has(deck[pos])?" · ✓ known":"");$("#fcMetaF").textContent=m;$("#fcMetaB").textContent=c[0]+" · CH "+c[1];
+  $("#fcPos").textContent=(pos+1)+" / "+deck.length; stats();
+}
+function stats(){$("#fcKnown").textContent=known.size;$("#fcTotal").textContent=CARDS.length;$("#fcBar").style.width=(100*known.size/CARDS.length)+"%"}
+function flip(){$("#flip").classList.toggle("on")}
+function next(){if(deck.length){pos=(pos+1)%deck.length;show()}}
+function prev(){if(deck.length){pos=(pos-1+deck.length)%deck.length;show()}}
+$("#flip").addEventListener("click",flip);
+$("#flip").addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}else if(e.key==="ArrowRight"){next()}else if(e.key==="ArrowLeft"){prev()}});
+$("#fcNext").onclick=next;$("#fcPrev").onclick=prev;
+$("#fcGot").onclick=()=>{if(!deck.length)return;known.add(deck[pos]);store.set("hotw-known",[...known]);if(onlyNew){buildDeck()}else next()};
+$("#fcAgain").onclick=()=>{if(!deck.length)return;known.delete(deck[pos]);store.set("hotw-known",[...known]);const i=deck.splice(pos,1)[0];deck.push(i);if(pos>=deck.length)pos=0;show()};
+$("#fcShuffle").onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}pos=0;buildDeck()};
+$("#fcReset").onclick=()=>{known.clear();store.set("hotw-known",[]);buildDeck()};
+$("#fcOnlyNew").onclick=e=>{onlyNew=!onlyNew;e.currentTarget.setAttribute("aria-pressed",String(onlyNew));pos=0;buildDeck()};
+$("#fcFilters").innerHTML=FILTERS.map(([k,l])=>`<button type="button" class="btn" data-f="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
+$("#fcFilters").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;filter=b.dataset.f;document.querySelectorAll("#fcFilters button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));pos=0;buildDeck()});
+document.addEventListener("keydown",e=>{const sec=$("#cards").getBoundingClientRect();if(sec.top<innerHeight*.6&&sec.bottom>innerHeight*.3&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)&&document.activeElement!==$("#flip")){if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev()}});
+buildDeck();
+
+/* ---------- quiz ---------- */
+const QUIZ=[
+ {q:"What does Rahner mean by the potentia oboedientialis in this book?",o:["A natural claim on God's revelation that he must satisfy","Man's capacity to hear a possible free word of God, without any claim on it","Supernatural grace raising the soul to share God's life","The Church's teaching authority"],a:1,w:"It is an openness that can only be freely called, never a right. In Ch 2 he says explicitly that he means the capacity for the word, not for elevating grace, though Metz's note says the two cannot finally be separated."},
+ {q:"The first proposition of general ontology says that…",o:["Being is the emptiest of concepts","Being is will","Being is knowing and being known in an original unity (luminosity)","Being is disclosed only in matter"],a:2,w:"Ch 3: to be is to be present to oneself. Omne ens est verum, and being and knowing are unius generis."},
+ {q:"Why does Rahner introduce the “analogy of having-being” (Ch 4)?",o:["To prove the Trinity","To block the inference that everything is absolute consciousness (pantheism, idealism)","To explain miracles","To defend Lessing"],a:1,w:"The one who asks is not identical with being. Self-presence varies with the degree to which a thing “has” being: matter, then man, then God."},
+ {q:"Toward what is the Vorgriff (“pre-concept”) directed?",o:["Toward nothing, which reveals finitude","Toward a hidden object that is never known","Toward unlimited being, which implicitly affirms God","Toward the sum of sensible objects"],a:2,w:"Affirmation makes negation possible, not the reverse. God is affirmed implicitly but not given as an object."},
+ {q:"Why is Rahner's argument in Ch 5 not an a priori proof of God?",o:["Because it relies on Scripture","Because the Vorgriff occurs only in knowing a real, a posteriori finite thing","Because it is merely probable","Because it relies on feeling"],a:1,w:"It is the epistemological version of the classic proofs: affirming that a thing is finite requires affirming esse absolutum."},
+ {q:"What problem opens Part Three (Ch 6)?",o:["Man is too limited to receive anything","If man is open to everything and being is light, revelation seems superfluous","History is unknowable","God does not exist"],a:1,w:"Quodammodo omnia seems to leave revelation as the mere unfolding of reason, the semi-rationalism Vatican I rejected."},
+ {q:"Which two assumptions in Ch 6 would make revelation superfluous?",o:["Deism and atheism","Natural mysticism, and the beatific vision as man's natural goal","Fideism and ontologism","Pelagianism and Jansenism"],a:1,w:"A direct, objectless grasp of the infinite, or an owed vision, would make any word from God redundant."},
+ {q:"In Ch 7, man's necessary affirmation of his own contingent existence reveals…",o:["That man is necessary","That knowledge has a core of will, and that God freely posits the finite","That being is irrational","That God is an impersonal ideal"],a:1,w:"A necessary affirmation of something contingent is intelligible only as following from a free positing, God's creation. So God is a free person who can speak or stay silent."},
+ {q:"Why is there no “neutral” knowledge of God, according to Ch 8?",o:["Because God is unknowable","Because the concrete knowledge of God is shaped by one's freely formed order of love","Because only revelation gives knowledge","Because reason is corrupt"],a:1,w:"Each person has the God that corresponds to his love. A change in such knowledge is a conversion. Asceticism belongs to philosophy."},
+ {q:"Which rule governs the “place” of a possible revelation (Ch 9)?",o:["It must be a mystical experience","It must be a feeling of absolute dependence","It must not limit in advance what God can reveal","It must be a rational deduction"],a:2,w:"Otherwise revelation becomes the counterpart of a religious structure “from below”, the modernist error. Man as man is the place."},
+ {q:"What is materia prima in Ch 10?",o:["The smallest physical particle","An empty but real possibility of being, the metaphysical condition of receptive knowing","Sense data","The body as opposed to the soul"],a:1,w:"It is not chemical matter. It is required because a knower who receives must have his being as “the being of another”."},
+ {q:"Why does nature have no history, while man does (Ch 11)?",o:["Nature is too slow","Nature's phases are cases of general laws, while history needs free persons in space and time","Nature is unknowable","Man invented calendars"],a:1,w:"Historicity requires the uniqueness of freedom spread out among many persons in space and time."},
+ {q:"Nihil sine phantasmate intelligit anima means that…",o:["The soul understands nothing without a sensory image, even when it thinks of God","Imagination is unreliable","Only phantoms are known","The soul knows itself directly"],a:0,w:"Ch 12: being is disclosed only in appearance. Even metaphysical reflection goes through objects."},
+ {q:"How can the human word speak of realities that never appear (Ch 13)?",o:["Through mystical ecstasy","Through negation and the analogy of having-being, starting from appearance","Through innate ideas","It cannot"],a:1,w:"The geometry example: fixed points in a known region can locate points outside it. The word bears the “not”."},
+ {q:"Why must man turn to history to listen?",o:["Because history is entertaining","Because spirit must turn to appearance, and man in history is the fullest appearance","Because the Church says so","Because reason fails"],a:1,w:"Turning away from history would contradict human spirit itself. Rationalism, a non-historical foundation, is unspiritual."},
+ {q:"What does Ch 14 call genuine philosophy of religion?",o:["Natural religion","Comparative religion","Fundamental-theological anthropology","Scholastic theology"],a:2,w:"It is the human readiness for theology. It can neither coerce theology nor calculate it in advance."},
+ {q:"What happens if God chooses to remain silent?",o:["Man's spirit is frustrated and meaningless","Man still hears that silence, and can reach his highest fulfilment by listening to it","Philosophy replaces theology","Revelation occurs anyway"],a:1,w:"Ch 1 and 14: even silence tells us how God freely relates to us."},
+ {q:"In Ch 2, what do the two Protestant types have in common?",o:["Both deny God","Both make revelation the necessary complement of man, with either a positive or a negative sign","Both are Thomist","Both reject Scripture"],a:1,w:"Type A: God as the meaning of human existence (+). Type B: God as the “No” to man (−). Rahner combines a positive openness with grace that is never owed."},
+ {q:"Which idea in this English edition comes chiefly from Metz's revision?",o:["Man is spirit","The distinction between transcendental and categorical revelation","Omne ens est verum","Man as historical"],a:1,w:"Metz's 1963 preface says he added it, mostly in the notes, together with the “analogy of having-being”."}
+];
+let qOrder=QUIZ.map((_,i)=>i),right=0,answered=0;
+function renderQuiz(){
+  right=0;answered=0;
+  $("#quizList").innerHTML=qOrder.map((qi,k)=>{const Q=QUIZ[qi];return `<div class="q" data-q="${qi}"><div class="qn">Q${k+1}</div><div class="qt">${esc(Q.q)}</div><div class="opts">${Q.o.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div><div class="why" hidden></div></div>`}).join("");
+  updScore();
+}
+function updScore(){$("#score").textContent=right+" / "+answered+" (of "+QUIZ.length+")"}
+$("#quizList").addEventListener("click",e=>{
+  const b=e.target.closest("button.opt");if(!b)return;
+  const box=b.closest(".q");if(box.dataset.done)return;box.dataset.done="1";
+  const Q=QUIZ[+box.dataset.q],j=+b.dataset.j;answered++;
+  box.querySelectorAll("button.opt").forEach(x=>{x.disabled=true;if(+x.dataset.j===Q.a)x.classList.add("right")});
+  if(j===Q.a){right++}else b.classList.add("wrong");
+  const w=box.querySelector(".why");w.hidden=false;w.innerHTML=(j===Q.a?"<b>Right.</b> ":"<b>Not quite.</b> ")+esc(Q.w);updScore();
+});
+$("#qShuffle").onclick=()=>{for(let i=qOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qOrder[i],qOrder[j]]=[qOrder[j],qOrder[i]]}renderQuiz()};
+renderQuiz();
+
+const RECALL=[
+ ["Give the whole argument in five sentences.","(1) The question about being is unavoidable, so metaphysics is always an analysis of man. (2) Being is luminous, and man is spirit, open to all being: so God can speak and man can hear. (3) Because we must affirm our contingent existence, God appears as a free person who may speak or stay silent, and we stand before him in free love. (4) As receptive, material and therefore historical spirit, man meets being only in appearance, and anything can be said in the word by negation. (5) So man must listen for God's possible word in history. That is the potentia oboedientialis, and its study is philosophy of religion as fundamental-theological anthropology."],
+ ["Why doesn't man's unlimited openness make revelation unnecessary?","Openness (the Vorgriff) is a horizon, not a possession. We know God's infinity only negatively. More decisively, God is a free person, and a free person can be known only through his own free self-disclosure. Creation does not exhaust God's freedom, and our horizon is wider than everything short of the vision (Ch 6–7)."],
+ ["Why must revelation be historical and verbal, and not mystical?","Human knowing is a unity of transcendence and sensible appearance (Ch 10–12). A revelation that bypassed appearance would tear man out of his nature and would in any case have to be translated into human speech. The word can carry anything by negation, so revelation is expected as a word at a datable point in history (Ch 13)."],
+ ["How does Rahner avoid both rationalism and fideism?","Against rationalism: philosophy cannot work out or limit the content of revelation, because God is free. Against fideism: without a philosophical account of the hearer, theology becomes a sheer “No” to man or falls prey to uncritical philosophy (end of Ch 2). Philosophy is the readiness for theology, not its rival."],
+ ["What does the “silence of God” do in the argument?","It shows that revelation is free. Man is the hearer either way, and even silence is a kind of message about God's free relation to him. That makes the potentia oboedientialis an openness, not a claim (Ch 1, 7, 14)."]
+];
+$("#recallList").innerHTML=RECALL.map(r=>`<details class="recall"><summary>${esc(r[0])}</summary><div>${esc(r[1])}</div></details>`).join("");
+
+/* ---------- glossary ---------- */
+const GLOSS=[
+ ["Auditus / intellectus","1","hearing and understanding. Positive theology joins them in one act."],
+ ["Theologia naturalis","2, 14","natural theology, which lies inside general ontology."],
+ ["Mysterium stricte dictum","2","a mystery in the strict sense, knowable only if God speaks it."],
+ ["Lex naturalis","2","the natural law. Rahner asks whether listening for commands beyond it belongs to human nature."],
+ ["Praeparatio evangelii","2, 14","a preparation for the gospel: philosophy's Christian role."],
+ ["Naturaliter christianus","2","“naturally Christian”: man as ready to receive revelation."],
+ ["Omne ens est verum","3","every being is true, that is, intelligible."],
+ ["Quidquid esse potest, intelligi potest","3","whatever can be, can be understood."],
+ ["Intellectus et intelligibile unius generis","3","the knower and the knowable are of one kind."],
+ ["Reditio (completa) subiecti in seipsum","3, 5","the (complete) return of the subject into itself."],
+ ["Esse actu","3","actual being, Aquinas's basic concept."],
+ ["Noēsis noēseōs","4","“thinking of thinking”: absolute self-presence, with nothing left to ask."],
+ ["Intellectus agens","5","the agent intellect, here the faculty of the Vorgriff."],
+ ["Ens commune / sub ratione entis","5","being in general / under the aspect of being."],
+ ["Omnia cognoscentia cognoscunt implicite Deum…","5","all knowers implicitly know God in whatever they know (De Ver. 22.1)."],
+ ["Quodammodo omnia","6","the soul is in a way all things."],
+ ["Visio beatifica / lumen gloriae","6","the beatific vision, and the light of glory needed for it."],
+ ["Desiderium naturale","6","the natural desire for the vision of God (Aquinas)."],
+ ["Semper quiescens","7","always at rest: God as a mere ideal. Rahner rejects this view."],
+ ["Ens, verum, bonum convertuntur","8","being, the true and the good are interchangeable."],
+ ["Synteresis","8","the inborn grasp of the true order of love."],
+ ["Materia prima / forma","10","prime matter (empty real potency) / form (act)."],
+ ["Anima forma corporis","10","the soul is the form of the body (Vienne, Denz. 481)."],
+ ["Principium individuationis","10","the principle of individuation: matter."],
+ ["Anima tabula rasa","10–11","the soul as a blank slate: no innate ideas."],
+ ["Motus est actus moventis / in moto","11","motion is the act of the mover, taking place in the moved."],
+ ["Scientia quasi activa","11","the angels' “quasi-active” knowledge, not received from things."],
+ ["Nihil sine phantasmate intelligit anima","12","the soul understands nothing without a phantasm, a sensory image."],
+ ["Facienti quod in se est, Deus non denegat gratiam","14","to one who does what lies in him, God does not refuse grace. Rahner applies it to knowledge."],
+ ["Signum elevatum in nationibus","14","a sign raised among the nations: the Church (Vatican I)."]
+];
+$("#glossList").innerHTML=GLOSS.map(g=>`<div><dt class="lat">${esc(g[0])}</dt><dd>${esc(g[2])}<span class="mono">Ch ${esc(g[1])}</span></dd></div>`).join("");
+})();
+</script>
+</body>
+</html>
