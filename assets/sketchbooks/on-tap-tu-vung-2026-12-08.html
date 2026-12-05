@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ôn tập từ vựng 8/12 | Gia Ân</title>
+<meta name="description" content="Thẻ ghi nhớ và bài điền vào chỗ trống ôn tập 76 cụm từ trong bài Lớp tiếng Anh Đan Viện Mỹ Ca ngày 8 tháng 12 năm 2026.">
+<link rel="icon" type="image/png" href="../images/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg:#fffae6; --card:#ffffff; --ink:#1b2333; --muted:#5b6476; --line:#e4dcc2;
+  --navy:#003366; --gold:#ffcc00; --blue:#0072ce; --blue-soft:#e6f2fc;
+  --ok:#1f7a45; --ok-soft:#e3f4ea; --bad:#b3261e; --bad-soft:#fbe7e5;
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Open Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#10161f; --card:#18202c; --ink:#e7ebf2; --muted:#a2abbb; --line:#2c3646;
+  --navy:#9cc3ff; --gold:#ffd84d; --blue:#6cb6ff; --blue-soft:#1c2c42;
+  --ok:#6fd39a; --ok-soft:#15301f; --bad:#ff8b80; --bad-soft:#3a1a18; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:46rem;margin:0 auto;padding:1.25rem 1rem 3rem}
+.back{font-weight:700;color:var(--blue);text-decoration:none;font-size:.9rem}
+h1{font:700 clamp(1.5rem,4vw,2rem)/1.2 var(--serif);color:var(--navy);margin:.75rem 0 .25rem}
+.lede{color:var(--muted);margin:0 0 1.25rem}
+.bar{display:block;width:3rem;height:4px;background:var(--gold);margin-top:1rem}
+.tabs{display:flex;gap:.25rem;border-bottom:2px solid var(--line);margin-bottom:1.25rem;flex-wrap:wrap}
+.tabs button{font:600 .95rem var(--sans);background:none;border:0;padding:.6rem .9rem;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--navy);border-color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1rem}
+.row label{font-size:.85rem;color:var(--muted)}
+select,.btn{font:600 .9rem var(--sans);border-radius:6px;padding:.5rem .8rem;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn{cursor:pointer}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme:dark){.btn.primary{color:#0d1520}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,select:focus-visible,.card:focus-visible,.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.progress{font-size:.85rem;color:var(--muted);margin-left:auto}
+.meter{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:1rem}
+.meter i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.card{perspective:1200px;cursor:pointer;height:16rem;margin-bottom:1rem}
+.card-inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--navy);border-radius:10px;padding:1.25rem;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.face.back{transform:rotateY(180deg);border-top-color:var(--gold)}
+.kind{font:700 .7rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.big{font:600 clamp(1.3rem,4.5vw,1.75rem)/1.3 var(--serif);color:var(--navy)}
+.mid{font:600 1.15rem/1.4 var(--serif)}
+.ex{font:italic 1rem/1.5 var(--serif);color:var(--muted);margin-top:.75rem}
+.hint{font-size:.8rem;color:var(--muted);margin-top:1rem}
+.mark{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+.btn.know{border-color:var(--ok);color:var(--ok)}
+.btn.again{border-color:var(--bad);color:var(--bad)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.25rem;margin-bottom:1rem}
+.q-type{font:700 .72rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.q-text{font:600 1.2rem/1.45 var(--serif);margin:.4rem 0 1rem}
+.opts{display:grid;gap:.5rem}
+.opt{text-align:left;font:1rem/1.4 var(--sans);padding:.7rem .9rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--ink)}
+.opt:disabled{cursor:default}
+.feedback{margin-top:.8rem;font-size:.95rem}
+.feedback b.ok{color:var(--ok)} .feedback b.no{color:var(--bad)}
+.score{font:700 2.5rem var(--serif);color:var(--navy);margin:.25rem 0}
+.review li{margin-bottom:.6rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem;background:var(--card)}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 .75rem var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.en{font:600 1rem var(--serif);color:var(--navy)}
+td .ex{margin-top:.2rem;font-size:.9rem}
+.speak{background:none;border:1px solid var(--line);border-radius:50%;width:2.2rem;height:2.2rem;cursor:pointer;color:var(--blue);font-size:1rem;margin-top:.75rem}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<style>
+.answer-row{display:flex;gap:.5rem;flex-wrap:wrap}
+.answer-row input{flex:1 1 12rem;font:1.05rem var(--sans);padding:.65rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.answer-row input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.answer-row input.right{border-color:var(--ok);background:var(--ok-soft)}
+.answer-row input.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.q-hint{font-size:.9rem;color:var(--muted);margin:-.4rem 0 .9rem}
+.blank{display:inline-block;min-width:4.5rem;border-bottom:2px solid var(--navy);margin:0 .15rem}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="../../2026/12/lop-tieng-anh-dan-vien-my-ca-08-12-2026/" target="_top">← Về bài học</a>
+  <span class="bar" aria-hidden="true"></span>
+  <h1>Ôn tập từ vựng · 8/12/2026</h1>
+  <p class="lede">76 cụm từ trong bài suy niệm “Prepare a way for the Lord!” (Chúa nhật II Mùa Vọng): cụm động từ, động từ + giới từ, kết hợp từ và cụm danh từ.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-cards" aria-controls="p-cards" aria-selected="true">Thẻ ghi nhớ</button>
+    <button role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="false">Điền vào chỗ trống</button>
+    <button role="tab" id="t-list" aria-controls="p-list" aria-selected="false">Danh sách từ</button>
+  </div>
+
+  <section id="p-cards" role="tabpanel" aria-labelledby="t-cards">
+    <div class="row">
+      <label for="c-set">Nhóm</label>
+      <select id="c-set"></select>
+      <label for="c-dir">Mặt trước</label>
+      <select id="c-dir"><option value="en">Tiếng Anh</option><option value="vi">Tiếng Việt</option></select>
+      <button class="btn" id="c-shuffle">Xáo thẻ</button>
+    </div>
+    <div class="meter"><i id="c-meter"></i></div>
+    <div class="card" id="card" tabindex="0" role="button" aria-label="Lật thẻ">
+      <div class="card-inner">
+        <div class="face front"><div class="kind" id="f-kind"></div><div class="big" id="f-main"></div><div class="hint">Bấm vào thẻ hoặc nhấn phím cách để lật</div></div>
+        <div class="face back"><div class="kind" id="b-kind"></div><div class="mid" id="b-main"></div><div class="ex" id="b-ex"></div><button class="speak" id="b-speak" title="Nghe phát âm" aria-label="Nghe phát âm" hidden>🔊</button></div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn" id="c-prev" aria-label="Thẻ trước">← Trước</button>
+      <div class="mark"><button class="btn again" id="c-again">Chưa thuộc</button><button class="btn know" id="c-know">Đã thuộc ✓</button></div>
+      <button class="btn" id="c-next" aria-label="Thẻ sau">Sau →</button>
+      <span class="progress" id="c-progress"></span>
+    </div>
+    <p class="hint" id="c-empty" hidden>Bạn đã thuộc hết các thẻ trong nhóm này. Chọn nhóm khác để ôn tiếp.</p>
+    <p class="hint">Phím tắt: ← → để chuyển thẻ, phím cách để lật. Dấu “đã thuộc” chỉ lưu trong trình duyệt của bạn.</p>
+  </section>
+
+  <section id="p-quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+    <div id="quiz-start">
+      <div class="row">
+        <label for="q-len">Số câu</label>
+        <select id="q-len"><option>10</option><option selected>15</option><option>20</option><option>30</option></select>
+        <label for="q-set">Nhóm</label>
+        <select id="q-set"></select>
+      </div>
+      <div class="row">
+        <label for="q-mode">Cách trả lời</label>
+        <select id="q-mode"><option value="mc">Chọn đáp án đúng</option><option value="type">Tự gõ từ còn thiếu</option></select>
+        <button class="btn primary" id="q-begin">Bắt đầu</button>
+      </div>
+      <p class="hint">Mỗi câu là một câu ví dụ trong tài liệu, bỏ trống một từ hay một cụm từ. Chọn hoặc gõ phần còn thiếu. Khi tự gõ, có thể bấm “Gợi ý” để xem nghĩa và chữ cái đầu.</p>
+    </div>
+    <div id="quiz-run" hidden>
+      <div class="meter"><i id="q-meter"></i></div>
+      <div class="q">
+        <div class="q-type" id="q-type"></div>
+        <div class="q-text" id="q-text"></div>
+        <div class="q-hint" id="q-hint" hidden></div>
+        <div class="opts" id="q-opts"></div>
+        <form class="answer-row" id="q-form" hidden autocomplete="off">
+          <label class="sr" for="q-input">Từ còn thiếu</label>
+          <input id="q-input" type="text" autocapitalize="off" spellcheck="false" placeholder="Gõ từ còn thiếu…">
+          <button class="btn primary" type="submit" id="q-check">Kiểm tra</button>
+          <button class="btn" type="button" id="q-hintbtn">Gợi ý</button>
+        </form>
+        <div class="feedback" id="q-feedback" aria-live="polite"></div>
+      </div>
+      <div class="row"><span class="progress" id="q-progress" style="margin-left:0"></span><button class="btn primary" id="q-next" disabled style="margin-left:auto">Câu tiếp →</button></div>
+    </div>
+    <div id="quiz-end" hidden>
+      <p class="q-type">Kết quả</p>
+      <p class="score" id="q-score"></p>
+      <p id="q-verdict"></p>
+      <div id="q-review"></div>
+      <div class="row"><button class="btn primary" id="q-again">Làm lại</button><button class="btn" id="q-wrong">Ôn các câu sai bằng thẻ</button></div>
+    </div>
+  </section>
+
+  <section id="p-list" role="tabpanel" aria-labelledby="t-list" hidden>
+    <table><thead><tr><th>#</th><th>Cụm từ</th><th>Nghĩa và ví dụ</th></tr></thead><tbody id="l-body"></tbody></table>
+  </section>
+</main>
+
+<script>
+(function(){
+// [english, vietnamese, example with ___, missing word(s)]  (alternatives separated by |)
+var DATA={
+pv:["Phrasal verb",[
+["usher in","mở ra, khai mở (một thời kỳ, một điều mới)","The Second Vatican Council ushered ___ a new era for the Church.","in"],
+["wash away","rửa sạch, cuốn trôi","Only God's mercy can wash ___ our sins.","away"],
+["turn away from","quay lưng lại với, từ bỏ","Repentance means turning ___ sin and back to God.","away from"],
+["call (sb) back to","kêu gọi (ai) trở về với","Lent calls us ___ prayer, fasting and almsgiving.","back to"],
+["launch into","bắt đầu ngay, lao vào (không dạo đầu)","The speaker launched straight ___ his main point.","into"],
+["reach out to","tìm đến, giúp đỡ, liên lạc với","Our parish reaches ___ the poor every Christmas.","out to"],
+["look within","nhìn vào nội tâm, xét mình","Before confession, we look ___ and examine our conscience.","within"],
+["hold on to","níu giữ, bám lấy","Don't hold ___ anger; forgive and move on.","on to|onto"],
+["let go (of)","buông bỏ, thả ra","She finally let ___ her fear and trusted God.","go of"],
+["live out","sống ra, thực hành (một niềm tin, lý tưởng)","Saint Francis lived ___ the Gospel in poverty and joy.","out"]]],
+vp:["Động từ + giới từ",[
+["call sb to sth","mời gọi ai đến / làm gì","God calls each of us ___ holiness.","to"],
+["be met with","được đáp lại bằng","His proposal was met ___ silence.","with"],
+["open sth to","mở (lòng) đón nhận","Open your heart ___ the people around you.","to"],
+["urge sb to do","thúc giục ai làm gì","The doctor ___ him to rest.","urged"],
+["reflect on","suy ngẫm về","Take a moment to reflect ___ today's Gospel.","on"],
+["invite sb into","mời ai vào","She invited us ___ her home.","into"],
+["guide sb toward","dẫn dắt ai hướng tới","A good teacher guides students ___ the truth.","toward|towards"],
+["point sb beyond X to Y","hướng ai vượt qua X đến Y","John pointed people ___ himself to Jesus.","beyond"],
+["direct sth away from X toward Y","chuyển (sự chú ý) khỏi X hướng về Y","Try to ___ the conversation toward solutions.","direct"],
+["work in and through","hoạt động trong và qua","The Spirit works in and ___ ordinary people.","through"],
+["come through","đến qua, nhờ","Healing often ___ through forgiveness.","comes"],
+["resonate with","vang vọng, đánh động","Her story ___ with many young people.","resonated"],
+["save sb from","cứu ai khỏi","The firefighter saved the child ___ the fire.","from"],
+["participate in","tham dự vào","All students participate ___ the morning prayer.","in"],
+["benefit from","được lợi ích từ","You will benefit ___ reading the Bible daily.","from"],
+["move through","đi qua (một giai đoạn)","We ___ through the difficult year together.","moved"],
+["compel sb to sth","thôi thúc ai đến","Her courage ___ me to speak up.","compelled"],
+["emerge from","bước ra từ (đã đổi khác)","He emerged ___ the retreat a calmer man.","from"],
+["share sth with","chia sẻ cái gì với ai","Share your joy ___ those who are lonely.","with"],
+["trust in","tin tưởng vào","Trust ___ the Lord with all your heart.","in"]]],
+adj:["Tính từ / bị động + giới từ",[
+["be called to","được mời gọi để","We are called ___ love one another.","to"],
+["be filled with","tràn đầy","The church was filled ___ the sound of singing.","with"],
+["be overwhelmed by","bị đè nặng, choáng ngợp bởi","Many people are overwhelmed ___ worry about the future.","by"],
+["be eager for","háo hức mong chờ","The children are eager ___ Christmas.","for"],
+["be equipped to","được trang bị để","The new volunteers are ___ to help the elderly.","equipped"],
+["closer than we think","gần hơn ta tưởng","Help is often ___ than we think.","closer"]]],
+col:["Kết hợp từ",[
+["prepare a way for (the Lord)","dọn đường cho (Chúa)","We ___ a way for the Lord by making peace with our family.","prepare"],
+["comfort the people","an ủi dân","The priest ___ the family after the funeral.","comforted"],
+["remain vigilant","luôn tỉnh thức","Christians must remain ___ in prayer.","vigilant"],
+["live a life of","sống một đời…","She lives a ___ of quiet service.","life"],
+["embody a spirit of","hiện thân, thể hiện một tinh thần","Mother Teresa ___ a spirit of compassion.","embodied"],
+["lay the foundation for","đặt nền móng cho","Good habits in childhood lay the ___ for a happy life.","foundation"],
+["proclaim the Good News","rao giảng Tin Mừng","The apostles ___ the Good News to all nations.","proclaimed"],
+["embrace a new life","đón nhận một đời sống mới","He ___ a new life after his conversion.","embraced"],
+["highlight a distinction","làm nổi bật một sự khác biệt","The teacher highlighted the ___ between “say” and “tell”.","distinction"],
+["make space / room for","dành chỗ cho","Turn off your phone to make ___ for prayer.","space|room"],
+["convert our hearts","hoán cải tâm hồn","Advent is a time to ___ our hearts to God.","convert"],
+["make our paths straight","làm cho đường lối ta ngay thẳng","Make your paths ___ and your hearts ready.","straight"],
+["create an atmosphere of","tạo bầu khí…","Candles and silence create an ___ of prayer.","atmosphere"],
+["take this time to","dành thời gian này để","Let us ___ this time to thank God for our parents.","take"],
+["become an instrument of","trở nên khí cụ của","Lord, make me an ___ of your peace.","instrument"]]],
+np:["Cụm danh từ",[
+["divine intervention","sự can thiệp của Thiên Chúa","Her recovery seemed like ___ intervention.","divine"],
+["the Lord's salvation","ơn cứu độ của Chúa","All the earth will see the Lord's ___.","salvation"],
+["the faithful","các tín hữu (the + tính từ = danh từ số nhiều)","The ___ gathered for Midnight Mass.","faithful"],
+["a pivotal figure","nhân vật then chốt","Saint Paul was a ___ figure in the early Church.","pivotal"],
+["Christ's forerunner","người tiền hô của Đức Kitô","John the Baptist is called Christ's ___.","forerunner"],
+["a baptism of repentance","phép rửa sám hối","John preached a baptism of ___ for the forgiveness of sins.","repentance"],
+["the forthcoming baptism","phép rửa sắp đến (forthcoming: sắp tới)","The ___ meeting will discuss the Christmas program.","forthcoming"],
+["the transformative baptism","phép rửa biến đổi (transformative: làm biến đổi)","Studying abroad was a ___ experience for her.","transformative"],
+["sacramental reconciliation","bí tích Hoà Giải","Many parishes offer sacramental ___ before Christmas.","reconciliation"],
+["the gospel message","sứ điệp Tin Mừng","The gospel ___ is simple: love God and neighbor.","message"],
+["an apt reminder","lời nhắc nhở thích hợp","The storm was an apt ___ of how small we are.","reminder"],
+["times of despair","những lúc tuyệt vọng","Faith gives us strength in times of ___.","despair"],
+["John's clarion call","lời kêu gọi vang dội, rõ ràng của Gioan","The Pope's message was a ___ call for peace.","clarion"],
+["a break from the past","sự đoạn tuyệt với quá khứ","Moving to a new city was a ___ from the past.","break"],
+["a new dawn of salvation","bình minh mới của ơn cứu độ","The end of the war was a new ___ for the country.","dawn"],
+["an urgent call","lời kêu gọi khẩn thiết","Climate change is an ___ call to protect creation.","urgent"],
+["heralds of the good news","những người loan báo tin vui","Missionaries are ___ of the good news.","heralds"],
+["messengers of hope","sứ giả của hy vọng","Nurses are often ___ of hope for the sick.","messengers"],
+["commitment to + V-ing","sự cam kết (làm gì)","Her ___ to helping others inspired us.","commitment"],
+["spiritual renewal","sự canh tân thiêng liêng","A retreat is a time for spiritual ___.","renewal"],
+["longing for","nỗi khát khao","Her ___ for home grew stronger every day.","longing"],
+["joyful hope","niềm hy vọng hân hoan","We wait in ___ hope for the coming of our Saviour.","joyful"],
+["acts of kindness","những việc làm tử tế","Small acts of ___ can change someone's day.","kindness"],
+["prayerful reflection","sự suy ngẫm trong cầu nguyện","The decision came after weeks of ___ reflection.","prayerful"],
+["holy living","đời sống thánh thiện","The saints show us the path of holy ___.","living"]]]
+};
+var PREPS=["to","with","on","into","toward","beyond","through","from","in","by","for","of","at","about"];
+var ALL=[],KIND={};
+Object.keys(DATA).forEach(function(k){KIND[k]=DATA[k][0];DATA[k][1].forEach(function(r,i){
+  var alts=r[3].split("|");ALL.push({id:k+i,t:k,en:r[0],vi:r[1],s:r[2],a:alts[0],alts:alts,ex:r[2].replace("___",alts[0])});
+})});
+var N=ALL.length;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function norm(s){return String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:“”"]/g,"").replace(/\s+/g," ").trim()}
+var KEY="ontap-2026-12-08-known",known={};
+try{known=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){known={}}
+function saveKnown(){try{localStorage.setItem(KEY,JSON.stringify(known))}catch(e){}}
+
+// Group menus
+function count(k){return ALL.filter(function(w){return w.t===k}).length}
+var opts='<option value="all">Tất cả ('+N+')</option>'+Object.keys(DATA).map(function(k){return'<option value="'+k+'">'+KIND[k]+' ('+count(k)+')</option>'}).join("");
+$("c-set").innerHTML=opts+'<option value="again">Chưa thuộc</option>';
+$("q-set").innerHTML=opts;
+
+// Tabs
+["cards","quiz","list"].forEach(function(t,_,all){$("t-"+t).addEventListener("click",function(){
+  all.forEach(function(u){$("t-"+u).setAttribute("aria-selected",u===t?"true":"false");$("p-"+u).hidden=u!==t});
+})});
+
+var canSpeak="speechSynthesis" in window;
+function speak(text){if(!canSpeak)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+
+// Flashcards
+var deck=[],pos=0;
+function buildDeck(){var set=$("c-set").value;
+  deck=ALL.filter(function(w){return set==="all"||w.t===set||(set==="again"&&!known[w.id])});pos=0;showCard()}
+function showCard(){
+  var card=$("card");card.classList.remove("flipped");var empty=!deck.length;
+  $("c-empty").hidden=!empty;card.hidden=empty;
+  ["c-prev","c-next","c-know","c-again"].forEach(function(id){$(id).disabled=empty});
+  if(empty){$("c-progress").textContent="";$("c-meter").style.width="0";return}
+  var w=deck[pos],en=$("c-dir").value==="en";
+  $("f-kind").textContent=KIND[w.t];$("b-kind").textContent=KIND[w.t]+(known[w.id]?" · đã thuộc ✓":"");
+  $("f-main").textContent=en?w.en:w.vi;$("b-main").textContent=en?w.vi:w.en;$("b-ex").textContent=w.ex;
+  $("b-speak").hidden=!canSpeak;
+  $("c-progress").textContent="Thẻ "+(pos+1)+"/"+deck.length+" · đã thuộc "+ALL.filter(function(x){return known[x.id]}).length+"/"+N;
+  $("c-meter").style.width=((pos+1)/deck.length*100)+"%";
+}
+function flip(){$("card").classList.toggle("flipped")}
+function move(d){if(!deck.length)return;pos=(pos+d+deck.length)%deck.length;showCard()}
+$("card").addEventListener("click",function(e){if(e.target.id!=="b-speak")flip()});
+$("card").addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}});
+$("b-speak").addEventListener("click",function(e){e.stopPropagation();var w=deck[pos];speak(w.en+". "+w.ex)});
+$("c-prev").addEventListener("click",function(){move(-1)});
+$("c-next").addEventListener("click",function(){move(1)});
+$("c-know").addEventListener("click",function(){known[deck[pos].id]=1;saveKnown();
+  if($("c-set").value==="again"){deck.splice(pos,1);if(pos>=deck.length)pos=0;showCard()}else move(1)});
+$("c-again").addEventListener("click",function(){delete known[deck[pos].id];saveKnown();move(1)});
+$("c-shuffle").addEventListener("click",function(){deck=shuffle(deck);pos=0;showCard()});
+$("c-set").addEventListener("change",buildDeck);
+$("c-dir").addEventListener("change",showCard);
+document.addEventListener("keydown",function(e){
+  if($("p-cards").hidden||/SELECT|INPUT|BUTTON/.test(e.target.tagName))return;
+  if(e.key==="ArrowRight")move(1);else if(e.key==="ArrowLeft")move(-1);
+  else if(e.key===" "&&e.target===document.body){e.preventDefault();flip()}
+});
+buildDeck();
+
+// Fill-in-the-blank quiz
+function choices(w){
+  var isPrep=PREPS.indexOf(w.a)>=0,pool;
+  if(isPrep)pool=PREPS.slice();
+  else{pool=ALL.filter(function(x){return x.t===w.t&&PREPS.indexOf(x.a)<0}).map(function(x){return x.a});
+    if(pool.length<6)pool=pool.concat(ALL.filter(function(x){return PREPS.indexOf(x.a)<0}).map(function(x){return x.a}))}
+  var seen={};w.alts.forEach(function(a){seen[norm(a)]=1});
+  var d=[];shuffle(pool).forEach(function(p){if(d.length<3&&!seen[norm(p)]){seen[norm(p)]=1;d.push(p)}});
+  return shuffle([w.a].concat(d));
+}
+var qs=[],qi=0,right=0,wrongs=[],mode="mc",answered=false;
+function startQuiz(words){
+  var set=$("q-set").value,n=+$("q-len").value;mode=$("q-mode").value;
+  var pool=words||ALL.filter(function(w){return set==="all"||w.t===set});
+  qs=shuffle(pool).slice(0,Math.min(n,pool.length));qi=0;right=0;wrongs=[];
+  $("quiz-start").hidden=true;$("quiz-end").hidden=true;$("quiz-run").hidden=false;showQ();
+}
+function showQ(){
+  var w=qs[qi];answered=false;
+  $("q-type").textContent="Câu "+(qi+1)+"/"+qs.length+" · "+KIND[w.t];
+  $("q-text").innerHTML=esc(w.s).replace("___",'<span class="blank" aria-label="chỗ trống">&nbsp;</span>');
+  $("q-hint").hidden=true;$("q-feedback").innerHTML="";$("q-next").disabled=true;
+  $("q-next").textContent=qi===qs.length-1?"Xem kết quả →":"Câu tiếp →";
+  $("q-progress").textContent="Đúng "+right+"/"+qi;$("q-meter").style.width=(qi/qs.length*100)+"%";
+  var box=$("q-opts");box.innerHTML="";
+  if(mode==="mc"){
+    box.hidden=false;$("q-form").hidden=true;
+    choices(w).forEach(function(o,k){var b=document.createElement("button");b.className="opt";b.textContent=String.fromCharCode(65+k)+". "+o;
+      b.addEventListener("click",function(){if(answered)return;Array.prototype.forEach.call(box.children,function(x){x.disabled=true;if(x.textContent.slice(3)===w.a)x.classList.add("right")});
+        var ok=norm(o)===norm(w.a);if(!ok)b.classList.add("wrong");finish(ok)});box.appendChild(b)});
+    box.firstChild.focus({preventScroll:true});
+  }else{
+    box.hidden=true;$("q-form").hidden=false;var inp=$("q-input");inp.value="";inp.className="";inp.disabled=false;$("q-check").disabled=false;$("q-hintbtn").disabled=false;inp.focus({preventScroll:true});
+  }
+}
+function finish(ok){
+  answered=true;var w=qs[qi];if(ok)right++;else wrongs.push(w);
+  $("q-text").innerHTML=esc(w.s).replace("___",'<b style="color:var(--'+(ok?"ok":"bad")+')">'+esc(w.a)+'</b>');
+  $("q-feedback").innerHTML=(ok?'<b class="ok">Đúng rồi!</b> ':'<b class="no">Chưa đúng.</b> Đáp án: <b>'+esc(w.alts.join(" / "))+'</b>. ')+'<br><span>'+esc(w.en)+' = '+esc(w.vi)+'</span>';
+  $("q-progress").textContent="Đúng "+right+"/"+(qi+1);$("q-next").disabled=false;$("q-next").focus({preventScroll:true});
+}
+$("q-form").addEventListener("submit",function(e){e.preventDefault();if(answered)return;
+  var inp=$("q-input"),v=norm(inp.value);if(!v){inp.focus();return}
+  var w=qs[qi],ok=w.alts.some(function(a){return norm(a)===v});
+  inp.className=ok?"right":"wrong";inp.disabled=true;$("q-check").disabled=true;$("q-hintbtn").disabled=true;finish(ok)});
+$("q-hintbtn").addEventListener("click",function(){var w=qs[qi];
+  $("q-hint").textContent="Gợi ý: "+w.en+" = "+w.vi+" · bắt đầu bằng “"+w.a.charAt(0)+"”, "+w.a.length+" ký tự";$("q-hint").hidden=false;$("q-input").focus()});
+$("q-next").addEventListener("click",function(){qi++;if(qi<qs.length)showQ();else endQuiz()});
+function endQuiz(){
+  $("quiz-run").hidden=true;$("quiz-end").hidden=false;$("q-meter").style.width="100%";
+  var pct=Math.round(right/qs.length*100);
+  $("q-score").textContent=right+"/"+qs.length;
+  $("q-verdict").textContent=pct===100?"Xuất sắc! Bạn đã nắm vững các cụm từ.":pct>=80?"Rất tốt! Ôn lại vài cụm sai bên dưới.":pct>=50?"Khá. Hãy ôn lại các cụm sai bằng thẻ ghi nhớ rồi làm lại.":"Cần ôn thêm. Hãy lật thẻ ghi nhớ trước rồi làm lại.";
+  $("q-review").innerHTML=wrongs.length?'<p class="q-type">Các câu cần ôn lại</p><ul class="review">'+wrongs.map(function(w){return'<li><b>'+esc(w.en)+'</b>: '+esc(w.vi)+'<br><i>'+esc(w.ex)+'</i></li>'}).join("")+'</ul>':"";
+  $("q-wrong").hidden=!wrongs.length;
+}
+$("q-begin").addEventListener("click",function(){startQuiz()});
+$("q-again").addEventListener("click",function(){$("quiz-end").hidden=true;$("quiz-start").hidden=false});
+$("q-wrong").addEventListener("click",function(){wrongs.forEach(function(w){delete known[w.id]});saveKnown();
+  $("c-set").value="again";buildDeck();$("t-cards").click()});
+
+// List
+$("l-body").innerHTML=ALL.map(function(w,i){return'<tr><td>'+(i+1)+'</td><td class="en">'+esc(w.en)+'<div class="kind" style="margin:.2rem 0 0">'+KIND[w.t]+'</div></td><td>'+esc(w.vi)+'<div class="ex">'+esc(w.ex)+'</div></td></tr>'}).join("");
+})();
+</script>
+</body>
+</html>

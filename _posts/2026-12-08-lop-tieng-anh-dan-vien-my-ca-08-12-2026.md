@@ -5,7 +5,7 @@ category: learning
 summary: >-
   Bài học dựa trên bài suy niệm của Vatican News cho Chúa nhật II Mùa Vọng: bài đọc gốc, cụm động từ,
   động từ + giới từ, kết hợp từ và cụm danh từ chủ đề Kinh Thánh, phụng vụ và đời sống thiêng liêng,
-  kèm một sổ tay để ôn tập.
+  kèm một sổ tay, thẻ ghi nhớ và bài điền vào chỗ trống để ôn tập.
 tags: [tiếng Anh, ngữ pháp, Đan viện Mỹ Ca, Mùa Vọng]
 banner: /assets/images/dan-vien-my-ca.jpg
 banner_alt: "Đan viện Mỹ Ca: nhà thờ mái đỏ và tảng đá khắc dòng chữ Trường học phụng sự Chúa, Dominici Schola Servitii"
@@ -35,13 +35,23 @@ Bài học hôm nay dựa trên bài suy niệm của cha Luke Gregory, OFM, tr�
 - Phần II.2: Kết hợp từ động từ + tân ngữ, như *proclaim a baptism of repentance*
 - Phần II.3–4: Cụm danh từ chủ đề Kinh Thánh, phụng vụ và đời sống thiêng liêng, như *sacramental reconciliation*, *messengers of hope*
 - Sổ tay ôn tập: bản đồ, thẻ nhớ và tự kiểm tra
+- Ôn tập từ vựng: thẻ ghi nhớ và bài điền vào chỗ trống cho 76 cụm từ
 
 *Nguồn bài đọc: [Vatican News, “Lord's Day Reflection: Prepare a way for the Lord!”]({{ page.source_url }}).*
 
 <p class="downloads">
   <a class="button" href="{{ page.doc_pdf | relative_url }}">Tải bản PDF</a>
   <a class="button button-caret" href="{{ '/assets/sketchbooks/prepare-a-way-sketchnotes.html' | relative_url }}">Mở sổ tay toàn màn hình</a>
+  <a class="button button-caret" href="{{ '/assets/sketchbooks/on-tap-tu-vung-2026-12-08.html' | relative_url }}">Ôn tập từ vựng toàn màn hình</a>
 </p>
+
+## Ôn tập từ vựng: thẻ ghi nhớ và điền vào chỗ trống
+
+Ôn lại 76 cụm từ của bài: lật thẻ ghi nhớ, đánh dấu cụm đã thuộc, rồi điền từ còn thiếu vào các câu ví dụ, bằng cách chọn đáp án hoặc tự gõ.
+
+<div class="pdf-frame sketchbook-frame">
+  <iframe src="{{ '/assets/sketchbooks/on-tap-tu-vung-2026-12-08.html' | relative_url }}" title="Ôn tập từ vựng: thẻ ghi nhớ và điền vào chỗ trống cho bài ngày 8/12/2026" loading="lazy"></iframe>
+</div>
 
 ## Sổ tay ôn tập
 
