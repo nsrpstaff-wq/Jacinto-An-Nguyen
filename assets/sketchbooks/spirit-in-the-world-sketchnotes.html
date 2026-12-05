@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spirit in the World Sketchbook | Notes Along the Way</title>
+<meta name="description" content="Study sketchbook for Karl Rahner, Spirit in the World: concept map, the four movements of knowing, eight theses, unit-by-unit sketchnotes, memory palace, foils, flashcards, quiz and glossary.">
+<link rel="icon" type="image/png" href="../images/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a dot-grid field notebook. Hand-lettered heads + doodles carry the sketchnote voice; body stays plain and readable for study. */
+:root{
+  --paper:#f5f7fa; --card:#ffffff; --ink:#1b2234; --muted:#5a6377; --rule:#d5dbe5;
+  --blue:#2b55c9; --hl:#ffe45c; --hl-soft:#fff3b0; --good:#1f7a4d; --bad:#b3261e;
+  --dot:#c9d1de;
+  --f-hand:"Kalam","Comic Neue","Segoe Print","Bradley Hand",cursive;
+  --f-body:"Atkinson Hyperlegible",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#13161c; --card:#1b1f28; --ink:#e7eaf1; --muted:#9ba4b6; --rule:#2c3340;
+  --blue:#86a6ff; --hl:#8a7400; --hl-soft:#3a3410; --good:#5fd39a; --bad:#ff8a80; --dot:#262c37; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#13161c; --card:#1b1f28; --ink:#e7eaf1; --muted:#9ba4b6; --rule:#2c3340;
+  --blue:#86a6ff; --hl:#8a7400; --hl-soft:#3a3410; --good:#5fd39a; --bad:#ff8a80; --dot:#262c37; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6;
+  background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-hand);font-weight:700;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.8rem,3.6vw,2.4rem)}
+h3{font-size:1.45rem}
+p{margin:0}
+a{color:var(--blue)}
+.hl{background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 92%,transparent 92%);padding:0 .1em}
+.mono{font-family:var(--f-mono);font-size:.82em;color:var(--muted)}
+.lat{font-style:italic}
+.muted{color:var(--muted)}
+svg.doodle{color:var(--ink);overflow:visible}
+svg.doodle .acc{stroke:var(--blue)}
+svg.doodle .fillhl{fill:var(--hl)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+
+/* sticky nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1.5px solid var(--rule)}
+nav.top .wrap{display:flex;gap:4px 18px;align-items:center;flex-wrap:wrap;padding-block:8px}
+nav.top b{font-family:var(--f-hand);font-size:1.15rem;margin-right:auto}
+nav.top a{font-size:.9rem;text-decoration:none;color:var(--muted);padding:2px 0}
+nav.top a:hover{color:var(--ink);text-decoration:underline wavy var(--blue)}
+
+/* hero */
+header.hero{padding-block:44px 18px}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.5vw,4.4rem)}
+.hero .kicker{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.hero .lede{font-size:1.15rem;max-width:58ch;margin-top:16px}
+.hero blockquote{margin:18px 0 0;font-family:var(--f-hand);font-size:1.5rem;line-height:1.3;color:var(--blue)}
+.hero blockquote small{display:block;font-family:var(--f-mono);font-size:.75rem;color:var(--muted);margin-top:4px}
+.howto{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:1px 10px;font-size:.82rem;background:var(--card)}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr}}
+
+section{padding-block:40px 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head .mono{font-size:.8rem}
+.sec-intro{max-width:68ch;color:var(--muted);margin-bottom:20px}
+
+/* map */
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mapbox{background:var(--card);border:2px solid var(--ink);border-radius:14px 18px 12px 16px;padding:10px}
+svg.map{display:block;min-width:900px;width:100%;height:auto}
+svg.map text{fill:var(--ink);font-family:var(--f-hand)}
+svg.map .t-sm{font-size:15px}
+svg.map .t-md{font-size:19px}
+svg.map .t-lg{font-size:25px;font-weight:700}
+svg.map .t-mono{font-family:var(--f-mono);font-size:11.5px;fill:var(--muted)}
+svg.map .box{fill:var(--card);stroke:var(--ink);stroke-width:2}
+svg.map .boxhl{fill:var(--hl-soft);stroke:var(--ink);stroke-width:2}
+svg.map .arrow{stroke:var(--blue);stroke-width:2.4;fill:none}
+svg.map .arrowhead{fill:var(--blue)}
+svg.map .ink{stroke:var(--ink);stroke-width:2;fill:none}
+
+/* spine table */
+.spine{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:2px solid var(--ink);border-radius:12px;overflow:hidden;min-width:760px}
+.spine th,.spine td{padding:12px 14px;vertical-align:top;border-bottom:1.5px solid var(--rule);text-align:left}
+.spine tr:last-child td{border-bottom:0}
+.spine th{font-family:var(--f-hand);font-size:1.15rem;background:var(--hl-soft)}
+.spine td:first-child{font-family:var(--f-hand);font-size:1.15rem;width:20%}
+.spine .tag{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);display:block;margin-top:4px}
+.mnemo{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.note{background:var(--card);border:2px dashed var(--ink);border-radius:12px;padding:14px 16px}
+.note h3{font-size:1.25rem;margin-bottom:6px}
+.big-mnemo{font-family:var(--f-hand);font-size:1.5rem;line-height:1.35}
+.big-mnemo b{color:var(--blue)}
+
+/* propositions cloze */
+.props{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.prop{background:var(--card);border:2px solid var(--ink);border-radius:10px 14px 10px 12px;padding:14px 16px;min-width:0}
+.prop .who{font-family:var(--f-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.prop p{margin-top:6px;font-size:1.05rem}
+button.blank{font:inherit;color:transparent;background:var(--hl-soft);border:0;border-bottom:2px solid var(--ink);border-radius:3px;padding:0 4px;cursor:pointer;min-width:5ch}
+button.blank.shown{color:var(--ink);background:var(--hl);cursor:default}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.btn{font:inherit;font-size:.9rem;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 12px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--hl)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+/* chapter cards */
+.part{margin-top:26px}
+.part-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:14px}
+.part-head h3{font-size:1.55rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.ch{background:var(--card);border:2px solid var(--ink);border-radius:12px 16px 11px 15px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.ch-top{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.ch-top svg{width:96px;height:72px}
+.ch .num{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.ch h4{font-family:var(--f-hand);font-size:1.35rem;line-height:1.15;margin:0}
+.ch .one{font-weight:700}
+.ch ul{margin:0;padding-left:1.1em}
+.ch li{margin:2px 0}
+.ch .terms{display:flex;flex-wrap:wrap;gap:6px}
+.ch .terms span{font-size:.78rem;border:1.5px solid var(--muted);border-radius:999px;padding:0 8px;color:var(--muted)}
+.ch .hook{border-top:1.5px dashed var(--rule);padding-top:8px;font-family:var(--f-hand);font-size:1.12rem;color:var(--blue)}
+
+/* palace */
+.palace{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;counter-reset:room}
+.room{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:12px 14px;position:relative}
+.room .where{font-family:var(--f-hand);font-size:1.25rem}
+.room .ch-ref{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.room p{font-size:.95rem;margin-top:4px}
+
+/* flashcards */
+.fc-wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.fc-wrap{grid-template-columns:1fr}}
+.flip{perspective:1200px;cursor:pointer;min-height:270px}
+.flip-in{position:relative;width:100%;min-height:270px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px;box-shadow:4px 4px 0 var(--ink);overflow:auto}
+.face.back{transform:rotateY(180deg)}
+.face .term{font-family:var(--f-hand);font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.15}
+.face .meta{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.face .def{font-size:1.02rem}
+@media (prefers-reduced-motion:reduce){.flip-in{transition:none}}
+.fc-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.fc-side .note{border-style:solid}
+.progress{height:10px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--card);margin-top:8px}
+.progress i{display:block;height:100%;background:var(--hl);width:0;transition:width .3s}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+
+/* quiz */
+.quiz{display:grid;gap:14px}
+.q{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:14px 16px}
+.q .qn{font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.q .qt{font-weight:700;margin:2px 0 8px}
+.q .opts{display:grid;gap:6px}
+.q button.opt{font:inherit;text-align:left;background:transparent;color:var(--ink);border:1.5px solid var(--rule);border-radius:8px;padding:7px 10px;cursor:pointer}
+.q button.opt:hover:not(:disabled){border-color:var(--ink)}
+.q button.opt.right{border-color:var(--good);box-shadow:inset 4px 0 0 var(--good)}
+.q button.opt.wrong{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.q button.opt:disabled{cursor:default}
+.q .why{margin-top:8px;font-size:.95rem;border-left:3px solid var(--blue);padding-left:10px}
+.score{font-family:var(--f-hand);font-size:1.4rem}
+details.recall{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:10px 16px}
+details.recall+details.recall{margin-top:10px}
+details.recall summary{cursor:pointer;font-weight:700}
+details.recall div{margin-top:8px;color:var(--ink)}
+
+/* foils */
+.foils{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.foil{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:14px 16px}
+.foil .vs{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.foil h4{font-family:var(--f-hand);font-size:1.3rem;margin:2px 0 6px}
+.foil p+p{margin-top:6px}
+
+/* glossary */
+.gloss{columns:2 340px;column-gap:28px}
+.gloss dl{margin:0}
+.gloss div{break-inside:avoid;padding:8px 0;border-bottom:1.5px dashed var(--rule)}
+.gloss dt{font-weight:700}
+.gloss dd{margin:2px 0 0;color:var(--ink)}
+.gloss dd .mono{margin-left:4px}
+
+footer{padding-block:40px 60px;color:var(--muted);font-size:.9rem}
+.edition{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.edition svg{width:80px;height:80px}
+</style>
+</head>
+<body>
+
+<!-- shared hand-drawn wobble filter -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--blue)"/>
+    </marker>
+  </defs>
+</svg>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <a href="../../2026/01/spirit-in-the-world-study-sketchbook/" target="_top" style="color:var(--blue);font-weight:700">← Back to the site</a>
+    <b>Spirit in the World</b>
+    <a href="#map">Map</a><a href="#spine">Spine</a><a href="#props">Theses</a><a href="#chapters">Units</a><a href="#palace">Memory palace</a><a href="#foils">Foils</a><a href="#cards">Flashcards</a><a href="#quiz">Quiz</a><a href="#terms">Terms</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">Karl Rahner · Geist in Welt · 1939 / Metz rev. 1957 · tr. William Dych 1968</div>
+      <h1>Spirit in the <span class="hl">World</span></h1>
+      <p class="lede">Aquinas says the intellect knows nothing without turning to sense images (<i>conversio ad phantasma</i>, <i>Summa</i> I, q. 84, a. 7). Rahner asks Kant's question of that claim: if all our knowing is bound to sense, how is metaphysics possible? His answer is that in every act of knowing a worldly thing, the human spirit already reaches beyond it toward being as such (the <b>Vorgriff</b>). So we stand before God without ever seeing him. We are spirit, but only as spirit in the world.</p>
+      <blockquote>“Abstraction and conversion are the same thing for Thomas: man.”<small>p. 408</small></blockquote>
+      <div class="howto">
+        <span class="chip">1 · Walk the map</span><span class="chip">2 · Say “With, Against, Beyond, Back”</span><span class="chip">3 · Recite the 8 theses</span><span class="chip">4 · Drill cards and quiz</span>
+      </div>
+    </div>
+    <svg class="doodle" viewBox="0 0 320 250" role="img" aria-label="Sketch: a figure stands on the ground holding a lamp; its beam rises past an open dashed horizon toward a faint sun, and a curved arrow loops back down to the ground.">
+      <g filter="url(#rough)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 214 C70 206 130 220 190 212 S290 206 312 214"/>
+        <path d="M30 226 l12 -6 M70 228 l12 -8 M240 226 l12 -6"/>
+        <circle cx="96" cy="120" r="16"/>
+        <path d="M96 136 v40 M96 150 l-20 14 M96 150 l26 -10 M96 176 l-14 34 M96 176 l14 34"/>
+        <path d="M122 132 v14 h12 v-14 z" />
+        <path d="M126 128 h4" />
+        <path d="M30 70 C110 18 230 18 300 70" stroke-dasharray="6 8" class="acc"/>
+        <path d="M136 128 L214 52 M136 136 L240 70 M134 122 L196 40" class="acc" stroke-width="2"/>
+        <path d="M268 182 C300 150 296 100 262 80" class="acc" marker-end="url(#ah)"/>
+        <path d="M238 96 C220 140 196 180 160 196" class="acc" marker-end="url(#ah)"/>
+      </g>
+      <circle cx="254" cy="34" r="12" class="fillhl" stroke="currentColor" stroke-width="2"/>
+      <text x="40" y="244" font-family="Kalam, cursive" font-size="16" fill="currentColor">the world (phantasm)</text>
+      <text x="178" y="18" font-family="Kalam, cursive" font-size="15" fill="currentColor">esse · God co-affirmed</text>
+      <text x="16" y="60" font-family="Kalam, cursive" font-size="15" fill="currentColor">horizon</text>
+    </svg>
+  </div>
+</header>
+
+<!-- MAP -->
+<section id="map">
+  <div class="wrap">
+    <div class="sec-head"><h2>The book on one page</h2><span class="mono">follow the arrows</span></div>
+    <p class="sec-intro">Part One turns one <i>Summa</i> article into a question. Part Two answers it in four steps: the question, sensibility, abstraction, and conversion. Part Three draws the result for metaphysics, which turns out to be both possible and limited.</p>
+    <div class="mapbox scroll-x">
+      <svg class="map" viewBox="0 0 1000 640" role="img" aria-label="Concept map. The Summa article poses the question; man as question about being leads to sensibility (with the world), thought or abstraction (against the world), whose pre-apprehension reaches beyond to esse and God, and conversion (back to the world). These lead to the possibility and limits of metaphysics and to man as spirit in the world.">
+        <g filter="url(#rough)">
+          <rect class="box" x="20" y="14" width="960" height="76" rx="12"/>
+        </g>
+        <text class="t-mono" x="38" y="36">PART ONE · pp. 1–54 · ST I, q. 84, a. 7</text>
+        <text class="t-md" x="38" y="62">Can the intellect know without turning to phantasms? No. So how is metaphysics possible</text>
+        <text class="t-md" x="38" y="82">when our only intuition is sensible and “does not transcend time and the continuum”?</text>
+
+        <!-- beyond cloud -->
+        <g filter="url(#rough)">
+          <ellipse class="boxhl" cx="560" cy="150" rx="210" ry="44"/>
+        </g>
+        <text class="t-lg" x="560" y="146" text-anchor="middle">BEYOND · ESSE · God</text>
+        <text class="t-sm" x="560" y="170" text-anchor="middle">co-affirmed (mitbejaht), never represented · pp. 179–186</text>
+
+        <!-- row of four -->
+        <g filter="url(#rough)">
+          <rect class="box" x="20" y="250" width="210" height="150" rx="12"/>
+          <rect class="boxhl" x="262" y="250" width="220" height="150" rx="12"/>
+          <rect class="boxhl" x="514" y="250" width="220" height="150" rx="12"/>
+          <rect class="boxhl" x="766" y="250" width="214" height="150" rx="12"/>
+          <path class="arrow" d="M230 325 H258" marker-end="url(#ah)"/>
+          <path class="arrow" d="M482 325 H510" marker-end="url(#ah)"/>
+          <path class="arrow" d="M734 325 H762" marker-end="url(#ah)"/>
+          <path class="arrow" d="M624 248 C624 230 600 214 584 196" marker-end="url(#ah)" stroke-dasharray="6 6"/>
+          <path class="arrow" d="M700 196 C760 214 860 222 872 246" marker-end="url(#ah)" stroke-dasharray="6 6"/>
+        </g>
+        <text class="t-mono" x="34" y="272">CH 1 · pp. 57–77</text>
+        <text class="t-lg" x="34" y="302">MAN QUESTIONS</text>
+        <text class="t-sm" x="34" y="328">already with being in totality,</text>
+        <text class="t-sm" x="34" y="348">yet finite: he must ask.</text>
+        <text class="t-sm" x="34" y="372">Knowing = Beisichsein.</text>
+
+        <text class="t-mono" x="276" y="272">CH 2 · pp. 78–116</text>
+        <text class="t-lg" x="276" y="302">WITH the world</text>
+        <text class="t-sm" x="276" y="328">Sensibility: act of matter,</text>
+        <text class="t-sm" x="276" y="348">being-with-the-other;</text>
+        <text class="t-sm" x="276" y="372">space &amp; time a priori.</text>
+
+        <text class="t-mono" x="528" y="272">CH 3 · pp. 117–236</text>
+        <text class="t-lg" x="528" y="302">AGAINST the world</text>
+        <text class="t-sm" x="528" y="328">Thought: abstraction, judgment,</text>
+        <text class="t-sm" x="528" y="348">complete return; the agent</text>
+        <text class="t-sm" x="528" y="372">intellect as Vorgriff of esse.</text>
+
+        <text class="t-mono" x="780" y="272">CH 4 · pp. 237–383</text>
+        <text class="t-lg" x="780" y="302">BACK to the world</text>
+        <text class="t-sm" x="780" y="328">Conversion: spirit lets</text>
+        <text class="t-sm" x="780" y="348">sensibility emanate,</text>
+        <text class="t-sm" x="780" y="372">and stays free in it.</text>
+
+        <!-- part three -->
+        <g filter="url(#rough)">
+          <rect class="box" x="20" y="460" width="460" height="80" rx="12"/>
+          <rect class="box" x="520" y="460" width="460" height="80" rx="12"/>
+          <path class="arrow" d="M872 402 C872 430 760 440 750 456" marker-end="url(#ah)"/>
+          <path class="arrow" d="M520 500 H486" marker-end="url(#ah)"/>
+          <rect class="boxhl" x="140" y="566" width="720" height="62" rx="14"/>
+          <path class="arrow" d="M250 542 C250 552 300 560 310 564" marker-end="url(#ah)"/>
+        </g>
+        <text class="t-mono" x="534" y="482">PART THREE · I–II · pp. 387–400</text>
+        <text class="t-md" x="534" y="512">Metaphysics is POSSIBLE: excessus, negation,</text>
+        <text class="t-md" x="534" y="532">comparison, all inside our knowledge of the world.</text>
+        <text class="t-mono" x="34" y="482">PART THREE · III · pp. 400–405</text>
+        <text class="t-md" x="34" y="512">…but LIMITED: only esse and the transcendentals;</text>
+        <text class="t-md" x="34" y="532">God is reached in the “darkness of ignorance”.</text>
+        <text class="t-lg" x="500" y="596" text-anchor="middle">MAN: spirit in the world, at the horizon of time &amp; eternity</text>
+        <text class="t-sm" x="500" y="618" text-anchor="middle">pp. 406–408 → a possible hearer of God's word (see Hearers of the Word)</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- SPINE -->
+<section id="spine">
+  <div class="wrap">
+    <div class="sec-head"><h2>The spine: one act of knowing, four movements</h2><span class="mono">With · Against · Beyond · Back</span></div>
+    <p class="sec-intro">Rahner lays the plan out himself on p. 77: the one knowing as sensibility (<i>praesentia mundi</i>), as thought (<i>oppositio mundi</i>), and in its unity (<i>conversio ad phantasma</i>). Inside thought sits the decisive reach toward being. These are not four acts in sequence. They are four moments of one act, each conditioning the others.</p>
+    <div class="scroll-x">
+      <table class="spine">
+        <thead><tr><th>Movement</th><th>What happens</th><th>Ontological condition</th><th>Thomistic name</th></tr></thead>
+        <tbody>
+          <tr><td><b>WITH</b> the world<span class="tag">Ch 2 · pp. 78–116</span></td>
+              <td>Receptive intuition. The knower <i>is</i> the other, too absorbed in it to set it apart as an object.</td>
+              <td>The knower's being is the act of matter, and at the same time act against matter. Space and time are its a priori forms; imagination is its root.<span class="tag">pp. 79–81, 97–107</span></td>
+              <td><span class="lat">praesentia mundi</span> · sensibility · common sense / imagination</td></tr>
+          <tr><td><b>AGAINST</b> the world<span class="tag">Ch 3 · pp. 117–145</span></td>
+              <td>The subject sets the other over against itself. It knows a universal of a “this”, judges, and possesses truth.</td>
+              <td>Form is known as limited by matter. This is the complete return of a form subsisting in itself.<span class="tag">pp. 117–135, 226–236</span></td>
+              <td><span class="lat">oppositio mundi</span> · abstraction · <span class="lat">reditio completa</span> · agent intellect</td></tr>
+          <tr><td><b>BEYOND</b> the world<span class="tag">Ch 3 · pp. 142–226</span></td>
+              <td>In knowing anything, the spirit reaches past it toward the whole of what can be. God is co-affirmed, never seen.</td>
+              <td>The Vorgriff (pre-apprehension) of <span class="lat">esse</span>, which is unlimited in negative infinity. It is spirit as desire for absolute being.<span class="tag">pp. 142–146, 179–187, 280–283</span></td>
+              <td><span class="lat">excessus</span> · light of the agent intellect · <span class="lat">esse commune</span></td></tr>
+          <tr><td><b>BACK</b> to the world<span class="tag">Ch 4 · pp. 237–383</span></td>
+              <td>Thought knows only in turning to the phantasm. Abstraction and conversion are one process.</td>
+              <td>The possible intellect lets sensibility emanate from itself as its own power, and remains free in it. The cogitative sense is where the two meet.<span class="tag">pp. 247, 278, 284–297</span></td>
+              <td><span class="lat">conversio ad phantasma</span> · possible intellect · cogitative sense</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mnemo">
+      <div class="note">
+        <h3>The one-line mnemonic</h3>
+        <p class="big-mnemo"><b>W</b>ith · <b>A</b>gainst · <b>B</b>eyond · <b>B</b>ack</p>
+        <p class="muted" style="margin-top:6px">As a sentence: <i>“Spirit goes With the world, stands Against it, reaches Beyond it, and comes Back to it.”</i> Chapter 1 asks the question and Part Three draws the conclusion.</p>
+      </div>
+      <div class="note">
+        <h3>The two words that are one</h3>
+        <p class="big-mnemo">Abstraction = up to God<br>Conversion = down to here</p>
+        <p class="muted" style="margin-top:6px">Abstraction opens being and places us before God. Conversion puts us in the here and now and makes God the distant Unknown. Both together are man (p. 408).</p>
+      </div>
+      <div class="note">
+        <h3>The definition to quote in an exam</h3>
+        <p>Man is <span class="hl">finite spirit</span>. He is spirit because in every act of knowing he reaches toward absolute, infinite being. He is finite because he has that being only as the horizon of this reach, and always by turning to the sensible world (pp. 186, 406–407, paraphrased).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THESES CLOZE -->
+<section id="props">
+  <div class="wrap">
+    <div class="sec-head"><h2>Recite the eight theses</h2><span class="mono">tap a yellow blank to reveal it</span></div>
+    <p class="sec-intro">These are paraphrases of claims Rahner states outright, worded for memorizing and given in book order. Say each one aloud before you reveal the blanks, then check the wording on the printed page listed.</p>
+    <div class="tools">
+      <button class="btn" id="hideAll" type="button">Hide all blanks</button>
+      <button class="btn primary" id="showAll" type="button">Reveal all</button>
+    </div>
+    <div class="props" id="propGrid"></div>
+  </div>
+</section>
+
+<!-- UNITS -->
+<section id="chapters">
+  <div class="wrap">
+    <div class="sec-head"><h2>Sketchnotes, unit by unit</h2><span class="mono">13 units · printed pages of the Continuum 1994 reprint</span></div>
+    <p class="sec-intro">The book has only four long chapters, so the big ones are split into units that follow Rahner's own section numbers. Each card gives a doodle, the claim in one line, the steps of the argument, the terms to own, and a recall hook.</p>
+    <div id="chapterParts"></div>
+  </div>
+</section>
+
+<!-- PALACE -->
+<section id="palace">
+  <div class="wrap">
+    <div class="sec-head"><h2>Memory palace: a hilltop monastery</h2><span class="mono">one stop per unit, in order</span></div>
+    <p class="sec-intro">Walk up the hill from the gate to the bell tower at dusk. Each stop holds one image. Walk it twice tonight and once tomorrow.</p>
+    <div class="palace" id="palaceGrid"></div>
+  </div>
+</section>
+
+<!-- FOILS -->
+<section id="foils">
+  <div class="wrap">
+    <div class="sec-head"><h2>Conversation partners and opponents</h2><span class="mono">know who Rahner answers</span></div>
+    <p class="sec-intro">The book seldom names its modern partners, as Rahner admits in his introduction (p. lii). The introductions and footnotes name them. Here is each one: what they hold, and Rahner's reply.</p>
+    <div class="foils" id="foilGrid"></div>
+  </div>
+</section>
+
+<!-- FLASHCARDS -->
+<section id="cards">
+  <div class="wrap">
+    <div class="sec-head"><h2>Flashcards</h2><span class="mono">click or press Space to flip · ← → to move</span></div>
+    <div class="filters" id="fcFilters" role="group" aria-label="Filter cards by part"></div>
+    <div class="fc-wrap">
+      <div>
+        <div class="flip" id="flip" tabindex="0" role="button" aria-label="Flashcard. Activate to flip.">
+          <div class="flip-in">
+            <div class="face front"><div class="meta" id="fcMetaF"></div><div class="term" id="fcTerm"></div><div class="muted">Say the meaning out loud, then flip.</div></div>
+            <div class="face back"><div class="meta" id="fcMetaB"></div><div class="def" id="fcDef"></div></div>
+          </div>
+        </div>
+        <div class="fc-controls">
+          <button class="btn" id="fcPrev" type="button">← Prev</button>
+          <button class="btn" id="fcAgain" type="button">Again</button>
+          <button class="btn primary" id="fcGot" type="button">Got it ✓</button>
+          <button class="btn" id="fcNext" type="button">Next →</button>
+          <button class="btn" id="fcShuffle" type="button">Shuffle</button>
+          <span class="mono" id="fcPos"></span>
+        </div>
+      </div>
+      <div class="fc-side">
+        <div class="note">
+          <h3>Your deck</h3>
+          <p><span id="fcKnown">0</span> of <span id="fcTotal">0</span> marked “got it”</p>
+          <div class="progress" aria-hidden="true"><i id="fcBar"></i></div>
+          <p class="muted" style="margin-top:10px;font-size:.9rem">“Again” sends a card to the back of the pile. Cards you mark “got it” are skipped in “missing only” mode. Progress is saved in this browser only.</p>
+          <div class="tools" style="margin-top:10px">
+            <button class="btn" id="fcOnlyNew" type="button" aria-pressed="false">Only cards I'm missing</button>
+            <button class="btn" id="fcReset" type="button">Reset progress</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="wrap">
+    <div class="sec-head"><h2>Self-quiz</h2><span class="score" id="score">0 / 0</span></div>
+    <p class="sec-intro">Pick an answer and the explanation appears. Then try the open-recall prompts: write your answer before you open the model.</p>
+    <div class="tools"><button class="btn" id="qShuffle" type="button">Shuffle &amp; restart</button></div>
+    <div class="quiz" id="quizList"></div>
+    <h3 style="margin:28px 0 10px">Open recall: explain it in your own words</h3>
+    <div id="recallList"></div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="terms">
+  <div class="wrap">
+    <div class="sec-head"><h2>Terms, German and Latin</h2><span class="mono">with Dych's English</span></div>
+    <div class="gloss"><dl id="glossList"></dl></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="note edition">
+      <svg class="doodle" viewBox="0 0 80 80" aria-hidden="true"><g filter="url(#rough)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 18 h26 a6 6 0 0 1 6 6 v44 a5 5 0 0 0 -5 -5 h-27z"/><path d="M70 18 h-26 a6 6 0 0 0 -6 6 v44 a5 5 0 0 1 5 -5 h27z"/><path d="M16 30 h16 M16 38 h14 M48 30 h16 M48 38 h12" class="acc"/></g></svg>
+      <div>
+        <h3 style="font-size:1.3rem">Which edition are you reading?</h3>
+        <p>This is <b>William Dych's 1968 translation</b> (Continuum reprint, 1994) of the <b>second German edition (1957)</b>. Rahner finished the work in May 1936 as a Freiburg dissertation in philosophy. It was not accepted, and was published in 1939 (Innsbruck: Rauch).</p>
+        <p style="margin-top:8px">For 1957, <b>Johannes B. Metz</b> reworked Part Two, Chapter One. He also added the section subtitles and small additions to the text, translated the Latin, and wrote footnotes engaging the reviewers (Nink, Lakebrink, de Vries, Siewerth). Rahner says these changes are <i>not</i> marked separately (p. xlviii). So when you quote a footnote, do not assume it is from 1939. The Foreword (Metz) and Introduction (Francis Fiorenza) are later additions to the English edition.</p>
+        <p style="margin-top:8px"><b>Terminology traps:</b> Dych translates <span class="lat">Vorgriff</span> as “pre-apprehension”. Richards's <i>Hearers of the Word</i> says “pre-concept”, and others say “anticipation”, so cite the German in a paper. <span class="lat">Beisichsein</span> is “being-present-to-self”, <span class="lat">Seinsmächtigkeit</span> is “intensity of being”, and <span class="lat">mitbejaht</span> is “implicitly and simultaneously affirmed”.</p>
+        <p class="mono" style="margin-top:8px">Built from a full reading of the PDF. Page numbers are the printed pages (front matter in Roman numerals). Summaries are paraphrase. Check exact wording in the book before quoting. The dissertation's rejection is general biographical background and is not stated in this book.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* doodles, viewBox 0 0 120 90 */
+const D={
+books:`<path d="M8 22 h40 v52 h-40z"/><path d="M72 22 h40 v52 h-40z"/><path d="M14 34 h28 M14 44 h22 M78 34 h28 M78 44 h22"/><path d="M50 52 h20" class="acc"/><path d="M62 46 l8 6 -8 6 M58 46 l-8 6 8 6" class="acc"/><text x="14" y="70" font-family="Kalam, cursive" font-size="12" fill="currentColor" stroke="none">1270</text><text x="78" y="70" font-family="Kalam, cursive" font-size="12" fill="currentColor" stroke="none">1781</text>`,
+scroll:`<path d="M20 14 h70 a8 8 0 0 1 0 16 h-6 v48 a8 8 0 0 1 -8 8 h-66 a8 8 0 0 1 0 -16 h6 v-48 a8 8 0 0 1 4 -8z"/><path d="M30 40 h44 M30 52 h38 M30 64 h30" class="acc"/><text x="30" y="34" font-family="Kalam, cursive" font-size="13" fill="currentColor" stroke="none">q.84 a.7</text>`,
+lens:`<path d="M10 20 h60 M10 32 h52 M10 44 h60 M10 56 h44 M10 68 h56"/><circle cx="80" cy="44" r="20" class="acc"/><path d="M95 59 l16 16" class="acc" stroke-width="4"/>`,
+question:`<path d="M44 30 c0 -16 32 -16 32 2 c0 12 -16 12 -16 26 M60 70 v2" stroke-width="4"/><circle cx="60" cy="44" r="38" class="acc" stroke-dasharray="5 7"/><path d="M96 30 l6 -4 -2 8" class="acc"/>`,
+hand:`<path d="M30 60 v-32 a5 5 0 0 1 10 0 v22 M40 46 v-28 a5 5 0 0 1 10 0 v28 M50 46 v-24 a5 5 0 0 1 10 0 v26 M60 50 v-18 a5 5 0 0 1 10 0 v30 c0 14 -10 22 -22 22 c-10 0 -18 -8 -22 -16 l-8 -14 a5 5 0 0 1 8 -6 l6 8"/><path d="M4 76 c12 -8 22 8 34 0 s22 8 34 0 s22 8 40 0" class="acc"/><path d="M4 86 c12 -8 22 8 34 0 s22 8 34 0 s22 8 40 0" class="acc"/>`,
+stepback:`<path d="M26 80 v-30 M26 50 c-14 -2 -16 -22 0 -26 c4 -16 26 -12 22 4 c14 6 6 26 -10 22"/><circle cx="92" cy="30" r="7"/><path d="M92 37 v22 M92 44 l-10 6 M92 44 l8 8 M92 59 l-8 18 M92 59 l8 18"/><path d="M76 40 H52" class="acc" marker-end="url(#ah)"/><path d="M64 70 h22" class="acc" stroke-dasharray="3 5"/>`,
+reach:`<path d="M6 80 H114"/><path d="M14 80 C30 20 90 20 106 80" class="acc" stroke-dasharray="5 7"/><circle cx="34" cy="62" r="5"/><path d="M34 67 v13"/><path d="M38 58 L92 14" class="acc" marker-end="url(#ah)"/><circle cx="100" cy="10" r="5" class="fillhl"/>`,
+lamp:`<path d="M20 84 h30 M35 84 V50"/><path d="M22 50 h26 l-6 -20 h-14z"/><path d="M48 40 L86 24 M48 46 L92 46 M48 52 L86 68" class="acc"/><path d="M92 58 l8 -16 8 16z"/><path d="M100 58 v12"/>`,
+fountain:`<path d="M20 84 h80 M30 84 c0 -10 60 -10 60 0"/><path d="M60 74 V30"/><path d="M60 30 c-20 0 -30 20 -34 40 M60 30 c20 0 30 20 34 40" class="acc"/><path d="M60 30 c-8 -16 -2 -24 0 -26 c2 2 8 10 0 26" class="acc"/><circle cx="60" cy="30" r="4" class="fillhl"/>`,
+kite:`<path d="M80 8 l18 22 -18 26 -18 -26z"/><path d="M80 8 V56 M62 30 H98"/><path d="M80 56 c-6 10 4 14 -2 22 c-4 6 2 8 -2 12" class="acc"/><path d="M80 56 C60 70 40 72 20 84" class="acc" stroke-dasharray="3 5"/><circle cx="16" cy="84" r="4"/>`,
+causal:`<circle cx="36" cy="44" r="18"/><circle cx="84" cy="44" r="18"/><path d="M6 76 c30 -8 78 -8 108 0" class="acc"/><path d="M52 40 c6 -4 10 -4 16 0" class="acc" marker-end="url(#ah)"/><text x="46" y="88" font-family="Kalam, cursive" font-size="12" fill="currentColor" stroke="none">one matter</text>`,
+ladder:`<path d="M34 86 V10 M78 86 V10"/><path d="M34 78 h44 M34 64 h44 M34 50 h44"/><path d="M34 36 h44 M34 22 h44" stroke-dasharray="3 6" class="acc"/><text x="84" y="18" font-family="Kalam, cursive" font-size="16" fill="currentColor" stroke="none">not…</text>`,
+horizon:`<path d="M4 58 H116"/><path d="M34 58 a26 26 0 0 1 52 0" class="acc"/><path d="M60 22 v-10 M34 32 l-7 -7 M86 32 l7 -7 M22 48 h-10 M98 48 h10" class="acc"/><path d="M10 72 c20 -6 40 6 60 0 s30 -4 40 2"/><circle cx="60" cy="80" r="3" class="fillhl"/>`
+};
+const doodle=(k,label)=>`<svg class="doodle" viewBox="0 0 120 90" role="img" aria-label="${esc(label)}"><g filter="url(#rough)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${D[k]}</g></svg>`;
+
+/* theses */
+const PROPS=[
+ {who:"1 · the starting point · pp. 57–58",t:"Man [questions]. The question about [being in its totality] is the one he cannot escape, so man [exists as the question] about being."},
+ {who:"2 · knowing and being · p. 69",t:"Knowing is the [being-present-to-self] of being, and this self-presence is [the being of the existent]. Knowing is the [subjectivity] of being itself."},
+ {who:"3 · sensibility · pp. 79–81",t:"Receptive knowing is possible only if the knower is [the being of the other], that is, [the act of matter]. Sensibility is act of matter and [act against matter] at once."},
+ {who:"4 · thought · pp. 118, 140",t:"Thought is the capacity for the [complete return]: it sets the world over against itself. Abstraction knows the form as [limited by matter], and only that."},
+ {who:"5 · the Vorgriff · pp. 142, 201",t:"The agent intellect is the power that [pre-apprehends esse] absolutely. Only against this horizon is any form known as [limited], and so as [universal]."},
+ {who:"6 · God · p. 181",t:"In the Vorgriff, absolute being is [co-affirmed] but [never represented] as an object. This is [not an a priori proof]: it happens only in knowing a real, a posteriori existent."},
+ {who:"7 · finite spirit · p. 186",t:"Man is [spirit] because he is ordered to the [absolutely infinite]. He is [finite] because he has the infinite only in the [pre-apprehension]."},
+ {who:"8 · conversion · pp. 247, 278",t:"The possible intellect must [become sensibility] in order to be spirit. It lets sensibility [emanate] from itself and stays [free] in it. Abstraction and conversion are [one process]."}
+];
+$("#propGrid").innerHTML=PROPS.map(p=>`<div class="prop"><div class="who">${esc(p.who)}</div><p>${esc(p.t).replace(/\[([^\]]+)\]/g,(m,w)=>`<button type="button" class="blank" aria-label="Reveal hidden words">${w}</button>`)}</p></div>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("button.blank");if(b&&!b.classList.contains("shown")){b.classList.add("shown");b.removeAttribute("aria-label")}});
+$("#showAll").onclick=()=>document.querySelectorAll("button.blank").forEach(b=>{b.classList.add("shown");b.removeAttribute("aria-label")});
+$("#hideAll").onclick=()=>document.querySelectorAll("button.blank").forEach(b=>{b.classList.remove("shown");b.setAttribute("aria-label","Reveal hidden words")});
+
+/* units */
+const PARTS=[
+ {n:"Front matter",t:"Why this book matters",ch:[
+  {n:"0",p:"xiii–lv",d:"books",t:"Foreword, Introduction, Preface, Author's Introduction",
+   one:"The book sets Aquinas in conversation with Kant's question about whether metaphysics is possible, and it grounds all of Rahner's later theology.",
+   moves:["<b>Metz:</b> for Rahner, anthropocentric and theocentric theology are one thing seen from two sides. Metz also raises questions: does the approach privatize salvation, and does it slight history, politics and eschatology?","<b>Fiorenza:</b> Kant argued that the “transcendental ideal” confuses the ideal with the real, and that the idea of a necessary being has no content. Rahner takes up Kant's question through Maréchal and Heidegger.","<b>Fiorenza:</b> common misreadings say the book is only “dynamic vs static”, idealist, or Fichtean (Balthasar, following Siewerth), or that it is uncritical. His reply: it is a <i>metaphysics</i> of knowledge, not a <i>critique</i> of knowledge.","<b>Preface:</b> “get away from neo-Scholasticism, return to Thomas”. Part Three is only a sketch, and Metz's changes are not marked.","<b>Author:</b> read Thomas philosophically and relive his thought, pushing his starting points further. <i>Spirit</i> is the power that reaches beyond the world. <i>World</i> is what is accessible to immediate experience."],
+   terms:["Kant","Maréchal","Heidegger","metaphysics of knowledge","noetic hylomorphism"],
+   hook:"Two books facing each other, 1270 and 1781. The whole book is a conversation between them."}
+ ]},
+ {n:"Part One",t:"Interpreting Summa I, q. 84, a. 7",ch:[
+  {n:"P1a",p:"1–29",d:"scroll",t:"The Article, its place, its title, its objections",
+   one:"The article poses the whole problem in miniature: can the intellect know anything without turning to sense images?",
+   moves:["Aquinas answers no. Two signs: a brain injury impedes thought, and we form images and examples in order to understand and to teach.","In a theological Summa God comes first and man last. Questions 84–86 are the core, because our knowledge of the soul and of God depends on our knowledge of material things.","The real question: must metaphysical transcendence (<i>Übergriff</i>) always happen within a grasp (<i>Zugriff</i>) of the sensible? Is the world our permanent home, not only our starting point?","Objections 1–2 treat the intellect as self-contained, with sense as a mere trigger (Plato's view) or a mere preparation (Avicenna's). Thomas holds that phantasms <i>represent</i> the intellect's proper object.","Objection 3: if our only intuition is the imagination, how can we know God, angels or truth? Thomas admits there is “no solution in Aristotle”."],
+   terms:["conversio ad phantasma","phantasm","Übergriff / Zugriff","nihil sine phantasmate"],
+   hook:"A scroll marked q. 84 a. 7: the whole book is this one article unrolled."},
+  {n:"P1b",p:"29–54",d:"lens",t:"Reading the corpus and the replies",
+   one:"Knowing and object spring from one ground. The intellect objectifies by relating a known “what” to the empty “whither” of matter, and the excessus must be non-intuitive.",
+   moves:["The corpus has five “autem” steps: knowing and being; human knowing and being; the being of the world; human knowledge of it (intuition plus thought); and a review of the Platonic alternative.","The intellect is itself only in union with what is not intellect. Its essence and the conversion are grasped in a single act. The indicia are not proofs: they awaken what man already knows about himself.","Angels are the limit-idea (<i>Grenzidee</i>) of an intellectual intuition. Knowing our own limit already implies knowing a “beyond”.","The known always refers to an empty “whither” (<i>Woraufhin</i>) and “whereat” (<i>Woran</i>), which is prime matter. Objectifying means turning to matter.","Reply 3: we know God and the incorporeal through <i>excessus</i>, <i>comparatio</i> and <i>remotio</i>. These form one act, and the excessus is the condition of any true knowledge of the world."],
+   terms:["Grenzidee","Woraufhin","excessus","comparatio","remotio"],
+   hook:"A magnifying glass over five lines: five “autem” steps, then the three-word key: excess, comparison, removal."}
+ ]},
+ {n:"Part Two",t:"Spirit in the World",ch:[
+  {n:"1",p:"57–77",d:"question",t:"Ch 1 · The Foundation",
+   one:"Man exists as the question about being. Since what cannot be known cannot be asked about, being and knowing are originally one: knowing is being-present-to-self.",
+   moves:["“Man questions.” The question about being in its totality is the one he cannot turn away from. Being both reveals itself and hides itself in its questionableness.","There is no starting point outside the question. Man is already with the whole (<span class='lat'>quodammodo omnia</span>), yet a blank slate. The start is also the limit.","The question starts from the world: there is “one knowing” as a <i>knowing being-with-the-world</i>. Theology too hears God's word on the basis of the imagination.","Sensibility and intellect are like genus and difference: neither ever exists “pure”.","Being is able to be known, and is originally one with knowing (<i>Beisichsein</i>). Because the one who must ask is finite, the degree of knowing matches the degree of being. Where self-presence fails, there is prime matter.","Plan of the book: Ch 2, <span class='lat'>praesentia mundi</span>; Ch 3, <span class='lat'>oppositio mundi</span>; Ch 4, <span class='lat'>conversio</span>."],
+   terms:["Fragbarkeit","Beisichsein","Seinsmächtigkeit","quodammodo omnia","tabula rasa"],
+   hook:"A big question mark inside a dashed circle: questioning is the only circle we cannot leave."},
+  {n:"2",p:"78–116",d:"hand",t:"Ch 2 · Sensibility",
+   one:"To receive another as its first object, the knower must itself be the act of matter. Sensibility is with the world, and its a priori forms are space and time.",
+   moves:["Paradox: if knowing is self-presence, how can the other be the first thing known? Only if the knower has already entered otherness, which means matter.","Sensibility is a mid-point: act of matter and act against matter. Its inside is its outside, so asking whether it perceives “affections” or the “outside world” makes no sense.","The sensible species is the object's own new self-realization in the medium of sense, and also the self-realization of sensibility. So there is no expressed species, and Thomas is a “naive” realist who is in fact more critical than critical realism.","There is no agent sense. Sensibility already possesses the world as an empty anticipation, and is nobler than its object.","Space: quantity comes from matter, and imagination is the root of the senses, with pure intuition of space as “intelligible matter”. Time is the motion of something reaching ahead of itself. “The imagination does not transcend time and the continuum.”"],
+   terms:["praesentia mundi","actus materiae / contra materiam","species","imagination","space · time"],
+   hook:"A hand plunged into waves: sensibility is in the world up to the wrist and cannot step back."},
+  {n:"3a",p:"117–146",d:"stepback",t:"Ch 3 · Abstraction I: the return and the agent intellect",
+   one:"Thought sets the world over against itself, in the universal concept, the judgment and truth. It does this because the agent intellect knows the form as confined by matter.",
+   moves:["Through thought man returns from the “outside” and the other becomes an object (<i>Gegen-stand</i>): this is <span class='lat'>oppositio mundi</span>. Abstraction and conversion condition each other.","There are three signs of this return. The universal is always “something of something” (<span class='lat'>concretio</span>). The judgment refers knowledge to an in-itself (<span class='lat'>complexio</span>). And truth, which God and the angels do not need to judge for.","Denying that there is any truth still posits truth: a transcendental deduction of the in-itself.","Agent intellect: a material form is not actually intelligible. The intellect “liberates” it, which means only that it knows the form's confinement by matter. It makes no intellectual “double”. It works like light making colours visible.","The Vorgriff: to know a form as limited, the intellect must already reach for the whole field. Its “whither” is never an object (it is of the second order). It co-affirms what is possible and always exceeds what it grasps."],
+   terms:["oppositio mundi","concretio","complexio","agent intellect","Vorgriff"],
+   hook:"A figure stepping back from a tree: to know the tree as a tree, you must stand apart from it."},
+  {n:"3b",p:"146–187",d:"reach",t:"Ch 3 · Abstraction II: excessus to esse",
+   one:"The Vorgriff reaches not just the infinity of space and time but <span class='lat'>esse</span>, which is unlimited in negative infinity. That is why man is finite spirit.",
+   moves:["Matter's infinity is privative, an imperfection. Form's infinity is negative, a perfection. We know the privative only through the negative: potency is known from act.","What the judgment reaches is the in-itself, which is <span class='lat'>esse</span>, real being. Thomas has no realm of ideal “eternal truths”, and this is also why he rejects Anselm's argument.","<span class='lat'>Esse</span> is “the most formal of all”, the fullest concept rather than the emptiest. Essence is its limiting potency. <span class='lat'>Esse</span> is not a genus, and must be distinguished from <span class='lat'>ens commune</span>.","Absolute being is co-affirmed, never represented. The Vorgriff “attains to God” only in this sense, and it is not an a priori proof. Our awareness of God here is unthematic, so explicit proofs are still needed.","The negative infinity is absolute. If being were finite, the Vorgriff would have to grasp “nothing”, which is impossible. So man is spirit because he is ordered to the infinite, and finite because he has it only as the reach of the Vorgriff."],
+   terms:["esse","negative vs privative infinity","esse commune","mitbejaht","finite spirit"],
+   hook:"A small figure under a dashed arch, with an arrow shooting past it to a tiny sun: we reach further than we can see."},
+  {n:"3c",p:"187–236",d:"lamp",t:"Ch 3 · Abstraction III: the agent intellect as light, and the complete return",
+   one:"The third level of abstraction happens only in judgment. The agent intellect is the power of the excessus to <span class='lat'>esse</span>, and its light is co-known in every object.",
+   moves:["There are three levels of abstraction: physics (from signate matter), mathematics (from sensible qualities) and metaphysics (from all matter). The third is not selecting notes from a representation. It is <span class='lat'>separatio</span> in the judgment (In Boeth. de Trin. q. 5).","No single word can represent a metaphysical object, because the <span class='lat'>modus significandi</span> is always defective. A negation needs a prior affirmation, which is the Vorgriff.","The first principles are the “instruments” of the agent intellect. <span class='lat'>Ens</span> (being) is taken from <span class='lat'>esse</span>, the act of existing, whereas <span class='lat'>res</span> (thing) is taken from quiddity. So the first act of knowing is a judgment.","Light: the intellect adds only universality. Its light is co-seen as the medium in every object. There are no innate ideas, but there is an a priori element: light is form and the phantasm is matter. All knowers implicitly know God in whatever they know.","The complete return: to return to one's essence is to subsist in oneself. Man returns by coming from another. How the species can reveal the <i>other</i> becomes the question of conversion."],
+   terms:["three degrees of abstraction","separatio","first principles","lumen intellectus","reditio completa"],
+   hook:"A lamp throwing light on a small tent: you never see the lamp itself, only the lit thing, but the light is in everything you see."},
+  {n:"4a",p:"237–290",d:"fountain",t:"Ch 4 · Conversion I: the possible intellect and the origin of sensibility",
+   one:"To be spirit at all, the human spirit must become sensibility. It lets sensibility emanate from itself as its own power, and that emanation already is conversion and abstraction.",
+   moves:["Man is both subsisting in himself and the act of matter. This must be grasped from a more original unity, in which spirit is the more original element.","The agent intellect is <span class='lat'>quo est omnia facere</span>; the possible intellect is <span class='lat'>quo est omnia fieri</span>. “Possible” means not of itself present to itself, which angels have no need of. It is the lowest of the intellects.","Natural emanation (<span class='lat'>resultatio</span>): the powers flow from the soul's ground in an order. The intellect lets sensibility emanate, and sensibility is the receptive origin of the intellect (ST I, q. 77, a. 7).","The cogitative sense is the meeting point. It apprehends “the individual as existing in the common nature”. The intellect knows the singular by a reflection, which is the conversion (“Socrates is a man”).","Spirit is desire for absolute being. It produces sensibility within that desire. So what sense knows is always already abstracted, and the conversion is always already done (p. 286)."],
+   terms:["possible intellect","resultatio","cogitative sense","particular reason","desire (Begierde)"],
+   hook:"A fountain: spirit at the source lets sensibility flow out, and the water stays the fountain's own."},
+  {n:"4b",p:"290–309",d:"kite",t:"Ch 4 · Conversion II: the freedom of spirit and the cogitative sense",
+   one:"Spirit does not drown in matter, because its goal is being as such and not matter. It is a spiritual form of the body that “holds sway” over matter. Negation measures this freedom.",
+   moves:["A merely material form disperses into quantity. Spirit, aiming at being, comes before sensibility and after it: “united with the other as conquering and holding sway over it”.","Freedom is transcending (<i>Überspringen</i>) sensibility. In spirit, contraries are not contrary. Freedom grounds the possibility of abstraction and of the complete return.","Negation: “first the intellect comes upon being, second the negation of being.” Non-being is known only against <span class='lat'>esse</span>, never against a “nothing”.","The cogitative sense carries the intellect's names (compares, divides, collates). It is not animal instinct, and it serves the practical syllogism. It is called a “sense” by appropriation.","Imagination and the cogitative sense merge into one imaginative power of the spirit. Edith Stein's rendering, “power of judgment” (<i>Urteilskraft</i>), fits."],
+   terms:["freedom of spirit","Überspringen","negation","passive intellect","Urteilskraft"],
+   hook:"A kite: tied to the ground by its string, yet flying above it. Freedom bound to sensibility."},
+  {n:"4c",p:"309–383",d:"causal",t:"Ch 4 · Conversion III: intelligible species and worldly causality",
+   one:"The species is not an inner image. Through an ontology of efficient causality, Rahner shows how a determination from outside can be produced from within, and why the free spirit keeps its species.",
+   moves:["Species has two senses: the actuality of the intellect including the phantasm, and the a priori light of the free spirit. Against Avicenna, species remain only habitually and need a new conversion.","The soul is the only form of the body. Man is soul plus prime matter, not “body + soul”. The soul produces even the body's accidents.","An influence is in the patient in two ways. The <i>emanating</i> influence is the agent's self-realization in the patient's matter. The <i>received</i> influence is produced by the patient itself. The two share one quiddity, and while the action lasts they are numerically one.","Matter is one and many, like absolute space. Only material things can act on one another; angels have no “window”. Efficient causality reduces to a three-part intrinsic causality.","Sensibility receives as a mere <i>passion</i> or <i>intention</i> because it is higher than its object. That is its ontological definition. The free spirit, in producing the phantasm, determines itself and keeps the species even as a separated soul."],
+   terms:["intelligible species","emanating vs received influence","materia quantitate signata","intentio","esse spirituale"],
+   hook:"Two balls rolling on one cloth: what moves one is already the other's own, because they share one matter."}
+ ]},
+ {n:"Part Three",t:"The Possibility of Metaphysics on the Basis of the Imagination",ch:[
+  {n:"P3a",p:"387–405",d:"ladder",t:"Possibility and limits of metaphysics",
+   one:"Metaphysics is possible only as reflection on the excessus already at work in knowing the world. It is limited to <span class='lat'>esse</span> and the transcendentals.",
+   moves:["For Thomas, God is not the subject of metaphysics. He is the principle of its subject, common being. There is no “special metaphysics”.","“There is metaphysics for man only insofar as he has already made use of it for his physics” (p. 391).","Excessus, negation and comparison: the excessus is primary, and negation and comparison are inner moments of it. Knowing God “as cause” means recognizing that the ground already opened is Absolute Being.","Limits: “the speculative sciences cannot extend further than the knowledge of sensible things can lead”. We know <i>that</i> separated beings exist, not <i>what</i> they are, except through the transcendentals. The highest knowledge of God is the “darkness of ignorance”.","Being is analogous as the form of the Vorgriff and becomes univocal in conversion: “everything univocal is reduced to a first … analogous, and this is being”. Thomas left a transcendental deduction of the categories undone."],
+   terms:["principium subiecti","transcendentals","analogy of being","categories","formal apriorism"],
+   hook:"A ladder whose top rungs are dashed and labelled “not…”: we climb by negating, never by seeing."},
+  {n:"P3b",p:"406–408",d:"horizon",t:"Man as spirit in the world",
+   one:"Man stands at the horizon between time and eternity: exiled in the world, yet always beyond it. So he can listen for whether God has spoken.",
+   moves:["The world we first know is the world as lit by spirit, the world of man. God shines only in the limitless breadth of the Vorgriff.","Man is essentially ambivalent: “in a certain way everything”, yet he knows “nothing but some of the lowest beings”.","He is “a horizon and border between the corporeal and incorporeal” (SCG II, 68), standing “at the horizon between time and eternity”.","Theological close. We must know that God is in order to listen; God must be hidden so that his word is news; and his word must reach us in an earthly place and hour.","“Abstraction and conversion are the same thing for Thomas: man.” The metaphysics is Christian because the Eternal entered the world in Jesus of Nazareth. This leads on to <i>Hearers of the Word</i>."],
+   terms:["horizon","time and eternity","hiddenness of God","Jesus of Nazareth","Hearers of the Word"],
+   hook:"A half-set sun on the horizon line: man is that line."}
+ ]}
+];
+$("#chapterParts").innerHTML=PARTS.map(P=>`<div class="part"><div class="part-head"><h3>${esc(P.n)} · ${esc(P.t)}</h3><span class="mono">${P.ch.length} unit${P.ch.length>1?"s":""}</span></div><div class="cards">${P.ch.map(c=>`
+<article class="ch" id="u${esc(c.n)}">
+  <div class="ch-top">${doodle(c.d,"Sketch for unit "+c.n)}<div><div class="num">${c.n==="0"?"FRONT MATTER":(/^\d$/.test(c.n)?"CH "+c.n:"UNIT "+esc(c.n))} · pp. ${esc(c.p)}</div><h4>${esc(c.t)}</h4></div></div>
+  <p class="one">${c.one}</p>
+  <ul>${c.moves.map(m=>`<li>${m}</li>`).join("")}</ul>
+  <div class="terms">${c.terms.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+  <div class="hook">⟶ ${esc(c.hook)}</div>
+</article>`).join("")}</div></div>`).join("");
+
+/* palace */
+const ROOMS=[
+ ["Gatehouse","front matter","Two monks are arguing at the gate. One holds a 1270 manuscript, the other a 1781 printed book. Kant has come to visit Aquinas."],
+ ["Library desk","Part One a","A single scroll lies open at q. 84 a. 7. A cracked skull sits beside it as a paperweight: brain injury stops thought."],
+ ["Reading lamp","Part One b","A magnifying glass shows five lines marked “autem”. Three keys hang on a nail: excess, comparison, removal."],
+ ["Cloister well","Ch 1","You lean over the well and shout “What is being?”. The echo comes back as a question. You are the question."],
+ ["Herb garden","Ch 2","Your hands are buried in wet earth up to the wrists. You feel everything and can see nothing apart from yourself."],
+ ["Garden gate","Ch 3a","You step back through the gate and the garden becomes a view, an object, something you can judge."],
+ ["Bell tower stairs","Ch 3b","At every landing a window opens onto a wider horizon. The top is never reached, but you climb because it is there."],
+ ["Scriptorium","Ch 3c","A lamp you never look at lights every page. In every letter you read, you are also reading the light."],
+ ["Courtyard fountain","Ch 4a","The fountain pours out its own water, and the basin sends it back. Spirit and sense flow from one source."],
+ ["Meadow","Ch 4b","A novice flies a kite. The string holds it to the earth, and that is why it can rise."],
+ ["Refectory table","Ch 4c","Two bowls slide on one long tablecloth. Push one and the cloth moves the other: one matter."],
+ ["Chapel stair","Part Three a","A ladder up to the choir loft with its top rungs missing. A sign reads: “climb by saying not”."],
+ ["Bell tower at dusk","Part Three b","The sun sits half on the horizon line. You stand exactly on that line and listen for a bell that may or may not ring."]
+];
+$("#palaceGrid").innerHTML=ROOMS.map(r=>`<div class="room"><div class="ch-ref">STOP → ${esc(r[1])}</div><div class="where">${esc(r[0])}</div><p>${esc(r[2])}</p></div>`).join("");
+
+/* foils */
+const FOILS=[
+ ["Intro, Part Three","Kant","Since all knowledge is bound to sensible intuition, speculative metaphysics and natural theology are impossible. The idea of a necessary being has no content.","Rahner accepts the bond to sense (the conversion) but shows that judging any object already reaches beyond to <i>esse</i>. The pull toward the absolute is part of how objects come to be known at all."],
+ ["Intro, Ch 3","Maréchal","Judgment is synthesis plus absolute affirmation, and so it anticipates the Absolute. Rahner follows this.","Rahner's difference comes via Heidegger: he starts from the question, which already presupposes some knowledge of being, rather than from a transcendental deduction of the validity of judgment."],
+ ["Intro","Heidegger","The question of being, which reveals man's finitude. For Heidegger, transcendence is finite.","Rahner takes over the circle of the question, but for him transcendence reaches infinite <i>esse</i>, and so God (pp. 183–186)."],
+ ["Ch 1, Ch 3","Idealism and pantheism","If being is self-presence, are all things absolute consciousness?","No. The one who must ask is finite. Being is analogous, and knowing varies with intensity of being. Self-presence fails in matter (pp. 71–75)."],
+ ["Part One, Ch 3, Part Three","Platonism, Augustinian illumination, innate ideas, ontologism","We know through separated forms, innate ideas, or a vision of eternal truths or of God.","There is no intellectual intuition. The a priori is a formal light of the subject, known only in the sensible object. It is not an idea existing in itself (p. 390, n. 9)."],
+ ["Part One, Ch 4","Avicenna","Sense only disposes the intellect, and no species remain after thinking: only a skill for forming them again.","Phantasms represent the proper object. Species remain habitually, but between potency and act, and need a new conversion (pp. 314–320)."],
+ ["Ch 2","Critical realism (Geyser) and the “intentional image”","The sensible species is a mental picture from which we infer the external thing.","The species is the object's own self-realization in sense. There is no expressed species in sensation, so the thing is intuited itself (pp. 85–96)."],
+ ["Ch 2, Ch 4","Siewerth","The sensible species is the object's own, already possessed being.","Rahner agrees it belongs to the object, but says it is a <i>new</i> self-realization produced in the medium of sense, and received by sense as its own (pp. 87–89, 378)."],
+ ["Part One, Ch 3","Hufnagel: intellectual intuition of the first principles","Thomas teaches intuitions of principles and of the most general essences.","The principles are judgments, which are the very sign of a non-intuitive intellect. Our only intuition is sensibility (p. 26, n. 8)."],
+ ["Ch 3","Anselm's ontological argument","God's existence follows from the concept of God.","For Thomas, validity is grasped only as the validity of real <i>esse</i>. The Vorgriff gives no a priori proof, only co-affirmation within knowledge of a real thing (p. 160, n. 37; p. 181)."],
+ ["Ch 1 notes","Nink and Lakebrink (1957 footnotes, Metz's layer)","Being-present-to-self <i>follows from</i> being, and Rahner “narrows” being.","Self-presence is not a consequence of being but its onto-logical synthesis itself. The interpretation of matter answers the charge of narrowing (pp. 75–76)."],
+ ["Intro (Fiorenza)","Balthasar, after Siewerth","An anthropological, Fichtean reduction of theology to subjectivity.","Fiorenza replies that Maréchal rejects Fichte's idealism, and that Rahner's question is the meaning of being, not human subjectivity alone."]
+];
+$("#foilGrid").innerHTML=FOILS.map(f=>`<div class="foil"><div class="vs">vs · ${esc(f[0])}</div><h4>${esc(f[1])}</h4><p><b>Claim:</b> ${f[2]}</p><p><b>Rahner:</b> ${f[3]}</p></div>`).join("");
+
+/* flashcards: [term, unit, def, part] part: 0 front,1 P1,2 P2,3 P3 */
+const CARDS=[
+ ["Guiding question of the book","Intro",'How is metaphysics possible if all human knowing takes place through a turning to the phantasm, that is, if our only intuition is sensible? (Fiorenza; Part One)',0],
+ ["Spirit (Geist)","Intro",'A power that reaches beyond the world and knows the metaphysical (Author’s Introduction, p. liii).',0],
+ ["World (Welt)","Intro",'The reality accessible to the immediate experience of man (p. liii).',0],
+ ["Metaphysics of knowledge vs critique of knowledge","Intro",'Rahner does not first prove that knowledge is valid. He asks what knowing is as a mode of being: a “noetic hylomorphism” matched by an ontological one in things.',0],
+ ["Conversio ad phantasma","P1",'The intellect knows only by turning to sense images. It is Thomas’s key term for the unity of all the cognitive powers in one act of knowing. The book could have been titled “Conversion to the Phantasm”.',1],
+ ["The two indicia (ST I 84.7)","P1",'(1) Brain injury impedes even knowledge already acquired. (2) We form images and examples in order to understand and to teach. They are not proofs. They awaken what man already knows about himself.',1],
+ ["Excessus, comparatio, remotio","P1 / P3",'Thomas’s three words for how we reach what is beyond the world (ST I 84.7 ad 3). They form one act, with the non-intuitive excessus primary.',1],
+ ["Grenzidee (limit-idea)","P1",'The angel, an intuitive intellect, serves as the contrast against which human knowing understands itself. Knowing a limit already implies a beyond.',1],
+ ["Woraufhin / Woran","P1, Ch 2",'The empty “whither” of knowing and “whereat” of the known, to which every known “what” is referred. It is prime matter, reached only through the phantasm.',1],
+ ["“Man questions”","Ch 1",'The irreducible starting point. Man must ask about being in its totality, and so exists as the question about being (pp. 57–58).',2],
+ ["Fragbarkeit / Fragwürdigkeit","Ch 1",'Questionability and questionableness. Being is accessible only as something that can be asked about, and it reveals and conceals itself in remaining questionable.',2],
+ ["Beisichsein","Ch 1",'Being-present-to-self. Knowing is the self-presence of being, and this self-presence is the being of the existent. Knowing is the subjectivity of being itself (p. 69).',2],
+ ["Seinsmächtigkeit","Ch 1",'Intensity of being. The degree of self-presence (knowing and knowability) matches the degree of being. This is what keeps the view from being idealism.',2],
+ ["Praesentia mundi","Ch 2",'Sensibility: the one knowing as being-with-the-other. It is the act of matter, so it receives the world but cannot set it apart as an object.',2],
+ ["Actus materiae / actus contra materiam","Ch 2",'Sensibility is a mid-point. It is given over to matter, yet as a form it asserts itself against matter. Its inside is its outside.',2],
+ ["Sensible species (Rahner’s reading)","Ch 2, Ch 4",'Not a picture. It is the object’s own new self-realization in the medium of sense, and also sensibility’s own self-realization. There is no expressed species in external sensation.',2],
+ ["Why there is no agent sense","Ch 2",'Sensibles are actually sensible “outside the soul” because sensibility is itself already outside, an empty but complete possession of the world.',2],
+ ["Imagination (in Rahner’s use)","Ch 2, Ch 4",'The common sense, phantasy and memory taken as one root from which the external senses emanate. Its a priori form is unlimited space (“intelligible matter”).',2],
+ ["Time (Ch 2)","Ch 2",'Formed by motion as a “stretching-ahead-of-self” toward an end. Motion is not a series of states, and every part of motion is motion.',2],
+ ["Oppositio mundi","Ch 3",'Thought: the subject sets the world over against itself, returning from its absorption in sense. Universal concept, judgment and truth are its signs.',2],
+ ["Concretio vs complexio","Ch 3",'Concretio, the concretizing synthesis, refers a universal to a “this”. Complexio, the affirmative synthesis or judgment, refers it to an in-itself. Objective knowledge exists only in complexio.',2],
+ ["What the agent intellect contributes","Ch 3",'It knows the form as confined (limited) by matter, “and only that”. It does not make an intellectual double of the phantasm. It works like light that makes colours visible.',2],
+ ["Vorgriff (pre-apprehension)","Ch 3",'The reach of the spirit beyond each object toward the whole of what can be. It is the condition of abstraction. Its “whither” is never an object, and it always exceeds what it grasps.',2],
+ ["Negative vs privative infinity","Ch 3",'Form’s infinity is negative, a perfection. Matter’s is privative, an emptiness. We know the privative only through the negative: potency is known from act.',2],
+ ["Esse","Ch 3",'The in-itself attained by the judgment: real being. It is “the most formal of all” and the fullest concept, with essence as its limiting potency. It is not a genus, and must be kept apart from ens commune.',2],
+ ["Mitbejahung des Absoluten","Ch 3",'Implicit, simultaneous affirmation of absolute being. It is unobjective and unthematic. It is not an a priori proof, and explicit proofs are still needed (pp. 181–183).',2],
+ ["Finite spirit (p. 186)","Ch 3",'Man is spirit because he is ordered to the absolutely infinite. He is finite because he has it only in the pre-apprehension. <i>Quodammodo omnia</i> means everything “in excessu”.',2],
+ ["Three degrees of abstraction","Ch 3",'Physics abstracts from signate matter. Mathematics abstracts from sensible qualities (intelligible matter). Metaphysics abstracts from all matter, and does so only in the judgment (<i>separatio</i>).',2],
+ ["Ens vs res","Ch 3",'“Being” (ens) is taken from the act of existing (esse). “Thing” (res) is taken from quiddity. So the agent intellect reaches esse, and the first act of knowing is a judgment.',2],
+ ["Light of the agent intellect","Ch 3",'An a priori formal element, co-seen (not seen as an object) in every intelligible. It is the form, the phantasm is matter, and it is a participation in uncreated light.',2],
+ ["Possible intellect","Ch 4",'<i>Quo est omnia fieri</i>. Spirit that is not of itself present to itself, so it comes to itself only by receiving another. It is the lowest of the intellects and the most adequate concept of the human being.',2],
+ ["Emanation of sensibility","Ch 4",'Spirit must become sensibility in order to be spirit. It lets sensibility flow from itself as its own power and keeps it, and this is already the conversion (p. 247).',2],
+ ["Cogitative sense (ratio particularis)","Ch 4",'The meeting point of spirit and sense. It apprehends the individual as existing in the common nature, and is found only in humans. Edith Stein: “power of judgment”.',2],
+ ["Freedom of spirit (Ch 4)","Ch 4",'Spirit does not lose itself in matter, because its goal is being as such. It “holds sway over matter, not immersed in it”. Negation is the measure of this freedom.',2],
+ ["Emanating vs received influence","Ch 4",'Emanating: the agent’s self-realization in the patient’s matter. Received: the same quiddity produced by the patient from its own ground. While the action lasts, they are one actuality.',2],
+ ["Receiving “after the manner of an intention”","Ch 4",'The ontological definition of sensibility. Because it is higher than its object, it holds a determination only as a passion, against a background of pure intuition (space and time).',2],
+ ["Principle of the subject","P3",'God is not the subject of metaphysics but the principle of its subject, common being. There is no “special metaphysics”.',3],
+ ["Limits of metaphysics","P3",'Only esse and the transcendentals (being, true, good) carry beyond the imagination. We know <i>that</i> separated beings are, not <i>what</i> they are. The highest knowledge of God is the “darkness of ignorance”.',3],
+ ["Analogy of being (Part Three)","P3",'Being is analogous as the form of the Vorgriff and becomes univocal in conversion. The analogous grounds the univocal (ST I 13.5 ad 1).',3],
+ ["Man at the horizon","P3",'“A horizon and border between corporeal and incorporeal”, “between time and eternity” (SCG II 68, 81). Exiled in the world and always beyond it.',3]
+];
+const FILTERS=[["all","All"],["0","Intro"],["1","Part One"],["2","Part Two"],["3","Part Three"]];
+let known=new Set(store.get("siw-known",[]));
+let filter="all", onlyNew=false, order=CARDS.map((_,i)=>i), deck=[], pos=0;
+function buildDeck(){deck=order.filter(i=>(filter==="all"||String(CARDS[i][3])===filter)&&(!onlyNew||!known.has(i)));if(pos>=deck.length)pos=0;show()}
+function show(){
+  $("#flip").classList.remove("on");
+  if(!deck.length){$("#fcTerm").textContent="All done here";$("#fcDef").textContent="Reset progress or pick another filter.";$("#fcMetaF").textContent="";$("#fcMetaB").textContent="";$("#fcPos").textContent="0 / 0";stats();return}
+  const c=CARDS[deck[pos]];
+  $("#fcTerm").textContent=c[0];$("#fcDef").innerHTML=c[2];
+  $("#fcMetaF").textContent=c[1]+(known.has(deck[pos])?" · ✓ known":"");$("#fcMetaB").textContent=c[0]+" · "+c[1];
+  $("#fcPos").textContent=(pos+1)+" / "+deck.length;stats();
+}
+function stats(){$("#fcKnown").textContent=known.size;$("#fcTotal").textContent=CARDS.length;$("#fcBar").style.width=(100*known.size/CARDS.length)+"%"}
+function flip(){$("#flip").classList.toggle("on")}
+function next(){if(deck.length){pos=(pos+1)%deck.length;show()}}
+function prev(){if(deck.length){pos=(pos-1+deck.length)%deck.length;show()}}
+$("#flip").addEventListener("click",flip);
+$("#flip").addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}else if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev()});
+$("#fcNext").onclick=next;$("#fcPrev").onclick=prev;
+$("#fcGot").onclick=()=>{if(!deck.length)return;known.add(deck[pos]);store.set("siw-known",[...known]);if(onlyNew)buildDeck();else next()};
+$("#fcAgain").onclick=()=>{if(!deck.length)return;known.delete(deck[pos]);store.set("siw-known",[...known]);const i=deck.splice(pos,1)[0];deck.push(i);if(pos>=deck.length)pos=0;show()};
+$("#fcShuffle").onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}pos=0;buildDeck()};
+$("#fcReset").onclick=()=>{known.clear();store.set("siw-known",[]);buildDeck()};
+$("#fcOnlyNew").onclick=e=>{onlyNew=!onlyNew;e.currentTarget.setAttribute("aria-pressed",String(onlyNew));pos=0;buildDeck()};
+$("#fcFilters").innerHTML=FILTERS.map(([k,l])=>`<button type="button" class="btn" data-f="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
+$("#fcFilters").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;filter=b.dataset.f;document.querySelectorAll("#fcFilters button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));pos=0;buildDeck()});
+document.addEventListener("keydown",e=>{const r=$("#cards").getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>innerHeight*.3&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)&&document.activeElement!==$("#flip")){if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev()}});
+buildDeck();
+
+/* quiz */
+const QUIZ=[
+ {q:"Which Summa article does the whole book interpret?",o:["ST I, q. 2, a. 3 (the five ways)","ST I, q. 84, a. 7 (can the intellect know without turning to phantasms?)","ST I, q. 12, a. 12 (natural knowledge of God)","ST I, q. 79, a. 3 (the agent intellect)"],a:1,w:"Part One is a close reading of I, q. 84, a. 7. Rahner calls it the center of Thomas's metaphysics of knowledge."},
+ {q:"What is the starting point of metaphysics in Ch 1?",o:["The cogito","Sense data","The question about being, which man necessarily is","The idea of God"],a:2,w:"“Man questions.” The question about being in its totality cannot be escaped, and it is the only starting point that grounds itself (pp. 57–61)."},
+ {q:"“Knowing is the being-present-to-self of being.” What keeps this from being idealism?",o:["Knowing is only intentional reference","The one who must ask is finite. Self-presence varies with intensity of being, and fails in matter","Matter does not exist","God alone knows"],a:1,w:"Because we must ask, we are not identical with being. Knowability comes in degrees, and below a certain degree being is the being of another, which is matter (pp. 71–75)."},
+ {q:"Why must a receptive knower be material?",o:["Because souls need bodies to move","To have another as its first known object, the knower must itself be the being of the other, which is matter","Because God wills it","Because sense organs come first and powers follow"],a:1,w:"Given that knowing is self-presence, the only way the other can be first-known is for the knower to have entered otherness. Thomas: “the organs are for the sake of the powers”, not the reverse."},
+ {q:"How does Rahner read the sensible species?",o:["A mental picture from which we infer the object","The object's own new self-realization in the medium of sense, which is also sensibility's own act","A purely spiritual idea","An innate form"],a:1,w:"There is no expressed species in external sensation, so the thing itself is intuited. Thomas is a “naive” realist, more critical than critical realism (pp. 85–96)."},
+ {q:"What, exactly, does the agent intellect add to the phantasm?",o:["A spiritual copy of it","Knowledge of the form's confinement by matter, and so its universality","New sensible qualities","The species of God"],a:1,w:"“The intellectual element in abstractive thought is the knowledge of the confinement of form by matter and only that” (p. 140). It makes visible, like light."},
+ {q:"Which statement about the Vorgriff is correct?",o:["It represents God as an object","Its “whither” is never an object, and it is known only in knowing an object","It is an innate idea of being","It reaches only as far as space and time"],a:1,w:"It is a condition of objective knowledge, not an object. Its “whither” can be named only as a second-order object (pp. 143–145)."},
+ {q:"What is the “whither” of the Vorgriff?",o:["The infinite space of the imagination","Nothing","Esse, unlimited in negative infinity","Common being (ens commune) as the emptiest concept"],a:2,w:"Not space and time (quantitative, privative), and not “nothing”, since possibility is known from actuality. It is esse, the fullest, “most formal of all” (pp. 179–187)."},
+ {q:"In what sense does the Vorgriff “attain to God”?",o:["It intuits God's essence","It proves God a priori from the concept","Absolute being is co-affirmed as what would fill its breadth, never represented","It infers God from motion"],a:2,w:"“Only in this sense … the pre-apprehension attains to God” (p. 181). It is not an a priori proof, since it happens only in knowing a real a posteriori thing."},
+ {q:"Why is man finite spirit (p. 186)?",o:["Because he has a body","Spirit because ordered to the absolutely infinite; finite because he has it only in the Vorgriff","Because he sins","Because he lacks intellectual intuition of angels"],a:1,w:"This is the central anthropological thesis. <i>Quodammodo omnia</i> means everything “in excessu”."},
+ {q:"Where does the third level of abstraction (metaphysics) happen?",o:["In simple apprehension of a quiddity","In the imagination","Only in the judgment (separatio)","In sensation"],a:2,w:"In Boeth. de Trin. q. 5, a. 3 assigns metaphysical abstraction to composing and dividing. Concepts alone always carry a relation to matter (the modus significandi)."},
+ {q:"How are abstraction and conversion related?",o:["Abstraction first, then conversion","Two separate faculties","Moments of one process with reciprocal priority","Conversion happens only in memory"],a:2,w:"There is no actual knowing that is not already a conversion. The conversion of the agent intellect over the phantasm is the abstraction (pp. 266–278)."},
+ {q:"What does “possible intellect” mean?",o:["An intellect that might exist","Spirit not of itself present to itself, which comes to itself only by receiving another","The memory","The intellect of angels"],a:1,w:"Angels have none. Man's intellect is the lowest in the genus of intellectual beings, a <i>tabula rasa</i>, and so must produce sensibility (pp. 241–246)."},
+ {q:"The cogitative sense apprehends…",o:["Pure universals","The individual as existing in the common nature","Only colours","Nothing; it is instinct"],a:1,w:"In II De Anima l. 13, n. 398. It is the unified center of spirit and sense, found only in humans, and the place of the conversion."},
+ {q:"Why doesn't spirit lose itself in matter, as a material form does?",o:["Because matter is weak","Because its goal in producing sensibility is being as such, not matter. It stays free and “holds sway” over matter","Because the body is evil","Because it has no relation to matter"],a:1,w:"Spirit is before and after sensibility. Freedom is transcending (Überspringen) sensibility (pp. 291–296)."},
+ {q:"In Rahner's account of efficient causality, the received and emanating influences…",o:["Differ in quiddity","Have the same quiddity, and while the action lasts are one actuality from two grounds","Have nothing to do with matter","Explain angelic speech"],a:1,w:"“To move” and “to be moved” are the same in being. Efficient causality reduces to a three-part intrinsic causality (pp. 355–366)."},
+ {q:"What limits human metaphysics?",o:["Lack of data","It reaches beyond the imagination only through esse and the transcendentals; quiddities of separated beings stay unknown","Church authority","Nothing limits it"],a:1,w:"“The speculative sciences cannot extend further than the knowledge of sensible things can lead.” The highest knowledge of God is the “darkness of ignorance” (pp. 400–401)."},
+ {q:"What is the book's theological close?",o:["God is fully known by reason","Man knows that God is, God remains hidden, and so man can listen in history for whether God has spoken","Revelation is unnecessary","Christ is a symbol of reason"],a:1,w:"“Abstraction and conversion are the same thing for Thomas: man” (p. 408). This leads directly to <i>Hearers of the Word</i>."}
+];
+let qOrder=QUIZ.map((_,i)=>i),right=0,answered=0;
+function renderQuiz(){right=0;answered=0;$("#quizList").innerHTML=qOrder.map((qi,k)=>{const Q=QUIZ[qi];return `<div class="q" data-q="${qi}"><div class="qn">Q${k+1}</div><div class="qt">${esc(Q.q)}</div><div class="opts">${Q.o.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div><div class="why" hidden></div></div>`}).join("");updScore()}
+function updScore(){$("#score").textContent=right+" / "+answered+" (of "+QUIZ.length+")"}
+$("#quizList").addEventListener("click",e=>{const b=e.target.closest("button.opt");if(!b)return;const box=b.closest(".q");if(box.dataset.done)return;box.dataset.done="1";const Q=QUIZ[+box.dataset.q],j=+b.dataset.j;answered++;box.querySelectorAll("button.opt").forEach(x=>{x.disabled=true;if(+x.dataset.j===Q.a)x.classList.add("right")});if(j===Q.a)right++;else b.classList.add("wrong");const w=box.querySelector(".why");w.hidden=false;w.innerHTML=(j===Q.a?"<b>Right.</b> ":"<b>Not quite.</b> ")+Q.w;updScore()});
+$("#qShuffle").onclick=()=>{for(let i=qOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qOrder[i],qOrder[j]]=[qOrder[j],qOrder[i]]}renderQuiz()};
+renderQuiz();
+
+const RECALL=[
+ ["Give the argument of the whole book in five sentences.","(1) Aquinas holds that we know nothing without turning to phantasms, which raises Kant's question of how metaphysics is possible. (2) Man is the question about being: he already knows being, yet must ask, so knowing is self-presence in degrees. (3) To receive the world, the knower must be the act of matter (sensibility). To know it objectively, the knower must set it apart (thought), knowing the form as limited by matter. (4) That knowledge of limit requires a Vorgriff of unlimited esse, in which absolute being is co-affirmed, never seen. So man is finite spirit. (5) Spirit lets sensibility emanate from itself and stays free in it, so abstraction and conversion are one act. Metaphysics is therefore possible, but only as reflection on that act, and limited to esse and the transcendentals."],
+ ["Why is the Vorgriff not an a priori proof of God, and why are proofs still needed?","It shows itself only as the condition of knowing a real, a posteriori existent. God is co-affirmed as what would fill its breadth, never presented as an object. This awareness is unthematic, so a reflexive, categorical articulation (a proof in the proper sense) is still possible and is in fact demanded (pp. 181–183)."],
+ ["How does Rahner hold together “all knowledge is through sense” and “we know God”?","Through the conversion and the excessus. Every judgment about a sensible thing knows it as limited, and that knowledge of limit already reaches toward esse. Metaphysics is the reflexive negation and comparison of this reach. It never sees a metaphysical object; it affirms the principle of its object (Part Three)."],
+ ["Explain “the possible intellect must become sensibility in order to be spirit.”","The human spirit is not of itself present to itself. It can come to itself only by receiving another as its first object, and receptive knowing must be material. So, in its desire for being, spirit lets sensibility flow from itself as its own power. Because its goal is being and not matter, it stays free, and the sensible is always already abstracted (pp. 247, 284–296)."],
+ ["How does Spirit in the World lead to Hearers of the Word?","Because man knows that God is, but only as the hidden horizon of his knowing of the world, he can listen for whether God speaks. Because God remains unknown, a word from him would be real news. That word must meet us where we always are, in an earthly place and hour. This is the hearer of the word (p. 408)."]
+];
+$("#recallList").innerHTML=RECALL.map(r=>`<details class="recall"><summary>${esc(r[0])}</summary><div>${esc(r[1])}</div></details>`).join("");
+
+/* glossary */
+const GLOSS=[
+ ["Vorgriff","Ch 3","pre-apprehension: the spirit's anticipatory reach toward the whole of being."],
+ ["Beisichsein","Ch 1","being-present-to-self, the essence of knowing."],
+ ["Seinsmächtigkeit","Ch 1","intensity of being."],
+ ["Ansich / Ansichsein","Ch 3","the in-itself; what the judgment refers to, which is esse."],
+ ["Woraufhin / Woran","P1, Ch 2","the “whither” of knowing and the “whereat” of the known (matter)."],
+ ["mitbejaht / mitgesehen","Ch 3","implicitly and simultaneously affirmed / co-seen."],
+ ["Fragbarkeit","Ch 1","questionability."],
+ ["Grenzidee","P1","limit-idea, here intellectual intuition (the angel)."],
+ ["Gegen-stand","Ch 3","object, literally “what stands over against”."],
+ ["Selbstvollzug","Ch 2, Ch 4","self-realization."],
+ ["Versinnlichung","Ch 4","sensibilization: spirit becoming sensible."],
+ ["Überspringen","Ch 4","transcending, leaping beyond (sensibility)."],
+ ["conversio ad phantasma","P1","turning of the intellect to the sense image."],
+ ["nihil sine phantasmate intelligit anima","P1","the soul understands nothing without a phantasm (Aristotle, De Anima III)."],
+ ["excessus · comparatio · remotio","P1, P3","excess, comparison, removal: how we reach the beyond-worldly."],
+ ["quodammodo omnia","Ch 1, Ch 3","in a certain way everything (the soul), meaning “in excessu”."],
+ ["tabula rasa","Ch 1, Ch 4","blank slate: the possible intellect, like prime matter in the order of intellect."],
+ ["reditio completa in seipsum","Ch 3","the complete return to oneself."],
+ ["praesentia / oppositio mundi","Ch 1","presence of the world (sensibility) / opposition to the world (thought)."],
+ ["actus materiae / contra materiam","Ch 2","act of matter / act over against matter."],
+ ["concretio / complexio","Ch 3","concretizing synthesis / affirmative synthesis (judgment)."],
+ ["intellectus agens / possibilis","Ch 3, Ch 4","agent intellect, quo est omnia facere / possible intellect, quo est omnia fieri."],
+ ["esse / ens commune","Ch 3","the act of being, fullest and “most formal” / common being, the emptiest something."],
+ ["infinitum negativum / privativum","Ch 3","negative infinity (form, a perfection) / privative infinity (matter, an emptiness)."],
+ ["separatio","Ch 3","metaphysical abstraction in the judgment (In Boeth. de Trin. q. 5, a. 3)."],
+ ["modus significandi","Ch 3","the way our words signify, always tied to matter."],
+ ["lumen intellectus agentis","Ch 3","the light of the agent intellect: a formal a priori, co-seen."],
+ ["vis cogitativa / ratio particularis","Ch 4","cogitative sense / particular reason, the meeting point of spirit and sense."],
+ ["resultatio / emanatio","Ch 4","natural emanation of the powers from the soul's ground."],
+ ["materia quantitate signata","Ch 4","matter marked by quantity, the principle of individuation."],
+ ["esse intentionale / spirituale","Ch 2, Ch 4","intentional or spiritual being: a real, physical mode, not “mental” being."],
+ ["principium subiecti","P3","the principle of the subject: God in relation to metaphysics."]
+];
+$("#glossList").innerHTML=GLOSS.map(g=>`<div><dt class="lat">${esc(g[0])}</dt><dd>${esc(g[2])}<span class="mono">${esc(g[1])}</span></dd></div>`).join("");
+})();
+</script>
+</body>
+</html>
