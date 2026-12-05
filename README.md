@@ -1,4 +1,4 @@
-# Notes Along the Way
+# Gia Ân
 
 A personal site for publishing papers, reflections, and learning notes.
 Built with Jekyll and hosted free on GitHub Pages.
