@@ -32,6 +32,12 @@ channels:
     icon: instagram
     url: https://www.instagram.com/an.nguyen503/
 
+# Gold "Support" button in the header of every page (opens PayPal in a new tab).
+# Leave url empty ("") to hide the button.
+sponsor:
+  label: Support
+  url: https://paypal.me/jacintoannguyen
+
 # The site's own domain (bought at Namecheap). The CNAME file in this folder
 # tells GitHub Pages to serve the site here; keep the two the same.
 # baseurl stays empty on a custom domain.
