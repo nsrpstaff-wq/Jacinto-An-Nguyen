@@ -60,6 +60,8 @@ layout: default
     <p class="tags">{% for t in page.tags %}<span class="chip">{{ t }}</span>{% endfor %}</p>
   {% endif %}
 
+  {% include share.html %}
+
   <nav class="pager" aria-label="More writing">
     {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>← Older</small>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
     {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><small>Newer →</small>{{ page.next.title }}</a>{% endif %}

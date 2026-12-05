@@ -472,3 +472,22 @@ main.ends-with-band { padding-bottom: 0; }
 @media (max-width: 1000px) { .sections, .numbers { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .sections { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .numbers { grid-template-columns: 1fr; } }
+
+/* ---------- Share buttons at the end of each post ---------- */
+.share { margin-top: 2.75rem; padding: 1.25rem 1.25rem 1rem; background: var(--surface); border-top: 5px solid var(--gold); }
+.share-title { margin: 0 0 .75rem; font-family: var(--sans); font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.share-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.share-list li[hidden] { display: none; }
+.share-btn {
+  display: inline-flex; align-items: center; gap: .45rem; padding: .55rem .9rem;
+  font-family: var(--sans); font-size: .8rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
+  color: var(--link); background: var(--bg); border: 0; box-shadow: inset 0 0 0 2px var(--link);
+  text-decoration: none; cursor: pointer; line-height: 1.2;
+}
+.share-btn:hover { background: linear-gradient(to right, var(--blue-bright), var(--blue)); color: #fff; box-shadow: none; }
+.share-native { background: linear-gradient(to right, var(--blue-bright), var(--blue)); color: #fff; box-shadow: none; }
+.share-status { margin: .6rem 0 0; min-height: 1.2em; font-family: var(--sans); font-size: .85rem; color: var(--muted); }
+@media (max-width: 480px) {
+  .share { padding: 1rem .9rem .8rem; }
+  .share-btn { padding: .55rem .7rem; }
+}
