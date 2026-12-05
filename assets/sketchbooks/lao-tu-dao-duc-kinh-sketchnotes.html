@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sổ tay Lão tử Đạo Đức kinh | Gia Ân</title>
+<meta name="description" content="Sổ tay học tập cho Lão tử – Đạo Đức kinh của Nguyễn Hiến Lê: bản đồ, xương sống, mệnh đề, từng chương, nhà ký ức, đối thủ, thẻ nhớ, trắc nghiệm và thuật ngữ.">
+<link rel="icon" type="image/png" href="../images/favicon-64.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Ma+Shan+Zheng&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a dot-grid notebook page; one 64rem column; leaves of paper per section; ink blue + cinnabar seal red; map and grid scroll inside their own boxes. */
+:root{
+  --paper:#f4f6f1; --dot:#c3ccc8; --ink:#1d2733; --muted:#5b6672;
+  --blue:#2a4f9e; --blue-soft:#dfe7f6; --hl:#fff27a; --wine:#b2402a; --wine-soft:#f7e6df;
+  --leaf:#ffffff; --line:#d4d9de; --ok:#2f7a4a; --bad:#b3363f;
+  --f-hand:"Mali","Comic Sans MS",cursive;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#14181d; --dot:#2d353e; --ink:#e4e8ec; --muted:#9aa5b1;
+  --blue:#8fb0ff; --blue-soft:#1d2a45; --hl:#6b5e12; --wine:#f0937d; --wine-soft:#3b211b;
+  --leaf:#1b2027; --line:#323a44; --ok:#7fd19c; --bad:#f08a92; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14181d; --dot:#2d353e; --ink:#e4e8ec; --muted:#9aa5b1;
+  --blue:#8fb0ff; --blue-soft:#1d2a45; --hl:#6b5e12; --wine:#f0937d; --wine-soft:#3b211b;
+  --leaf:#1b2027; --line:#323a44; --ok:#7fd19c; --bad:#f08a92; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background-color:var(--paper);background-image:radial-gradient(var(--dot) 1.1px,transparent 1.2px);background-size:22px 22px;color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
+.wrap{max-width:64rem;margin:0 auto}
+h1,h2,h3,.hand{font-family:var(--f-hand);font-weight:400;text-wrap:balance;line-height:1.15}
+h2{font-size:2.1rem;margin:0 0 .25rem;color:var(--ink)}
+h3{font-size:1.45rem;margin:0}
+p{margin:.4rem 0}
+.mono,.pg{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);letter-spacing:.01em}
+mark,.mk{background:linear-gradient(transparent 38%,var(--hl) 38%,var(--hl) 88%,transparent 88%);color:inherit;padding:0 .12em}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px;border-radius:4px}
+.doodle{width:56px;height:56px;color:var(--blue);flex:none}
+.doodle .hl{fill:var(--hl)}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1.5px dashed var(--line);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:.5rem max(16px,env(safe-area-inset-left,0px));overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+nav.toc a{display:inline-block;font-family:var(--f-hand);font-size:1.1rem;text-decoration:none;color:var(--ink);padding:.15rem .6rem;border-radius:999px;margin-right:.15rem}
+nav.toc a:hover{background:var(--blue-soft);color:var(--blue)}
+
+section{margin-top:3rem}
+.leaf{background:var(--leaf);border:1.5px solid var(--line);border-radius:6px 14px 8px 12px;padding:1.4rem clamp(1rem,3vw,2rem);box-shadow:2px 3px 0 var(--line)}
+.sec-head{display:flex;align-items:flex-end;gap:.8rem;margin-bottom:1rem;flex-wrap:wrap}
+.sec-head .num{font-family:var(--f-hand);font-size:1.1rem;color:var(--wine);border:1.5px solid var(--wine);border-radius:50%;width:2.1rem;height:2.1rem;display:grid;place-items:center;flex:none}
+.sec-head .sub{color:var(--muted);font-size:.95rem;flex-basis:100%}
+
+/* hero */
+.hero{padding-top:2.2rem;display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center}
+.hero .kicker{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--wine)}
+.hero h1{font-size:clamp(2.6rem,7vw,4.4rem);margin:.2rem 0 .4rem;color:var(--ink)}
+.hero h1 .ink{color:var(--blue)}
+.hero .by{font-family:var(--f-hand);font-size:1.35rem;color:var(--muted)}
+.hero .thesis{max-width:40rem;font-size:1.06rem}
+.hero .quote{font-family:var(--f-hand);font-size:1.6rem;color:var(--wine);margin:1rem 0 .2rem}
+.hero-art{width:min(230px,40vw);height:auto;color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.chip{font-family:var(--f-hand);font-size:1.08rem;border:1.5px solid var(--blue);color:var(--blue);background:var(--leaf);border-radius:999px;padding:.15rem .8rem;transform:rotate(-.6deg)}
+.chip:nth-child(even){transform:rotate(.7deg)}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.hero-art{justify-self:start;width:150px}}
+
+/* seal */
+.seal{display:inline-grid;place-items:center;width:3.2rem;height:3.2rem;border:2.5px solid var(--wine);color:var(--wine);border-radius:6px;font-family:var(--f-hand);font-weight:700;font-size:.95rem;line-height:1;transform:rotate(-4deg);text-align:center}
+/* epigraph */
+.epi{margin:2.2rem auto .6rem;max-width:46rem;text-align:center;position:relative;padding:1.2rem 1rem}
+.epi::before,.epi::after{content:"";display:block;height:2px;width:7rem;margin:0 auto;background:var(--blue);opacity:.45;border-radius:2px}
+.epi blockquote{margin:1rem 0 .6rem;font-family:"Dancing Script","Patrick Hand",cursive;font-weight:700;font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;color:var(--blue);text-wrap:balance}
+.epi cite{display:block;font-style:normal;font-family:var(--f-mono);font-size:.8rem;color:var(--muted);margin-bottom:1rem}
+
+/* map */
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px}
+.map{display:block;min-width:1500px;height:auto}
+.map text{font-family:var(--f-hand);fill:var(--ink)}
+.map .t1{font-size:16px}
+.map .t2{font-size:15px;fill:var(--muted)}
+.map .pgx{font-family:var(--f-mono);font-size:11px;fill:var(--wine)}
+.map .box{fill:var(--leaf);stroke:var(--ink);stroke-width:1.6}
+.map .box.key{fill:var(--hl)}
+.map .arr{fill:none;stroke:var(--blue);stroke-width:2}
+.map .grp{font-size:17px;fill:var(--wine)}
+.hint{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+
+/* spine grid */
+table.grid{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;font-size:.92rem}
+.grid th,.grid td{border-bottom:1.5px dashed var(--line);padding:.6rem .7rem;vertical-align:top;text-align:left}
+.grid thead th{font-family:var(--f-hand);font-weight:400;font-size:1.2rem;border-bottom:2px solid var(--ink)}
+.grid thead th.huu{color:var(--wine)} .grid thead th.vo{color:var(--blue)}
+.grid tbody th{font-family:var(--f-hand);font-weight:400;font-size:1.2rem;white-space:nowrap}
+.grid td.vo{background:var(--blue-soft)}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.2rem}
+@media (max-width:760px){.cards3{grid-template-columns:1fr}}
+.note{border:1.5px solid var(--ink);border-radius:10px 4px 12px 6px;padding:1rem;background:var(--leaf);min-width:0}
+.note h3{color:var(--wine);margin-bottom:.4rem}
+.note.big .hand{font-size:1.65rem;color:var(--blue);line-height:1.2}
+.note ol{padding-left:1.2rem;margin:.3rem 0}
+
+/* propositions */
+.tools{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 1rem}
+.btn{border:1.5px solid var(--ink);background:var(--leaf);color:var(--ink);border-radius:8px;padding:.3rem .8rem;font-size:.92rem}
+.btn:hover{background:var(--blue-soft)}
+.btn.primary{background:var(--blue);color:var(--leaf);border-color:var(--blue)}
+ol.props{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+ol.props li{counter-increment:p;display:grid;grid-template-columns:2.2rem 1fr;gap:.4rem;align-items:start}
+ol.props li::before{content:counter(p);font-family:var(--f-hand);font-size:1.3rem;color:var(--wine);text-align:center}
+.blank{border:none;border-bottom:2px solid var(--blue);background:var(--blue-soft);color:var(--blue);border-radius:3px 3px 0 0;padding:0 .3rem;font:inherit;font-weight:600;min-width:4.5rem}
+.blank.hid{color:transparent;user-select:none}
+.blank.hid::after{content:"?";color:var(--blue)}
+
+/* chapters */
+.part{margin-top:1.6rem}
+.part-title{font-family:var(--f-hand);font-size:1.5rem;color:var(--wine);border-bottom:2px solid var(--wine);display:inline-block;margin-bottom:.8rem;padding-right:1rem}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1rem}
+.ch{background:var(--leaf);border:1.5px solid var(--line);border-radius:12px 6px 10px 8px;padding:1rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.ch-top{display:flex;gap:.7rem;align-items:flex-start}
+.ch-top .doodle{width:52px;height:52px}
+.ch .no{font-family:var(--f-mono);font-size:.75rem;color:var(--wine)}
+.ch h3{font-size:1.3rem}
+.ch .claim{font-weight:600}
+.ch ol{margin:0;padding-left:1.15rem;font-size:.92rem}
+.ch ol li{margin:.15rem 0}
+.terms{display:flex;flex-wrap:wrap;gap:.3rem}
+.term{font-size:.78rem;border:1px solid var(--blue);color:var(--blue);border-radius:999px;padding:.05rem .55rem}
+.hook{font-family:var(--f-hand);font-size:1.15rem;color:var(--wine);margin-top:auto}
+
+/* palace */
+ol.palace{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));gap:.8rem}
+ol.palace li{border-left:3px solid var(--blue);padding:.3rem .8rem;background:var(--leaf);border-radius:0 8px 8px 0}
+ol.palace .room{font-family:var(--f-hand);font-size:1.2rem;color:var(--blue)}
+ol.palace .ess{font-family:var(--f-mono);font-size:.72rem;color:var(--wine)}
+
+/* foes */
+.foes{display:grid;gap:.8rem}
+.foe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:1rem;border-bottom:1.5px dashed var(--line);padding-bottom:.8rem}
+.foe:last-child{border-bottom:none}
+.foe .lbl{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.foe h3{font-size:1.25rem;color:var(--wine)}
+.foe .reply{border-left:3px solid var(--blue);padding-left:.7rem}
+@media (max-width:720px){.foe{grid-template-columns:1fr;gap:.3rem}}
+
+/* flashcards */
+.fc-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.8rem}
+.fc-bar select,.fc-bar label{font:inherit;font-size:.9rem}
+select{border:1.5px solid var(--ink);border-radius:8px;background:var(--leaf);color:var(--ink);padding:.25rem .4rem}
+.prog{height:10px;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--leaf);flex:1 1 10rem;min-width:8rem}
+.prog i{display:block;height:100%;width:0;background:var(--hl);transition:width .3s}
+.fc-stage{perspective:1200px}
+.fc{position:relative;width:100%;min-height:15rem;border:none;background:none;padding:0;text-align:left;color:inherit}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid var(--ink);border-radius:14px 6px 12px 8px;background:var(--leaf);padding:1.4rem 1.4rem 2.2rem;display:flex;flex-direction:column;justify-content:center;gap:.6rem;transition:transform .45s}
+.fc .back{transform:rotateY(180deg);background:var(--blue-soft)}
+.fc.flip .front{transform:rotateY(180deg)} .fc.flip .back{transform:rotateY(360deg)}
+.fc .q{font-family:var(--f-hand);font-size:clamp(1.4rem,3.5vw,1.9rem);line-height:1.25}
+.fc .a{font-size:1.02rem}
+.fc .meta{position:absolute;left:1.4rem;right:1.4rem;bottom:.6rem;display:flex;justify-content:space-between}
+.fc-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem;justify-content:center}
+.fc-empty{padding:2rem;text-align:center;font-family:var(--f-hand);font-size:1.4rem;color:var(--ok)}
+@media (prefers-reduced-motion:reduce){.fc .face{transition:none}}
+
+/* quiz */
+.qz{display:grid;gap:1rem}
+.qq{border:1.5px solid var(--line);border-radius:10px;padding:1rem;background:var(--leaf)}
+.qq .stem{font-weight:600;margin-bottom:.5rem}
+.qq .opts{display:grid;gap:.4rem}
+.opt{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:.45rem .7rem;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--leaf))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--leaf))}
+.qq .ex{margin-top:.5rem;font-size:.92rem;border-left:3px solid var(--blue);padding-left:.7rem}
+.score{font-family:var(--f-hand);font-size:1.5rem;color:var(--blue)}
+details.rec{border:1.5px solid var(--ink);border-radius:10px;padding:.7rem 1rem;background:var(--leaf);margin-top:.7rem}
+details.rec summary{cursor:pointer;font-weight:600}
+details.rec[open] summary{margin-bottom:.4rem}
+
+/* glossary */
+dl.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:.4rem 1.4rem;margin:0}
+dl.gl div{padding:.5rem 0;border-bottom:1.5px dashed var(--line)}
+dl.gl dt{font-family:var(--f-hand);font-size:1.25rem;color:var(--blue)}
+dl.gl dd{margin:0;font-size:.92rem}
+
+.ed ul{padding-left:1.2rem}
+.ed li{margin:.35rem 0}
+footer{margin-top:2.5rem;color:var(--muted);font-size:.85rem;text-align:center}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+</svg>
+
+<div class="wrap">
+
+<header class="hero" id="top">
+  <div>
+    <div class="kicker">Sổ tay học · Nguyễn Hiến Lê chú dịch và giới thiệu · NXB Văn Hóa 1994</div>
+    <h1>Lão tử <span class="ink">Đạo Đức kinh</span></h1>
+    <div class="by">Ba phần: Đời sống và tác phẩm · Học thuyết · Dịch 81 chương (276 trang)</div>
+    <p class="thesis">Nguyễn Hiến Lê đọc Lão tử như triết thuyết <mark>hoàn chỉnh nhất, có hệ thống nhất</mark> thời Tiên Tần. Đạo là bản nguyên, đức nuôi vạn vật, và mọi vật theo luật <b>phản phục</b> mà trở về gốc. Từ vũ trụ quan ấy, nhân sinh quan và chính trị quan tự nhiên suy ra, tóm trong hai chữ <mark>phản phác</mark>. Ông vừa cảm thông vừa phê bình: hướng đi của Lão là đúng, còn chữ nghĩa thì nên đọc để hội ý.</p>
+    <div style="display:flex;align-items:center;gap:1rem;margin-top:1rem">
+      <div>
+        <p lang="zh-Hant" style="margin:0;font-family:'Ma Shan Zheng','Kaiti TC','STKaiti','KaiTi','Songti TC',serif;font-size:clamp(1.7rem,4.5vw,2.3rem);letter-spacing:.12em;color:var(--wine);line-height:1.2">道可道非常道</p>
+        <p class="quote" style="margin:.1rem 0 0"><i>Đạo khả đạo phi thường Đạo</i></p>
+      </div>
+    </div>
+    <p class="quote" style="margin-top:.2rem">“Đạo mà có thể diễn tả được thì không phải là đạo vĩnh cửu bất biến” <span class="pg">ch. 1, tr. 161</span></p>
+    <div class="chips" aria-label="Cách học">
+      <span class="chip">① Thuộc bốn hình: Gỗ · Nước · Hang · Rễ</span>
+      <span class="chip">② Che chữ, đọc thuộc mệnh đề</span>
+      <span class="chip">③ Dạo một vòng nhà quê ký ức</span>
+      <span class="chip">④ Lật thẻ, làm trắc nghiệm, đọc lại chương gốc</span>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:.2rem">
+  <svg class="hero-art" viewBox="0 0 220 220" aria-hidden="true">
+    <g filter="url(#wob)" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="110" cy="96" r="70"/>
+      <circle cx="110" cy="96" r="14" style="fill:var(--hl)"/>
+      <path d="M110 26 V82 M110 110 V166 M40 96 H96 M124 96 H180 M60 46 L100 86 M120 106 L160 146 M160 46 L120 86 M100 106 L60 146"/>
+      <path d="M30 196 C60 182 80 206 110 194 C140 182 160 206 190 194" stroke="var(--wine)"/>
+      <path d="M50 210 C80 198 100 216 130 206 C150 200 170 214 186 208" stroke="var(--wine)" opacity=".6"/>
+    </g>
+  </svg>
+  <span lang="zh-Hant" title="道 · Đạo" style="font-family:'Ma Shan Zheng','Kaiti TC','STKaiti','KaiTi','Songti TC',serif;font-size:clamp(5rem,14vw,8rem);line-height:1;color:var(--ink)">道</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Mục lục trang">
+  <a href="../../2026/06/lao-tu-dao-duc-kinh-nguyen-hien-le/" target="_top" style="font-weight:700">← Về trang chính</a>  <a href="#map">Bản đồ</a><a href="#spine">Xương sống</a><a href="#props">Mệnh đề</a><a href="#chapters">Từng chương</a><a href="#palace">Nhà ký ức</a><a href="#foes">Đối thủ</a><a href="#cards">Thẻ nhớ</a><a href="#quiz">Trắc nghiệm</a><a href="#gloss">Thuật ngữ</a><a href="#edition">Ấn bản</a>
+</nav>
+
+<section id="map">
+  <div class="sec-head"><span class="num">1</span><h2>Cả cuốn sách trên một trang</h2><span class="sub">Từ con người bí ẩn đến tác phẩm, từ vũ trụ quan đến đời sống và việc trị nước, rồi phần kết và bản dịch. Ô tô vàng là chỗ lập luận chốt lại.</span></div>
+  <div class="leaf scrollx" tabindex="0" aria-label="Bản đồ khái niệm, cuộn ngang">
+    <svg class="map" viewBox="0 0 1560 560" role="img" aria-labelledby="mapT">
+      <title id="mapT">Bản đồ khái niệm cuốn Lão tử – Đạo Đức kinh của Nguyễn Hiến Lê</title>
+      <g id="mapg"></g>
+    </svg>
+  </div>
+  <p class="hint">Cuộn ngang để xem hết. Ba phần và tên chương là của sách; cách vẽ thành ô là của trang này.</p>
+</section>
+
+<section id="spine">
+  <div class="sec-head"><span class="num">2</span><h2>Xương sống: từ vũ trụ quan đến phản phác</h2><span class="sub">Mỗi hàng là một tầng của học thuyết. Đọc từ trên xuống là thấy tầng dưới suy ra từ tầng trên.</span></div>
+  <div class="leaf scrollx" tabindex="0">
+    <table class="grid">
+      <thead><tr><th scope="col">Tầng</th><th scope="col" class="vo">Đạo thế nào</th><th scope="col">Vậy người nên</th><th scope="col" class="huu">Chương Đạo Đức kinh</th><th scope="col">Nguyễn Hiến Lê nhận xét</th></tr></thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+  <div class="cards3">
+    <div class="note big"><h3>Câu nhớ</h3><p class="hand">Gỗ · Nước · Hang · Rễ<br><mark>phác</mark> · <mark>nhu</mark> · <mark>vô</mark> · <mark>phản</mark></p><p class="mono">Gỗ chưa đẽo = phác (ch. 28, 32) · Nước = khiêm nhu, bất tranh (ch. 8, 78) · Hang, bầu xe = cái vô hữu dụng (ch. 6, 11) · Rễ = phản phục, qui căn (ch. 16, 40)</p></div>
+    <div class="note"><h3>Ba câu hỏi lõi</h3><ol><li>Đạo là gì, và vì sao không thể gọi tên? <span class="pg">tr. 56–70</span></li><li>Vì sao vạn vật phải trở về gốc, và người nên sống ra sao theo luật ấy? <span class="pg">tr. 76–121</span></li><li>Trị nước theo đạo nghĩa là gì, và chỗ nào Lão tử đáng chê? <span class="pg">tr. 123–157</span></li></ol></div>
+    <div class="note"><h3>Định nghĩa ngắn gọn</h3><p>Theo Nguyễn Hiến Lê, Đạo Đức kinh là triết thuyết hoàn chỉnh và có hệ thống nhất thời Tiên Tần. Từ một vũ trụ quan (đạo sinh, đức nuôi, vạn vật phản phục về gốc), nó suy ra nhân sinh quan và chính trị quan, tóm trong hai chữ <b>phản phác</b>: trở về mộc mạc, tức trở về đạo.</p></div>
+  </div>
+  <p class="hint">“Gỗ · Nước · Hang · Rễ” là câu nhớ do trang đặt ra. Các thuật ngữ in nghiêng hay tô vàng là chữ của sách.</p>
+</section>
+
+<section id="props">
+  <div class="sec-head"><span class="num">3</span><h2>Đọc thuộc các mệnh đề chính</h2><span class="sub">Diễn đạt lại để dễ nhớ. Chạm vào ô trống để hiện chữ.</span></div>
+  <div class="leaf">
+    <div class="tools"><button class="btn" id="hideAll" type="button">Ẩn tất cả</button><button class="btn" id="showAll" type="button">Hiện tất cả</button></div>
+    <ol class="props" id="propList"></ol>
+  </div>
+</section>
+
+<section id="chapters">
+  <div class="sec-head"><span class="num">4</span><h2>Sketchnote từng chương</h2><span class="sub">Bảy chương của Nguyễn Hiến Lê (gồm phần Kết), rồi phần dịch 81 chương được gom thành chín nhóm theo thứ tự. Mỗi thẻ có luận điểm, các bước, thuật ngữ và một móc gợi nhớ ⟶.</span></div>
+  <div id="chapterParts"></div>
+</section>
+
+<section id="palace">
+  <div class="sec-head"><span class="num">5</span><h2>Ngôi nhà quê ký ức</h2><span class="sub">Đi từ cổng tre vào nhà, ra vườn, xuống bến rồi ra đường làng. Mỗi chỗ ứng với một thẻ chương, theo đúng thứ tự.</span></div>
+  <div class="leaf"><ol class="palace" id="palaceList"></ol></div>
+</section>
+
+<section id="foes">
+  <div class="sec-head"><span class="num">6</span><h2>Đối thủ và đối trọng</h2><span class="sub">Những học thuyết Lão tử lật ngược, và những người đọc Lão tử mà Nguyễn Hiến Lê tranh luận.</span></div>
+  <div class="leaf foes" id="foeList"></div>
+</section>
+
+<section id="cards">
+  <div class="sec-head"><span class="num">7</span><h2>Thẻ nhớ</h2><span class="sub">Nhấp vào thẻ hoặc nhấn Space để lật. Dùng ← → để chuyển thẻ. Tiến độ được lưu trong trình duyệt này.</span></div>
+  <div class="leaf">
+    <div class="fc-bar">
+      <label for="fcPart">Nhóm</label>
+      <select id="fcPart"><option value="all">Tất cả</option><option value="I">I · Đời sống và tác phẩm</option><option value="II">II · Học thuyết</option><option value="K">Kết</option><option value="III">III · Bản dịch</option></select>
+      <label><input type="checkbox" id="fcMiss"> Chỉ thẻ còn sai</label>
+      <div class="prog" aria-hidden="true"><i id="fcProg"></i></div>
+      <span class="mono" id="fcCount"></span>
+    </div>
+    <div class="fc-stage" id="fcStage"></div>
+    <div class="fc-nav">
+      <button class="btn" id="fcPrev" type="button">← Trước</button>
+      <button class="btn" id="fcAgain" type="button">Lại</button>
+      <button class="btn primary" id="fcGot" type="button">Đã thuộc</button>
+      <button class="btn" id="fcNext" type="button">Sau →</button>
+      <button class="btn" id="fcShuf" type="button">Xáo trộn</button>
+      <button class="btn" id="fcReset" type="button">Làm lại từ đầu</button>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="sec-head"><span class="num">8</span><h2>Tự kiểm tra</h2><span class="sub">Chọn một đáp án; trang cho biết ngay đúng hay sai kèm giải thích.</span></div>
+  <div class="tools"><span class="score" id="qScore">0 / 0</span><button class="btn" id="qShuf" type="button">Xáo câu hỏi</button></div>
+  <div class="qz" id="quizList"></div>
+  <h3 style="margin-top:2rem;font-size:1.6rem">Câu hỏi tự luận</h3>
+  <p class="hint">Tự trả lời trước, rồi mở đáp án mẫu để so.</p>
+  <div id="recallList"></div>
+</section>
+
+<section id="gloss">
+  <div class="sec-head"><span class="num">9</span><h2>Thuật ngữ</h2><span class="sub">Theo cách dịch và giải của Nguyễn Hiến Lê, kèm chương và trang.</span></div>
+  <div class="leaf"><dl class="gl" id="glossList"></dl></div>
+</section>
+
+<section id="edition">
+  <div class="sec-head"><span class="num">10</span><h2>Ghi chú về ấn bản</h2></div>
+  <div class="leaf ed">
+    <ul>
+      <li><b>Ấn bản.</b> Nguyễn Hiến Lê (chú dịch và giới thiệu), <i>Lão tử – Đạo Đức kinh</i>, NXB Văn Hóa (Văn Hóa – Thông Tin), 1994. Chịu trách nhiệm xuất bản: Quang Huy; biên tập: Phạm Ngọc Bách; chữ Hán vi tính: Trần Thế Xương; sửa bản in: Nguyễn Hoàng. In 1.000 cuốn, nộp lưu chiểu tháng 5-1994 <span class="pg">trang bản quyền</span>.</li>
+      <li><b>Thời điểm viết.</b> Phần I đề “Sài Gòn, Phật đản Đinh Tị” (1977) <span class="pg">tr. 49</span>; cuối sách ghi viết xong ngày 26/8 Đinh Tị (1977). Sách in sau khi tác giả viết gần 17 năm. Nguyễn Hiến Lê nói ông viết cuốn này để giữ trọn lời tự hứa giới thiệu từng triết gia lớn thời Tiên Tần <span class="pg">tr. 48–49</span>.</li>
+      <li><b>Ba lớp chữ cần tách nhau.</b> (1) Lời Đạo Đức kinh, in bằng âm Hán-Việt kèm chữ Hán; (2) bản dịch của Nguyễn Hiến Lê, trong đó chữ trong ngoặc vuông [ ] là phần ông thêm cho rõ nghĩa; (3) lời giảng và phê bình của ông. Trang này ghi rõ khi nói ý của Lão tử và khi nói ý của Nguyễn Hiến Lê.</li>
+      <li><b>Bản văn.</b> Ông dùng bản 81 chương (của Hà Thượng công và Vương Bật) nhưng có chọn lựa riêng ở nhiều chỗ. Ở ch. 1, ông chấm câu theo Tư Mã Quang, Vương An Thạch, Tô Thức (“Vô, danh…; hữu, danh…”) chứ không theo Vương Bật. Ở ch. 17, ông chọn “bất tri hữu chi”. Ở ch. 45, ông đổi thành “tĩnh thắng táo, hàn thắng nhiệt”. Ở ch. 15, ông đổi “bất” thành “nhi”. Ở ch. 41, ông theo Trần Trụ (“đại khí miễn thành”). Ở ch. 69, ông đọc “ai” là “ái” (từ ái). Ở ch. 13, ông tạm theo Dư Bồi Lâm.</li>
+      <li><b>Những chương ông ngờ không phải của Lão tử.</b> Ông nghi ngờ ch. 4 (chữ trùng ch. 56), ch. 15 và 20 (giọng từ phú), ch. 31 (lẫn lời chú thích), ch. 53 (giọng gay gắt), ch. 54 (ảnh hưởng Nho), ch. 61, và ch. 67–69 (giọng binh pháp). Đó là phán đoán của người dịch, không phải sự kiện đã xác lập.</li>
+      <li><b>Những chữ có nhiều cách dịch.</b> Ông lưu ý nhiều chữ: “đạo” (tiếng cũ dùng với ý mới), “đức” (nghĩa khác đức của Nho), “thường” (vĩnh cửu, phổ biến, hay thường thường), “vô vi” (không phải là không làm gì), “bách tính” (dân hay trăm quan), “thập hữu tam” (ba nhóm cách hiểu). Ông cũng nhắc rằng có trên mười bản dịch ch. 1 mà không bản nào giống bản nào <span class="pg">tr. 162</span>.</li>
+      <li><b>Cách đọc trang này.</b> Các phần tóm tắt là diễn đạt lại; số trang là số trang in. Câu nhớ “Gỗ · Nước · Hang · Rễ”, cách gom 81 chương thành chín nhóm, ngôi nhà ký ức và câu hỏi là công cụ học do trang đặt ra. Trang chỉ có một trích dẫn trực tiếp (ở phần mở đầu).</li>
+    </ul>
+  </div>
+</section>
+
+<footer>Sổ tay học · dựa trên bản in NXB Văn Hóa 1994 · số trang là số trang in</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ---------- doodles ---------- */
+var D={
+ mask:'<circle cx="32" cy="30" r="20"/><path d="M24 26 h4 M36 26 h4 M26 38 q6 4 12 0"/><path d="M30 6 c0 -2 4 -2 4 0 M44 52 l6 8 M20 52 l-6 8"/><path d="M48 12 c4 0 6 3 6 6 s-3 5 -6 5 v4" class="hl"/>',
+ bamboo:'<path d="M14 12 h36 v40 h-36z" class="hl"/><path d="M20 12 v40 M26 12 v40 M32 12 v40 M38 12 v40 M44 12 v40"/><path d="M10 18 h44 M10 46 h44"/>',
+ root:'<path d="M32 6 v26"/><path d="M20 14 c6 2 10 6 12 12 M44 14 c-6 2 -10 6 -12 12"/><path d="M32 32 c-4 8 -12 12 -20 20 M32 32 c4 8 12 12 20 20 M32 32 v24 M32 40 c-6 4 -8 10 -8 16 M32 40 c6 4 8 10 8 16"/><path d="M8 32 h48" class="hl" stroke-width="5" opacity=".7"/>',
+ log:'<ellipse cx="18" cy="32" rx="8" ry="14" class="hl"/><path d="M18 18 h32 c5 0 8 6 8 14 s-3 14 -8 14 h-32"/><path d="M18 26 a4 6 0 1 1 0 12 a2 3 0 1 1 0 -6"/><path d="M30 24 h14 M28 40 h16"/>',
+ wheel:'<circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="6" class="hl"/><path d="M32 10 v16 M32 38 v16 M10 32 h16 M38 32 h16 M17 17 l11 11 M36 36 l11 11 M47 17 l-11 11 M28 36 l-11 11"/>',
+ water:'<path d="M32 8 C26 22 18 30 18 40 a14 14 0 0 0 28 0 c0 -10 -8 -18 -14 -32z" class="hl"/><path d="M6 56 c6 -4 10 4 16 0 s10 4 16 0 s10 4 16 0"/>',
+ baby:'<circle cx="32" cy="26" r="14" class="hl"/><path d="M26 24 h2 M36 24 h2 M28 31 q4 3 8 0"/><path d="M20 40 c-4 6 -4 14 0 18 h24 c4 -4 4 -12 0 -18"/><path d="M14 46 l6 -4 M50 46 l-6 -4"/>',
+ ox:'<path d="M14 30 c0 -10 8 -14 18 -14 s18 4 18 14 v10 c0 8 -8 14 -18 14 s-18 -6 -18 -14z" class="hl"/><path d="M14 22 c-6 -2 -8 -8 -6 -12 M50 22 c6 -2 8 -8 6 -12"/><path d="M24 30 h2 M38 30 h2 M26 44 q6 4 12 0"/><circle cx="28" cy="44" r="1"/><circle cx="36" cy="44" r="1"/>',
+ crown:'<path d="M12 46 l4 -22 10 10 6 -14 6 14 10 -10 4 22z"/><path d="M8 52 h48" class="hl" stroke-width="5" opacity=".7"/><path d="M28 56 l4 4 4 -4"/>',
+ village:'<path d="M6 44 l12 -12 12 12 v14 h-24z" class="hl"/><path d="M34 44 l12 -12 12 12 v14 h-24z"/><path d="M14 58 v-8 h8 v8 M42 58 v-8 h8 v8"/><path d="M24 20 c2 -4 6 -4 8 0"/><circle cx="46" cy="14" r="5"/>',
+ moon:'<circle cx="20" cy="22" r="10" class="hl"/><path d="M20 6 v4 M20 34 v4 M4 22 h4 M32 22 h4 M9 11 l3 3 M28 30 l3 3 M31 11 l-3 3"/><path d="M50 38 a12 12 0 1 1 -10 -18 a9 9 0 1 0 10 18z"/>',
+ dog:'<path d="M14 40 c0 -8 6 -12 14 -12 h12 l6 -8 4 2 -2 8 c2 4 2 8 0 12"/><path d="M18 40 v14 M26 44 v10 M40 44 v10 M46 40 v14"/><path d="M14 40 c-4 -2 -6 -6 -6 -10" class="hl"/><path d="M20 32 l2 -2 M30 32 l2 -2 M36 32 l2 -2"/>',
+ bellows:'<path d="M10 20 l30 -8 v40 l-30 -8z" class="hl"/><path d="M40 28 h14 v8 h-14"/><path d="M16 22 v20 M24 20 v24 M32 18 v28"/><path d="M58 26 c3 2 3 10 0 12"/>',
+ eye:'<path d="M6 32 c8 -12 18 -16 26 -16 s18 4 26 16 c-8 12 -18 16 -26 16 s-18 -4 -26 -16z"/><circle cx="32" cy="32" r="8" class="hl"/><path d="M32 6 v4 M32 54 v4"/>',
+ cave:'<path d="M6 54 c4 -24 14 -40 26 -40 s22 16 26 40"/><path d="M20 54 c2 -14 6 -22 12 -22 s10 8 12 22" class="hl"/><path d="M4 54 h56"/>',
+ bow:'<path d="M18 8 c22 10 22 38 0 48" /><path d="M18 8 v48" class="hl" stroke-width="3"/><path d="M28 32 h28 M50 28 l6 4 -6 4"/>',
+ brush:'<path d="M46 8 L24 38"/><path d="M24 38 c-6 2 -10 10 -12 18 c8 -2 16 -6 18 -12z" class="hl"/><path d="M38 52 c5 -2 11 -2 16 0"/>'
+};
+function doodle(n){return '<svg class="doodle" viewBox="0 0 64 64" aria-hidden="true"><g filter="url(#wob)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+D[n]+'</g></svg>'}
+
+/* ---------- concept map ---------- */
+var nodes=[
+ {id:"A",x:20,y:140,w:170,h:96,t:"Đời sống",s:"không biết gì chắc",p:"P.I ch.I · tr. 5–26"},
+ {id:"B",x:20,y:320,w:170,h:96,t:"Tác phẩm",s:"TK IV TCN · môn sinh chép",p:"P.I ch.II · tr. 28–49"},
+ {id:"C",x:240,y:230,w:190,h:110,t:"Đạo và Đức",s:"đạo sinh · đức nuôi",p:"P.II ch.I · tr. 53–70",key:1},
+ {id:"D1",x:480,y:60,w:180,h:80,t:"Phác",s:"gỗ chưa đẽo",p:"tr. 73–74"},
+ {id:"D2",x:480,y:160,w:180,h:80,t:"Tự nhiên",s:"đạo pháp tự nhiên",p:"tr. 74–76"},
+ {id:"D3",x:480,y:260,w:180,h:90,t:"Phản phục",s:"vạn vật về gốc",p:"tr. 76–88",key:1},
+ {id:"D4",x:480,y:370,w:180,h:80,t:"Vô",s:"hữu vô tương thành",p:"tr. 89–91"},
+ {id:"E1",x:720,y:60,w:190,h:84,t:"Lật ngược Khổng",s:"luân lí · tôn ti",p:"tr. 94–105"},
+ {id:"E2",x:720,y:164,w:190,h:84,t:"Xử kỉ",s:"quả dục · tri túc",p:"tr. 106–112"},
+ {id:"E3",x:720,y:268,w:190,h:84,t:"Tiếp vật",s:"khiêm nhu · bất tranh",p:"tr. 112–116"},
+ {id:"E4",x:720,y:372,w:190,h:84,t:"Dưỡng sinh",s:"hư tĩnh · như trẻ thơ",p:"tr. 116–121"},
+ {id:"F",x:970,y:200,w:200,h:150,t:"Đạo trị nước",s:"vô vi · vua khiêm hạ",p:"P.II ch.IV · tr. 123–143",key:1},
+ {id:"G",x:1220,y:120,w:150,h:110,t:"Kết",s:"chê có lí · hướng đúng",p:"tr. 145–157"},
+ {id:"H",x:1220,y:300,w:150,h:110,t:"Bản dịch",s:"81 chương",p:"P.III · tr. 159–276"},
+ {id:"I",x:1410,y:200,w:130,h:110,t:"Phản phác",s:"về mộc mạc",p:"tr. 93",key:1}
+];
+var N={};nodes.forEach(function(n){N[n.id]=n});
+function R(n){return {x:n.x+n.w,y:n.y+n.h/2}} function L(n){return {x:n.x,y:n.y+n.h/2}}
+function curve(a,b){var mx=(a.x+b.x)/2;return '<path class="arr" d="M'+a.x+' '+a.y+' C'+mx+' '+a.y+' '+mx+' '+b.y+' '+(b.x-6)+' '+b.y+'" marker-end="url(#ah)"/>'}
+var edges=[["A","C"],["B","C"],["C","D1"],["C","D2"],["C","D3"],["C","D4"],["D1","E1"],["D2","E2"],["D3","E3"],["D4","E4"],["E1","F"],["E2","F"],["E3","F"],["E4","F"],["F","G"],["F","H"],["G","I"],["H","I"]];
+var g='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--blue)"/></marker></defs><g filter="url(#wob)">';
+edges.forEach(function(e){g+=curve(R(N[e[0]]),L(N[e[1]]))});
+g+='<path class="arr" style="stroke-dasharray:5 6" d="M'+(N.A.x+N.A.w/2)+' '+(N.A.y+N.A.h)+' V'+(N.B.y-6)+'" marker-end="url(#ah)"/>';
+nodes.forEach(function(n){g+='<rect class="box'+(n.key?' key':'')+'" x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="10"/>'});
+g+='</g>';
+nodes.forEach(function(n){var cx=n.x+n.w/2,cy=n.y+n.h/2;g+='<text class="t1" x="'+cx+'" y="'+(cy-12)+'" text-anchor="middle">'+esc(n.t)+'</text><text class="t2" x="'+cx+'" y="'+(cy+9)+'" text-anchor="middle">'+esc(n.s)+'</text><text class="pgx" x="'+cx+'" y="'+(cy+28)+'" text-anchor="middle">'+n.p+'</text>'});
+[["Phần I",105],["Vũ trụ quan",335],["Tính cách, qui luật",570],["Đạo ở đời",815],["Chính trị",1070],["Kết · Phần III",1295],["Tóm",1475]].forEach(function(l){g+='<text class="grp" x="'+l[1]+'" y="34" text-anchor="middle">'+l[0]+'</text>'});
+g+='<text class="t2" x="1070" y="390" text-anchor="middle">tiểu quốc quả dân (ch. 80)</text>';
+$("#mapg").innerHTML=g;
+
+/* ---------- spine grid ---------- */
+var grid=[
+ ["Vũ trụ quan","Có trước trời đất, là mẹ vạn vật; vô sắc, vô thanh, vô hình (di, hi, vi); đức là phần đạo hiển hiện, nuôi lớn mỗi vật","Dùng trực giác mà lĩnh hội, không cầu chứng minh; bỏ ý trời có ý chí","1, 4, 14, 21, 25, 42, 51","Lão là người đầu tiên luận về vũ trụ, có tinh thần vô thần nhất thời Tiên Tần; khiêm tốn và thận trọng <span class='pg'>tr. 56, 68–70</span>"],
+ ["Tính cách, qui luật","Phác, tự nhiên, phản phục; tương phản luân phiên và tương đối; tổn hữu dư bổ bất túc; vô sinh hữu, hữu về vô","Biết luật bất biến (tri thường viết minh), không vọng động; quí cái nhỏ, yếu, thấp vì gần đạo","2, 11, 16, 25, 37, 40, 58, 77","Phản phục là qui luật quan trọng nhất; so Hegel chỉ giống bề ngoài (theo Grenier) <span class='pg'>tr. 76, 83–84</span>"],
+ ["Đạo ở đời","Đạo không phân thiện ác, không tranh, ở chỗ thấp như nước","Xử kỉ: quả dục, tri túc. Tiếp vật: khiêm nhu, bất tranh. Dưỡng sinh: hư tĩnh, như trẻ thơ","3, 8, 12, 19, 22, 33, 44, 46, 55, 56","Lão lật ngược luân lí và tôn ti của Khổng; học thuyết thật nhất trí <span class='pg'>tr. 96–105, 118</span>"],
+ ["Đạo trị nước","Vô vi mà không gì không làm; dân tự hóa","Vua giữ phác, giảm chính sự, nhẹ thuế, phản chiến, khiêm hạ đến mức dân không biết có vua","17, 29, 37, 57, 60, 61, 66, 75, 80","Vua vô vi “dễ thương nhất”; quốc gia lí tưởng tưởng như dã man mà thực ra cực văn minh <span class='pg'>tr. 137, 143</span>"],
+ ["Tóm lại","Mọi tầng là áp dụng của vũ trụ quan","Phản phác: trở về mộc mạc, tức về đạo","28, 32","Các lời chê đều có phần đúng, nhưng hướng đi là đúng; hãy đọc để hội ý <span class='pg'>tr. 93, 150–151</span>"]
+];
+$("#gridBody").innerHTML=grid.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td class="vo">'+r[1]+'</td><td>'+r[2]+'</td><td class="mono">ch. '+r[3]+'</td><td>'+r[4]+'</td></tr>'}).join("");
+
+/* ---------- propositions ---------- */
+var props=[
+ ["Gần hết những điều Tư Mã Thiên viết về đời Lão tử đều {không đáng tin}; may lắm chỉ giữ được quê quán, tên họ, và tư cách một {quân tử ở ẩn}.","tr. 36"],
+ ["Tác phẩm Lão tử xuất hiện sau Khổng, Mặc và trước Mạnh, Trang, tức khoảng {thế kỉ IV} trước Tây lịch, do {môn sinh} chép lời một bậc thầy.","tr. 33–36"],
+ ["Học thuyết Lão tử có hệ thống nhất vì {nhân sinh quan} và {chính trị quan} đều là qui kết tự nhiên của {vũ trụ quan}.","tr. 53"],
+ ["Đạo là {bản nguyên} của vũ trụ; vì nó không có hình tượng nên không thể {đặt tên}, chỉ tạm gọi là đạo.","tr. 56–58"],
+ ["Đạo sinh ra vạn vật, còn {đức} bao bọc, nuôi lớn từng vật; đức là phần đạo {hiển hiện} trong mỗi vật.","tr. 65"],
+ ["Trong ba tính cách của đạo (phác, tự nhiên, phản phục), quan trọng nhất là {phản phục}: vạn vật đều trở về {gốc}.","tr. 76–78"],
+ ["Vô vi không phải là không làm gì cả, mà là {thuận theo tự nhiên} mà làm.","tr. 75"],
+ ["Vô không phải hoàn toàn không có: {hữu vô tương thành}, cái không làm cho cái có {hữu dụng}.","tr. 89–91"],
+ ["Hai chữ “{phản phác}” tóm được cả nhân sinh quan lẫn chính trị quan của Lão tử.","tr. 93"],
+ ["Theo học thì ngày một thêm; theo đạo thì ngày một {bớt}, bớt mãi cho đến {vô vi}.","ch. 48 · tr. 101, 125"],
+ ["Bậc trị dân giỏi nhất thì dân {không biết là có vua}; việc xong rồi trăm họ bảo “{tự nhiên} mình được vậy”.","ch. 17 · tr. 141"],
+ ["Đạo trời bớt chỗ {dư}, bù chỗ {thiếu}; chỉ người đắc đạo mới đem cái dư cấp cho thiên hạ.","ch. 77 · tr. 88"],
+ ["Khổng và Lão {bổ túc} nhau: Khổng như {mặt trời} cho việc đời, Lão như {mặt trăng} làm dịu tâm hồn.","tr. 153"],
+ ["Đọc Đạo Đức kinh không nên căn cứ từng chữ; nên như Đào Uyên Minh, {hội ý} là đủ, “bất cầu {thậm giải}”.","tr. 44, 151"]
+];
+$("#propList").innerHTML=props.map(function(p){
+  var h=esc(p[0]).replace(/\{([^}]+)\}/g,function(_,w){return '<button type="button" class="blank hid" aria-label="Ô trống, chạm để hiện" data-w="'+w+'">'+w+'</button>'});
+  return '<li><div>'+h+' <span class="pg">'+p[1]+'</span></div></li>'}).join("");
+function setBlank(b,show){b.classList.toggle("hid",!show);b.setAttribute("aria-label",show?b.dataset.w:"Ô trống, chạm để hiện")}
+$("#propList").addEventListener("click",function(e){var b=e.target.closest(".blank");if(b)setBlank(b,b.classList.contains("hid"))});
+$("#hideAll").onclick=function(){document.querySelectorAll(".blank").forEach(function(b){setBlank(b,false)})};
+$("#showAll").onclick=function(){document.querySelectorAll(".blank").forEach(function(b){setBlank(b,true)})};
+
+/* ---------- chapters ---------- */
+var parts=[
+ {t:"Phần I · Đời sống và tác phẩm",items:[
+  {n:"P.I · Ch. I",d:"mask",t:"Đời sống",p:"tr. 5–26",c:"Một triết gia ảnh hưởng lớn mà ta không biết gì chắc về đời ông.",s:["Tư Mã Thiên (Sử kí, Liệt truyện 63) là nguồn đầu tiên: họ Lí tên Nhĩ, tự Đam, quan sử giữ kho sách nhà Chu.","Quê quán gọi theo tên thời Chiến Quốc (Sở, Hỗ) hay Xuân Thu (Trần, Tương) đã ngầm định thời đại của ông.","Khổng tử có hỏi lễ Lão tử không? Phái “có” và phái “không” tranh luận; tác giả thấy phái “không” dễ chấp nhận hơn.","Lão tử không phải Lão Lai tử; thuyết Lão tử là thái sử Đam (La Căn Trạch) chưa vững.","Tuổi thọ 160 hay 200 chỉ là lời đồn; nhiều lắm khoảng 90.","Phùng Hữu Lan đề nghị nói “học thuyết trong Lão tử” thay cho “học thuyết của Lão tử”."],k:["Sử kí","vấn lễ","Thái sử Đam","Lí Nhĩ"],h:"Doãn Hi chặn cửa Hàm Cốc xin sách."},
+  {n:"P.I · Ch. II",d:"bamboo",t:"Tác phẩm",p:"tr. 28–49",c:"Sách xuất hiện khoảng thế kỉ IV TCN, do môn sinh chép lời một bậc thầy, có chương người sau thêm vào.",s:["Nguyên tắc của tác giả: điều gì sáng sủa, dễ chấp nhận mới gần chân lí.","Lí do vững nhất về thời điểm: vũ trụ quan đặt đạo trên trời, tiến bộ hơn Khổng, Mặc; các lí do về thượng hiền và đả lễ thì không vững.","Bản lưu hành 81 chương, hơn 5.000 chữ; thiên thượng (1–37) gọi Đạo kinh, thiên hạ (38–81) gọi Đức kinh, chỉ do câu mở đầu.","Tác phẩm không thuần nhất: ý trùng điệp, vài chỗ mâu thuẫn, chương binh pháp, chương giọng gay gắt.","Nhiều câu là châm ngôn, có thể là “túi khôn” dân gian (Kaltenmark).","Văn gọn nên mỗi nhà chấm câu, hiểu một khác; đọc nên “hội ý” như Đào Tiềm."],k:["Đạo kinh / Đức kinh","Hà Thượng công","Vương Bật","hội ý"],h:"Năm ngàn chữ, hai trăm bản chú."}
+ ]},
+ {t:"Phần II · Học thuyết",items:[
+  {n:"P.II · Ch. I",d:"eye",t:"Đạo và Đức",p:"tr. 53–70",c:"Đạo là bản nguyên vũ trụ, có trước thượng đế; đức là phần đạo nuôi lớn mỗi vật; một học thuyết vô thần.",s:["Lão là người đầu tiên ở Trung Hoa bàn về nguồn gốc vũ trụ.","Đạo không thể diễn tả, không có tên; “đạo” là tiếng cũ được dùng với ý mới.","Bản thể: vĩnh cửu (thường), lớn (đại), di, hi, vi; mập mờ thấp thoáng mà trong có tinh, tựa có tựa không.","Dụng: sinh vạn vật (ch. 42 “đạo sinh nhất…”, tác giả thú thật không hiểu một, hai, ba là gì).","Đức: nghĩa mới, khác đức của Nho; có thể hiểu như bản năng sinh tồn.","Vô thần: chỉ ch. 4 nhắc “đế” và đặt dưới đạo; thái độ khiêm tốn, thận trọng."],k:["thường","di · hi · vi","huyền tẫn","tượng đế chi tiên"],h:"Đạo pháp tự nhiên."},
+  {n:"P.II · Ch. II",d:"root",t:"Tính cách và qui luật của đạo",p:"tr. 71–91",c:"Phác, tự nhiên và nhất là phản phục: vạn vật từ vô sinh hữu rồi trở về gốc.",s:["Phác: mộc mạc như gỗ chưa đẽo; “phục qui ư phác”.","Tự nhiên: đạo không can thiệp; “thiên địa bất nhân”; vô vi là thuận tự nhiên mà làm.","Phản phục: “phản giả đạo chi động”, vạn vật qui căn, phục mệnh, “tri thường viết minh”.","Qui kết 1: các tương phản luân phiên và tương đối; họa phúc nương nhau; thuyết tề vật của Trang tử bắt nguồn từ đây.","Qui kết 2: tổn hữu dư, bổ bất túc, một lí tưởng công bằng xã hội hiếm thấy.","Vô: cái bầu xe, chén bát, cửa sổ; Vương An Thạch phản đối nhưng bất công."],k:["phác","phản phục","qui căn","tổn hữu dư"],h:"Lá rụng về cội."},
+  {n:"P.II · Ch. III",d:"water",t:"Đạo ở đời",p:"tr. 93–121",c:"Lão tử lật ngược luân lí và tôn ti của Khổng; người theo đạo thì quả dục, khiêm nhu, hư tĩnh.",s:["Hai chữ “phản phác” tóm được cả nhân sinh quan lẫn chính trị quan.","Đạo mất rồi mới có đức, nhân, nghĩa, lễ; “tuyệt thánh khí trí”, “tuyệt học vô ưu”, “học bất học”.","Lật ngược tôn ti: bình đẳng, tự do, trọng nữ tính (đạo là mẹ).","Xử kỉ: con người sa đọa vì xa đạo; bước đầu là quả dục, tri túc, tránh thái quá.","Tiếp vật: nhu thắng cương, khiêm, bất tranh, như nước.","Dưỡng sinh: hư tĩnh, tiết kiệm tinh thần, trở về trẻ thơ; chân dung người đắc đạo ngu độn."],k:["phản phác","quả dục","tri túc","nhu thắng cương"],h:"Nước chảy chỗ trũng mà làm vua trăm khe."},
+  {n:"P.II · Ch. IV",d:"crown",t:"Đạo trị nước",p:"tr. 123–143",c:"Trị nước như nấu cá nhỏ: vô vi, giảm chính sự đến tối thiểu, vua khiêm hạ, nước nhỏ dân ít.",s:["Hữu vi thì hỏng: “thiên hạ thần khí, bất khả vi”.","Chính sách vô vi: bỏ thượng hiền, bỏ của hiếm, dạy bằng không nói, thuế nhẹ, tự do kinh tế.","Phản chiến hơn ai hết; bất đắc dĩ dùng binh thì “quả nhi vật căng”, coi chiến thắng như tang lễ.","Ngăn ngừa từ khi chưa manh nha bằng “phác”; so vô vi của Khổng, Lão, Trang, Hàn Phi.","Tư cách ông vua: không tư, khiêm hạ, đến mức dân không biết có vua.","Quốc gia lí tưởng ch. 80: nước nhỏ dân ít, có thuyền xe mà không ngồi."],k:["vô vi","phanh tiểu tiên","tiểu quốc quả dân","ti sát"],h:"Chảo cá nhỏ, đừng lật nhiều."},
+  {n:"Kết",d:"moon",t:"Kết",p:"tr. 145–157",c:"Lời chê Lão tử đều có phần đúng, nhưng hướng đi của ông đúng và các giá trị nhân bản của ông rất cao.",s:["Ch. 70: học thuyết có hệ thống mà ít người theo.","Những lời chê: sùng thượng tự nhiên, huyền thoại người dã man, đối lập tự nhiên với nhân vi, không cận nhân tình, bất tranh dễ diệt chủng.","Nhưng Lão là triết gia thuần túy, nói quá để gây chú ý; hãy hội ý, đừng bắt bẻ từng chữ.","Giá trị: bình đẳng, tự do, hòa bình, dĩ đức báo oán, thương người nghèo, sống giản dị.","Khổng như mặt trời, Lão như mặt trăng; hai đạo bổ túc nhau trong văn hóa Trung Hoa.","Phương Tây hiện đại (Caldwell, Ferkiss, Ehrlich) bắt đầu một phong trào “phản phác”."],k:["nhân vi","dĩ đức báo oán","mặt trời / mặt trăng"],h:"Mặt trời Khổng, mặt trăng Lão."}
+ ]},
+ {t:"Phần III · Dịch Đạo Đức kinh",items:[
+  {n:"Ch. 1–9",d:"cave",t:"Đạo không tên, thánh nhân vô vi",p:"tr. 161–177",c:"Đạo không thể diễn tả; tương phản sinh lẫn nhau; thánh nhân vô vi, không trọng hiền, ở sau mà lại ở trước.",s:["Ch. 1: tác giả chấm câu “Vô, danh…; hữu, danh…”; có trên mười bản dịch khác nhau.","Ch. 2: hữu vô tương sinh; “hành bất ngôn chi giáo”.","Ch. 3: bất thượng hiền; hư kì tâm, thực kì phúc.","Ch. 4: đạo có lẽ có trước thượng đế; tác giả ngờ người sau thêm.","Ch. 5–6: trời đất bất nhân, chó rơm, ống bễ; thần hang, Huyền tẫn.","Ch. 7–9: hậu kì thân; thượng thiện nhược thủy; công thành thân thoái."],k:["sô cẩu","cốc thần","thượng thiện nhược thủy"],h:"Chó rơm sau lễ cúng."},
+  {n:"Ch. 10–18",d:"wheel",t:"Cái không hữu dụng",p:"tr. 177–191",c:"Cái không làm cho cái có dùng được; người đắc đạo hư tĩnh, qui căn; vua giỏi nhất thì dân không biết có vua.",s:["Ch. 10: chuyên khí trí nhu như trẻ sơ sinh; huyền đức.","Ch. 11: ba mươi nan hoa chung một bầu; “không triết gia nào” nói cái vô minh bạch bằng.","Ch. 12–13: ngũ sắc làm mờ mắt; ta có cái thân nên có vạ lớn (theo Dư Bồi Lâm).","Ch. 14–15: di, hi, vi; chân dung người đắc đạo xưa (tác giả ngờ ch. 15).","Ch. 16: trí hư cực, thủ tĩnh đốc, qui căn, phục mệnh.","Ch. 17–18: “bất tri hữu chi”; đại đạo phế mới có nhân nghĩa."],k:["huyền đức","hư cực tĩnh đốc","bất tri hữu chi"],h:"Ổ trục bánh xe trống rỗng."},
+  {n:"Ch. 19–27",d:"baby",t:"Trở về mộc mạc",p:"tr. 191–206",c:"Bỏ thánh trí, nhân nghĩa, xảo lợi; giữ mộc mạc; cong thì toàn; đạo pháp tự nhiên.",s:["Ch. 19: kiến tố bão phác, thiểu tư quả dục.","Ch. 20: tuyệt học vô ưu; người đắc đạo như trẻ chưa biết cười (tác giả ngờ chương này).","Ch. 21: trong đạo có tinh, “kì tinh thậm chân”.","Ch. 22–24: khúc tắc toàn; gió lốc không hết buổi sáng; kiễng chân không đứng vững.","Ch. 25: hữu vật hỗn thành; bốn cái lớn; đạo pháp tự nhiên.","Ch. 26–27: tĩnh vi táo quân; người thiện là thầy người không thiện."],k:["bão phác","khúc tắc toàn","đạo pháp tự nhiên"],h:"Đứa trẻ chưa biết cười."},
+  {n:"Ch. 28–37",d:"log",t:"Phác và vô vi",p:"tr. 206–220",c:"Biết trống giữ mái; thiên hạ là đồ thần, không thể hữu vi; binh khí là vật bất tường; đạo thường vô vi mà vô bất vi.",s:["Ch. 28: tri kì hùng, thủ kì thư; phác tán tắc vi khí.","Ch. 29: thiên hạ thần khí; khứ thậm, khứ xa, khứ thái.","Ch. 30–31: đại quân chi hậu tất hữu hung niên; chiến thắng thì xử như tang lễ.","Ch. 32–33: đạo thường vô danh, phác; tri nhân giả trí, tự tri giả minh.","Ch. 34–36: đạo lớn mà không tự cho là lớn; nhạt nhẽo vô vị; nhu nhược thắng cương cường.","Ch. 37: vô vi nhi vô bất vi; trấn bằng vô danh chi phác. Hết thiên thượng."],k:["thủ kì thư","thần khí","vô bất vi"],h:"Khúc gỗ chưa đẽo."},
+  {n:"Ch. 38–46",d:"bellows",t:"Đức suy thành lễ",p:"tr. 221–233",c:"Đạo mất mới có đức, nhân, nghĩa, lễ; phản là động của đạo, nhược là dụng; hạ sĩ nghe đạo thì cười.",s:["Ch. 38: thượng đức bất đức; lễ là đầu mối của loạn.","Ch. 39: được Một mà trong, yên, linh; quí dĩ tiện vi bản.","Ch. 40: phản giả đạo chi động (21 chữ, chương ngắn nhất).","Ch. 41: hạ sĩ văn đạo đại tiếu; đại khí miễn thành (theo Trần Trụ).","Ch. 42–43: đạo sinh nhất…; cực mềm chế ngự cực cứng.","Ch. 44–46: tri túc bất nhục; đại xảo nhược chuyết; ngựa chiến đẻ ngoài đồng."],k:["thượng đức bất đức","phản giả đạo chi động","đại xảo nhược chuyết"],h:"Kẻ dốt nghe đạo cười rộ."},
+  {n:"Ch. 47–55",d:"ox",t:"Tổn chi hựu tổn",p:"tr. 233–245",c:"Không ra khỏi cửa mà biết thiên hạ; theo đạo thì ngày một bớt; giữ mẹ để biết con; đức dày như trẻ sơ sinh.",s:["Ch. 47–48: bất xuất hộ tri thiên hạ; vi đạo nhật tổn.","Ch. 49: thánh nhân lấy lòng trăm họ làm lòng mình.","Ch. 50: “thập hữu tam”: tác giả theo cách hiểu mười người có ba.","Ch. 51–52: đạo sinh, đức súc; kí đắc kì mẫu dĩ tri kì tử.","Ch. 53–54: triều đình ô uế là trùm trộm cướp; tu thân đến thiên hạ (tác giả ngờ cả hai chương).","Ch. 55: hàm đức chi hậu, tỉ ư xích tử."],k:["vi đạo nhật tổn","thập hữu tam","xích tử"],h:"Ông già cưỡi trâu không ra khỏi cửa."},
+  {n:"Ch. 56–63",d:"dog",t:"Nấu cá nhỏ",p:"tr. 246–255",c:"Biết thì không nói; vô sự mà được thiên hạ; trị nước lớn như nấu cá nhỏ; lấy đức báo oán.",s:["Ch. 56: tri giả bất ngôn; huyền đồng.","Ch. 57: càng nhiều lệnh cấm dân càng nghèo; ngã vô vi nhi dân tự hóa.","Ch. 58: họa là chỗ dựa của phúc.","Ch. 59: trị nhân sự thiên mạc nhược sắc; thâm căn cố đế.","Ch. 60–61: phanh tiểu tiên; nước lớn nên ở chỗ thấp.","Ch. 62–63: đạo là chỗ nương của người không thiện; báo oán dĩ đức; làm việc lớn từ khi còn nhỏ."],k:["huyền đồng","phanh tiểu tiên","báo oán dĩ đức"],h:"Chảo cá nhỏ trên bếp."},
+  {n:"Ch. 64–72",d:"village",t:"Ba vật báu",p:"tr. 256–266",c:"Đi ngàn dặm bắt đầu từ một bước; không làm dân khôn lanh; ba vật báu từ, kiệm, không dám đứng trước thiên hạ.",s:["Ch. 64: thiên lí chi hành thủy ư túc hạ; học bất học.","Ch. 65–66: dân khó trị vì nhiều trí; sông biển làm vua trăm khe.","Ch. 67: tam bảo: từ, kiệm, bất cảm vi thiên hạ tiên.","Ch. 68–69: không tranh; làm khách chứ không làm chủ (tác giả ngờ của binh pháp gia).","Ch. 70: lời ta rất dễ hiểu mà thiên hạ không hiểu; áo vải ôm ngọc.","Ch. 71–72: biết mà làm ra vẻ không biết là cao minh (cách hiểu thứ tư)."],k:["tam bảo","bị hạt hoài ngọc","tri bất tri"],h:"Áo vải thô, ôm ngọc trong lòng."},
+  {n:"Ch. 73–81",d:"bow",t:"Lưới trời, cây cung",p:"tr. 266–276",c:"Lưới trời thưa mà không lọt; đạo trời bớt dư bù thiếu; nước mềm thắng cứng; nước nhỏ dân ít; lời thật không đẹp.",s:["Ch. 73–74: thiên võng khôi khôi; đừng thay đấng ti sát mà giết dân.","Ch. 75–76: dân đói vì thuế nặng; mềm yếu là loài sống.","Ch. 77: đạo trời như buộc dây cung; ai có dư mà cấp cho thiên hạ?","Ch. 78–79: chính ngôn nhược phản; cầm nửa trái tờ khế mà không đòi.","Ch. 80: tiểu quốc quả dân, nghe tiếng gà chó mà không qua lại.","Ch. 81: tín ngôn bất mĩ; thánh nhân giúp người mà không tranh."],k:["thiên võng","tổn hữu dư","tả khế","tín ngôn bất mĩ"],h:"Buộc dây cung cho vừa."}
+ ]}
+];
+var ph="";
+parts.forEach(function(pt){
+  ph+='<div class="part"><div class="part-title">'+pt.t+'</div><div class="chs">';
+  pt.items.forEach(function(c){
+    ph+='<article class="ch"><div class="ch-top">'+doodle(c.d)+'<div><div class="no">'+c.n+' · '+c.p+'</div><h3>'+esc(c.t)+'</h3></div></div>'+
+    '<p class="claim">'+esc(c.c)+'</p><ol>'+c.s.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ol>'+
+    '<div class="terms">'+c.k.map(function(x){return '<span class="term">'+esc(x)+'</span>'}).join("")+'</div>'+
+    '<div class="hook">⟶ '+esc(c.h)+'</div></article>';
+  });
+  ph+='</div></div>';
+});
+$("#chapterParts").innerHTML=ph;
+
+/* ---------- memory palace ---------- */
+var palace=[
+ ["Cổng tre","P.I · Ch. I","Một ông lão tai dài dắt trâu qua cổng, người gác cổng giơ tay xin ông để lại sách; trên cổng không có tên ai cả."],
+ ["Sân gạch","P.I · Ch. II","Tám mươi mốt thẻ tre rơi tung khắp sân, mỗi thẻ một chữ, mỗi người đi qua lại xếp một kiểu khác."],
+ ["Hiên nhà","P.II · Ch. I","Một làn sương không màu, không tiếng, không hình phủ kín hiên; ở giữa có một đốm sáng nhỏ “rất thật”."],
+ ["Gian giữa","P.II · Ch. II","Bàn thờ là một khúc gỗ chưa đẽo; dưới chân bàn, rễ cây mọc ngược về lòng đất."],
+ ["Buồng trái","P.II · Ch. III","Một chậu nước tràn xuống chỗ thấp nhất trong buồng; sách Luận ngữ trên kệ bị lật ngược."],
+ ["Buồng phải","P.II · Ch. IV","Ông vua ngồi nấu một chảo cá nhỏ, không dám lật; ngoài cửa sổ là một làng nhỏ nghe tiếng gà chó."],
+ ["Nhà bếp","Kết","Trên nóc bếp, mặt trời và mặt trăng cùng treo; dưới bếp, người ta cãi nhau về văn minh mà vẫn nấu cơm."],
+ ["Bàn thờ cúng","Ch. 1–9","Con chó rơm sau lễ bị vứt ra ngõ; cái ống bễ cạnh bếp lò cứ thở mãi không cạn."],
+ ["Chái xe","Ch. 10–18","Bánh xe bò ba mươi nan hoa, ổ trục trống rỗng; dân đi ngang không biết nhà này có chủ."],
+ ["Võng trẻ","Ch. 19–27","Đứa bé nằm võng chưa biết cười, tay nắm rất chặt; người lớn kiễng chân đứng ngó thì ngã."],
+ ["Đống củi","Ch. 28–37","Một khúc gỗ mộc chưa xẻ; con gà mái đứng yên trên đó còn con gà trống thì gáy ầm."],
+ ["Lò rèn","Ch. 38–46","Ống bễ thổi bùng lửa; ông thợ khéo nhất lại trông vụng về; ngoài đồng ngựa chiến đẻ con."],
+ ["Chuồng trâu","Ch. 47–55","Ông già ngồi trên lưng trâu trong chuồng, không ra cửa mà kể đủ chuyện thiên hạ; con nít trong nhà khóc cả ngày không khàn giọng."],
+ ["Ao cá","Ch. 56–63","Chảo cá nhỏ đặt bên ao; người biết thì im, người nói thì không biết; ai ném đá xuống ao thì được cho cá."],
+ ["Bến sông","Ch. 64–72","Một bước chân đầu tiên in trên bến; ba vật báu đặt trên thuyền; ông lão mặc áo vải thô ôm viên ngọc."],
+ ["Đường làng","Ch. 73–81","Tấm lưới thưa giăng ngang trời mà không con cá nào lọt; người làng buộc dây cung cho vừa; đến già không ai qua làng bên."]
+];
+$("#palaceList").innerHTML=palace.map(function(r){return '<li><div class="room">'+r[0]+'</div><div class="ess">'+r[1]+'</div><div>'+esc(r[2])+'</div></li>'}).join("");
+
+/* ---------- opponents ---------- */
+var foes=[
+ ["Đạo Khổng (Nho gia)","Nhân, nghĩa, lễ, trí; tôn quân quyền, phụ quyền, nam quyền; trọng học và chính giáo.","Lão lật ngược cả luân lí lẫn tôn ti mà không hề nhắc tên Khổng. Tác giả kết rằng hai đạo bổ túc nhau như mặt trời và mặt trăng.","P.II ch.III, Kết · tr. 94–105, 151–154"],
+ ["Mặc tử","Trời là chủ tể có ý chí, thưởng phạt; trọng người hiền (thượng hiền).","Lão đặt đạo trên thượng đế, có tinh thần vô thần nhất thời Tiên Tần; “bất thượng hiền sử dân bất tranh”.","P.II ch.I · tr. 68–70; ch. 3"],
+ ["Pháp gia (Hàn Phi)","Vô vi là vua chỉ trị quan lại bằng pháp và thuật nghiêm khắc.","Theo Lão như vậy là cực hữu vi. Vua vô vi của Lão “dễ thương nhất”, vua của Pháp gia đáng sợ nhất.","P.II ch.IV · tr. 136–137"],
+ ["Phái tin Khổng hỏi lễ Lão (Dư Bồi Lâm…)","Khổng tử gặp Lão tử, nên Lão tử là người thời Xuân Thu, lớn tuổi hơn Khổng.","Lập luận của phái “không” dễ chấp nhận hơn. Cách bác của Dư Bồi Lâm thiếu khách quan; tranh luận như vậy thì ngàn năm cũng không xong.","P.I ch.I · tr. 13–25"],
+ ["Vương An Thạch","Công dụng của bánh xe, chén bát, nhà cửa nằm ở cái có (vành, vỏ, tường), không ở cái không.","Vương bất công: Lão vẫn chủ trương “hữu vô tương thành”. Mỗi người trọng hữu hay vô theo thời mình sống.","P.II ch.II · tr. 90–91"],
+ ["Phùng Hữu Lan so với Hegel","Tương phản luân phiên của Lão giống chính – phản – hợp của Hegel.","Tác giả theo Grenier: chỉ giống bề ngoài. Hegel tăng tiến, Lão qui căn, giảm thoái; Hegel biện chứng, Lão thần bí.","P.II ch.II · tr. 82–84"],
+ ["Wieger","“Thánh nhân bất nhân, dĩ bách tính vi sô cẩu” là chính sách vắt chanh bỏ vỏ, như Pháp gia.","Lão chỉ khuyên trị dân theo tự nhiên, không thành kiến, không tư tâm, như đạo đối với vạn vật.","P.II ch.IV · tr. 139–140; ch. 5"],
+ ["Người đọc ch. 36 là âm mưu","“Muốn lấy thì hãy cho” là trá thuật như của chính khách Chiến Quốc.","Lão ghét xảo trá; ông chỉ muốn phá thuật của bọn âm mưu và dặn ta coi chừng.","P.II ch.IV · tr. 134, 218"],
+ ["Đạo gia tu tiên đời sau","Đọc ch. 6, 10, 33 thành phép luyện khí, tìm thuốc trường sinh.","Họ hiểu lầm: “chết mà không mất” là hòa đồng với đạo mà trường tồn, dù thân xác hủy hoại.","tr. 118–119, 174, 215"],
+ ["Các nhà chê Lão tử (Trương Khởi Quân, Ngô Tất Tố…)","Sùng thượng tự nhiên, tin huyền thoại người dã man, đối lập tự nhiên với nhân vi, khiêm nhu đến diệt chủng, ngụy biện.","Tác giả nhận lời chê nào cũng có lí ít nhiều, nhưng hướng của Lão là đúng; ông nói quá để ta chú ý, nên đọc để hội ý.","Kết · tr. 146–151"]
+];
+$("#foeList").innerHTML=foes.map(function(f){return '<div class="foe"><div><div class="lbl">Ai / cái gì</div><h3>'+esc(f[0])+'</h3><div class="pg">'+f[3]+'</div></div><div><div class="lbl">Luận điểm hay mối nguy</div><p>'+esc(f[1])+'</p></div><div class="reply"><div class="lbl">Sách đáp</div><p>'+esc(f[2])+'</p></div></div>'}).join("");
+
+/* ---------- flashcards ---------- */
+var cards=[
+ ["I","Theo Sử kí, Lão tử họ, tên, tự là gì và giữ chức gì?","Họ Lí, tên Nhĩ, tự Đam; làm quan sử giữ kho chứa sách nhà Chu (như giám đốc thư viện quốc gia).","tr. 6, 13"],
+ ["I","Nguyễn Hiến Lê nghiêng về phái nào trong câu hỏi Khổng tử có hỏi lễ Lão tử không?","Phái “không”, vì Lão mạt sát lễ (ch. 38) và Luận ngữ, Mặc tử, Mạnh tử đều không chép việc ấy.","tr. 17–18"],
+ ["I","Kết luận của tác giả về đời Lão tử?","Gần hết những điều Tư Mã Thiên viết đều không đáng tin; may lắm giữ được quê quán, tên họ, dòng dõi, tư cách một quân tử ở ẩn. “Nghề sử gia bạc bẽo thật!”","tr. 36"],
+ ["I","Tác phẩm Lão tử xuất hiện khi nào, do ai viết?","Khoảng thế kỉ IV TCN, sau Khổng, Mặc và trước Mạnh, Trang; do môn sinh chép lời một bậc thầy, có chương người sau thêm.","tr. 33–36"],
+ ["I","Vì sao gọi là Đạo kinh và Đức kinh?","Chỉ vì ch. 1 mở bằng “Đạo khả đạo” và ch. 38 mở bằng “Thượng đức bất đức”; các chương không xếp theo thứ tự nào.","tr. 37"],
+ ["I","Hai bản chú cổ nổi tiếng nhất và tính cách của mỗi bản?","Hà Thượng công: thực dụng. Vương Bật (226–249): huyền học.","tr. 46–47"],
+ ["I","Tác giả khuyên đọc Đạo Đức kinh thế nào?","Như Đào Tiềm: “bất cầu thậm giải, mỗi hữu hội ý”, tức hội ý bằng trực giác, không bám từng chữ.","tr. 44"],
+ ["II","Vì sao học thuyết Lão tử “có hệ thống nhất” thời Tiên Tần?","Vì nhân sinh quan và chính trị quan chỉ là qui kết tự nhiên của vũ trụ quan.","tr. 53"],
+ ["II","Vì sao đạo không thể đặt tên?","Vì nó không có hình tượng, độc lập tuyệt đối, đi khắp không ngừng; tên thì có tính giới hạn. Lão chỉ tạm gọi là đạo.","tr. 57–58, 164"],
+ ["II","Di, hi, vi là gì?","Nhìn không thấy (vô sắc), nghe không thấy (vô thanh), nắm không được (vô hình): ba cách tả đạo ở ch. 14.","tr. 61"],
+ ["II","“Đức” của Lão khác “đức” của Nho thế nào?","Không phải nhân, tín, trung, hiếu, mà là phần đạo hiển hiện trong mỗi vật, nuôi lớn vật ấy (ch. 51).","tr. 65"],
+ ["II","Vì sao tác giả gọi học thuyết Lão là vô thần?","Cả sách chỉ ch. 4 nhắc “đế” và đặt nó dưới đạo; quỉ thần chỉ hai lần và “dĩ đạo lị thiên hạ, kì quỉ bất thần”.","tr. 68–70"],
+ ["II","Ba tính cách, qui luật của đạo?","Phác, tự nhiên, phản phục; quan trọng nhất là phản phục.","tr. 73–76"],
+ ["II","Vô vi nghĩa là gì?","Không phải không làm gì cả, mà là thuận theo tự nhiên mà làm, không can thiệp.","tr. 75"],
+ ["II","Hai qui kết của luật phản phục?","(1) Sự luân phiên và tương đối của các tương phản; (2) tổn hữu dư, bổ bất túc.","tr. 82–88"],
+ ["II","Grenier nói gì về việc so Lão với Hegel?","Chỉ giống bề ngoài: Hegel tăng tiến, có tính biện chứng; Lão qui căn, giảm thoái, có tính thần bí.","tr. 83–84"],
+ ["II","Ba ví dụ ở ch. 11 về công dụng của cái “không”?","Bầu xe với ba mươi nan hoa, chén bát nặn từ đất sét, cửa và cửa sổ của nhà.","tr. 89"],
+ ["II","Hai chữ nào tóm cả nhân sinh quan và chính trị quan?","“Phản phác”: trở về mộc mạc, tức trở về đạo.","tr. 93"],
+ ["II","Thứ bậc suy thoái ở ch. 38?","Mất đạo mới có đức, mất đức mới có nhân, mất nhân mới có nghĩa, mất nghĩa mới có lễ; lễ là đầu mối của loạn.","tr. 97–98"],
+ ["II","Ba phép sống của người theo đạo?","Xử kỉ: quả dục, tri túc. Tiếp vật: khiêm nhu, bất tranh. Dưỡng sinh: hư tĩnh.","tr. 106–121"],
+ ["II","Vì sao Lão thích nước?","Nước mềm, tìm chỗ thấp, lợi cho vạn vật mà không tranh, mềm mà thắng cứng.","tr. 115; ch. 8, 78"],
+ ["II","“Trị đại quốc nhược phanh tiểu tiên” nghĩa là gì?","Trị nước lớn như nấu cá nhỏ: động nhiều quá thì nát; can thiệp vào dân nhiều quá thì dân trá ngụy, chống đối.","tr. 124–125"],
+ ["II","So sánh vô vi của Khổng, Lão, Trang, Hàn Phi?","Khổng: cảm hóa bằng đức, lễ nhạc. Lão: để dân sống tự nhiên, chính phủ tối thiểu. Trang: bỏ chính phủ. Hàn Phi: trị quan bằng pháp thuật, thực là cực hữu vi.","tr. 136–137"],
+ ["II","Bốn bậc vua ở ch. 17?","Giỏi nhất thì dân không biết có vua; kế đó dân yêu và khen; kế đó dân sợ; thấp nhất dân khinh.","tr. 141"],
+ ["II","Quốc gia lí tưởng ở ch. 80?","Nước nhỏ dân ít; có khí cụ, thuyền xe, binh khí mà không dùng; thắt nút dây; nghe tiếng gà chó nước bên mà đến già không qua lại.","tr. 142–143"],
+ ["K","Ba lời chê Lão tử mà tác giả thấy có lí?","Quá sùng thượng tự nhiên; tin huyền thoại người dã man sung sướng; đối lập tự nhiên với nhân vi một cách vô lí (còn: không cận nhân tình, bất tranh có hại).","tr. 146–149"],
+ ["K","Vì sao không nhà Nho nào mạt sát Lão?","Vì giá trị nhân bản rất cao: bình đẳng, tự do, hòa bình, khoan dung, thương người nghèo, sống giản dị.","tr. 151–152"],
+ ["K","Hình ảnh tác giả dùng cho quan hệ Khổng – Lão?","Khổng như mặt trời cần cho việc đời; Lão như mặt trăng làm tâm hồn tĩnh, mát, sáng hơn.","tr. 153"],
+ ["K","Khổng tử và Lão tử khác nhau về báo oán thế nào?","Khổng: “dĩ trực báo oán” (đúng về chính trị). Lão: “dĩ đức báo oán” (cao hơn về tình người).","tr. 153–154"],
+ ["III","Ch. 1 tác giả chấm câu theo ai?","Theo Tư Mã Quang, Vương An Thạch, Tô Thức, Lương Khải Siêu: “Vô, danh thiên địa chi thủy; hữu, danh vạn vật chi mẫu”, không theo Vương Bật.","tr. 42–43, 161"],
+ ["III","Ch. 5: “chó rơm” nghĩa là gì?","Con chó kết bằng rơm, khi cúng thì quí, cúng xong thì vứt: trời đất không tư vị, cứ thản nhiên với vạn vật.","tr. 171"],
+ ["III","Ch. 6: “cốc thần” và “huyền tẫn”?","Thần hang (thể hư vô nên gọi là hang, dụng vô cùng nên gọi là thần); Mẹ nhiệm màu. Cả hai tượng trưng cho đạo.","tr. 174"],
+ ["III","Ch. 17: tác giả chọn bản nào và vì sao?","“Thái thượng, bất tri hữu chi” thay vì “hạ tri hữu chi”, vì hợp với câu cuối “bách tính giai vị ngã tự nhiên”.","tr. 190"],
+ ["III","Ch. 50: tác giả hiểu “thập hữu tam” thế nào?","Mười người có ba: ba người sống lâu, ba người chết yểu, ba người đáng sống lâu mà chết sớm vì tự phụng dưỡng quá hậu.","tr. 237–238"],
+ ["III","Ba vật báu ở ch. 67?","Từ ái, kiệm ước, không dám đứng trước thiên hạ.","tr. 259–260"],
+ ["III","Ch. 77: “thiên chi đạo kì do trương cung” nghĩa là gì?","Đạo trời như buộc dây vào cung: cao thì hạ, thấp thì nâng; bớt chỗ dư, bù chỗ thiếu.","tr. 270–271"],
+ ["III","Câu mở đầu ch. 81?","“Tín ngôn bất mĩ, mĩ ngôn bất tín”: lời chân thực thì không hoa mĩ, lời hoa mĩ thì không chân thực.","tr. 275"]
+];
+var KEY="lao-tu-ddk-fc-v1",known={};
+try{known=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){known={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(known))}catch(e){}}
+var order=cards.map(function(_,i){return i}),pos=0,deck=[];
+var PN={I:"Phần I",II:"Phần II",K:"Kết",III:"Phần III"};
+function build(){var part=$("#fcPart").value,miss=$("#fcMiss").checked;deck=order.filter(function(i){return (part==="all"||cards[i][0]===part)&&(!miss||!known[i])});if(pos>=deck.length)pos=Math.max(0,deck.length-1);render()}
+function render(){
+  var tot=cards.length,k=Object.keys(known).filter(function(x){return known[x]}).length;
+  $("#fcProg").style.width=(100*k/tot)+"%";
+  $("#fcCount").textContent="Đã thuộc "+k+"/"+tot+(deck.length?" · thẻ "+(pos+1)+"/"+deck.length:"");
+  if(!deck.length){$("#fcStage").innerHTML='<div class="fc-empty">Không còn thẻ nào trong nhóm này. Bỏ chọn “Chỉ thẻ còn sai” hoặc bấm “Làm lại từ đầu”.</div>';return}
+  var c=cards[deck[pos]];
+  $("#fcStage").innerHTML='<button class="fc" id="fcCard" type="button" aria-label="Thẻ nhớ, nhấp để lật"><div class="face front"><div class="q">'+esc(c[1])+'</div><div class="meta"><span class="mono">'+PN[c[0]]+'</span><span class="mono">'+(known[deck[pos]]?"✓ đã thuộc":"nhấp để lật")+'</span></div></div><div class="face back"><div class="a">'+esc(c[2])+'</div><div class="meta"><span class="mono">'+c[3]+'</span><span class="mono">'+PN[c[0]]+'</span></div></div></button>';
+  $("#fcCard").onclick=flip;
+}
+function flip(){var el=$("#fcCard");if(el)el.classList.toggle("flip")}
+function step(d){if(!deck.length)return;pos=(pos+d+deck.length)%deck.length;render()}
+$("#fcPrev").onclick=function(){step(-1)};$("#fcNext").onclick=function(){step(1)};
+$("#fcGot").onclick=function(){if(!deck.length)return;known[deck[pos]]=true;save();if($("#fcMiss").checked){build()}else step(1)};
+$("#fcAgain").onclick=function(){if(!deck.length)return;known[deck[pos]]=false;save();step(1)};
+$("#fcShuf").onclick=function(){for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}pos=0;build()};
+$("#fcReset").onclick=function(){known={};save();pos=0;build()};
+$("#fcPart").onchange=function(){pos=0;build()};$("#fcMiss").onchange=function(){pos=0;build()};
+document.addEventListener("keydown",function(e){
+  var r=$("#cards").getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  if(e.target.closest&&e.target.closest("input,select,textarea"))return;
+  if(e.code==="Space"){e.preventDefault();flip()}else if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1);
+});
+build();
+
+/* ---------- quiz ---------- */
+var quiz=[
+ ["Theo Sử kí, người xin Lão tử viết sách ở cửa quan là ai?",["Doãn Hi","Lão Lai tử","Tần Hiến công","Khổng tử"],0,"Viên quan coi cửa Doãn Hi xin ông viết sách trước khi đi ẩn; cửa quan thường được hiểu là Hàm Cốc (tr. 7, 19)."],
+ ["Nguyễn Hiến Lê kết luận tác phẩm Lão tử xuất hiện vào thời nào?",["Đầu đời Xuân Thu","Thế kỉ IV TCN, sau Khổng, Mặc, trước Mạnh, Trang","Đầu đời Tiền Hán","Đời Ngụy Tấn"],1,"Các lí do xét riêng thì không vững, gộp lại thì cho phép kết luận gần chắc chắn như vậy (tr. 33)."],
+ ["Bản Đạo Đức kinh 81 chương lưu hành ngày nay là của ai?",["Nghiêm Tuân","Hà Thượng công và Vương Bật","Hàn Phi","Lương Vũ đế"],1,"Bản 72 chương của Nghiêm Tuân là ngụy tác, không đáng kể (tr. 37)."],
+ ["Chương ngắn nhất của Đạo Đức kinh là chương nào?",["Chương 19","Chương 24","Chương 40","Chương 81"],2,"Chương 40 chỉ có 21 chữ; các chương 20, 38 dài nhất cũng chưa đầy 150 chữ (tr. 36)."],
+ ["Theo tác giả, “đạo” vốn có nghĩa gì trước khi Lão dùng?",["Thượng đế","Con đường, rồi lẽ phải theo, rồi luật tự nhiên","Hơi thở","Vua chúa"],1,"Lão không tạo tiếng mới mà dùng tiếng cũ để diễn ý mới (tr. 57)."],
+ ["Câu “Nhân pháp địa, địa pháp thiên, thiên pháp đạo, đạo pháp ___” kết bằng gì?",["thánh nhân","tự nhiên","âm dương","thái cực"],1,"Đạo pháp tự nhiên: đạo với tự nhiên là một (ch. 25, tr. 64, 203)."],
+ ["Ở chương 42 “đạo sinh nhất, nhất sinh nhị…”, tác giả thái độ ra sao?",["Giảng chắc chắn một là thái cực","Thú thật không hiểu một, hai, ba là gì","Cho là người sau thêm","Cho là thuyết ngũ hành"],1,"Ông liệt kê các cách giảng rồi nói chỉ cần nhớ đạo sinh ra vạn vật (tr. 64, 229)."],
+ ["Tính cách, qui luật nào của đạo được tác giả gọi là quan trọng nhất?",["Phác","Tự nhiên","Phản phục","Vô danh"],2,"Phản phục: “phản giả đạo chi động”, vạn vật trở về gốc (tr. 76)."],
+ ["Ai được tác giả dẫn để phản bác việc so Lão với Hegel?",["Kaltenmark","Jean Grenier","Wieger","Duyvendak"],1,"Grenier (L'esprit du Tao) cho rằng chỉ giống bề ngoài: Hegel tăng tiến, Lão qui căn (tr. 83)."],
+ ["Ai phản đối ch. 11, cho rằng công dụng nằm ở cái “có”?",["Vương Bật","Vương An Thạch","Tô Thức","Hà Thượng công"],1,"Tác giả cho Vương bất công vì Lão vẫn chủ trương “hữu vô tương thành” (tr. 90–91)."],
+ ["Hai chữ nào, theo tác giả, tóm được cả nhân sinh quan và chính trị quan?",["Trung thứ","Phản phác","Kiêm ái","Chính danh"],1,"“Trung thứ” chỉ tóm nhân sinh quan của Khổng; “phản phác” tóm cả hai tầng của Lão (tr. 93)."],
+ ["“Vi học nhật ích, vi đạo nhật ___” — chữ còn thiếu?",["tân","tổn","minh","trường"],1,"Theo đạo thì mỗi ngày một bớt, bớt mãi cho đến vô vi (ch. 48, tr. 101, 234)."],
+ ["Theo ch. 17 (bản tác giả chọn), bậc trị dân giỏi nhất là:",["Dân yêu và khen","Dân sợ","Dân không biết là có vua","Dân khinh"],2,"Tác giả chọn “bất tri hữu chi” vì hợp câu cuối “ngã tự nhiên” (tr. 141, 190)."],
+ ["Ba vật báu (tam bảo) ở ch. 67 là:",["Nhân, nghĩa, lễ","Từ, kiệm, không dám đứng trước thiên hạ","Hư, tĩnh, nhu","Trí, nhân, dũng"],1,"Từ cố năng dũng, kiệm cố năng quảng, bất cảm vi thiên hạ tiên cố năng thành khí trưởng (tr. 259–260)."],
+ ["Ở ch. 50, tác giả hiểu “thập hữu tam” là:",["Mười ba điều","Một phần mười","Mười người thì có ba","Tứ chi cửu khiếu"],2,"Ông theo nhóm đông nhất, đọc “hữu” như “chi” (tr. 237–238)."],
+ ["Tác giả ngờ chương nào sau đây là của một binh pháp gia thêm vào?",["Ch. 1","Ch. 11","Ch. 69","Ch. 81"],2,"Lão tử chỉ xét nguyên tắc, không đi vào chi tiết binh pháp (tr. 132, 263)."],
+ ["Theo tác giả, ai là triết gia “dễ thương nhất” về tư cách ông vua?",["Ông vua của Pháp gia","Ông vua lí tưởng của Khổng","Ông vua vô vi của Lão","Ông vua của Mặc"],2,"Vua Pháp gia đáng sợ nhất, vua của Khổng đáng trọng nhất, vua vô vi của Lão dễ thương nhất (tr. 137)."],
+ ["Hình ảnh tác giả dùng cho Khổng và Lão trong văn hóa Trung Hoa:",["Âm và dương","Mặt trời và mặt trăng","Núi và nước","Cha và mẹ"],1,"Khổng như mặt trời cần cho việc đời; Lão như mặt trăng làm dịu tâm hồn (tr. 153)."],
+ ["Câu nào là của ch. 81?",["Tín ngôn bất mĩ, mĩ ngôn bất tín","Thiên võng khôi khôi","Đại quân chi hậu tất hữu hung niên","Thượng thiện nhược thủy"],0,"Lời chân thực thì không hoa mĩ, lời hoa mĩ thì không chân thực (tr. 275)."]
+];
+var qOrder=quiz.map(function(_,i){return i}),answered={},right=0;
+function renderQuiz(){
+  $("#quizList").innerHTML=qOrder.map(function(qi,n){var q=quiz[qi];
+    return '<div class="qq" data-q="'+qi+'"><div class="stem">'+(n+1)+'. '+esc(q[0])+'</div><div class="opts">'+q[1].map(function(o,oi){return '<button type="button" class="opt" data-o="'+oi+'">'+esc(o)+'</button>'}).join("")+'</div><div class="ex" hidden></div></div>'}).join("");
+  answered={};right=0;score();
+}
+function score(){$("#qScore").textContent="Đúng "+right+" / "+Object.keys(answered).length+" · tổng "+quiz.length+" câu"}
+$("#quizList").addEventListener("click",function(e){
+  var b=e.target.closest(".opt");if(!b)return;var box=b.closest(".qq"),qi=+box.dataset.q;if(answered[qi]!==undefined)return;
+  var q=quiz[qi],oi=+b.dataset.o;answered[qi]=oi;if(oi===q[2])right++;
+  box.querySelectorAll(".opt").forEach(function(x){x.disabled=true;var k=+x.dataset.o;if(k===q[2])x.classList.add("right");else if(k===oi)x.classList.add("wrong")});
+  var ex=box.querySelector(".ex");ex.hidden=false;ex.innerHTML='<b>'+(oi===q[2]?"Đúng.":"Chưa đúng.")+'</b> '+esc(q[3]);score();
+});
+$("#qShuf").onclick=function(){for(var i=qOrder.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=qOrder[i];qOrder[i]=qOrder[j];qOrder[j]=t}renderQuiz()};
+renderQuiz();
+
+var recall=[
+ ["Trình bày vì sao Nguyễn Hiến Lê gọi học thuyết Lão tử là hoàn chỉnh và có hệ thống nhất thời Tiên Tần.","Vì chỉ Lão trình bày rõ một vũ trụ quan (đạo là bản nguyên, đức nuôi vạn vật, luật phản phục) làm cơ sở cho một nhân sinh quan và một chính trị quan mới; hai phần sau là qui kết tự nhiên của phần đầu, gắn chặt đến mức trong một chương ngắn câu trên nói vũ trụ, câu dưới nói đời người hay việc nước (tr. 53). Hai chữ “phản phác” tóm cả (tr. 93). Ví dụ: phác là tính cách của đạo (ch. 32) và cũng là phép trị dân (ch. 37); dưỡng sinh rốt cuộc cũng là phản phác, quả dục, khiêm nhu (tr. 118)."],
+ ["Giải thích luật phản phục và hai qui kết của nó, có dẫn chương.","Phản là trở lại và trái lại: “phản giả đạo chi động” (ch. 40); “đại viết thệ… viễn viết phản” (ch. 25); vạn vật “các phục qui kì căn” (ch. 16); vô sinh hữu, hữu trở về vô (tr. 76–79). Qui kết 1: các tương phản luân phiên và tương đối (ch. 2, 45, 41, 58), chỉ giống Hegel bề ngoài (tr. 82–87). Qui kết 2: tổn hữu dư, bổ bất túc (ch. 77), nên Lão mến cái nhỏ, yếu, thấp, và nêu một lí tưởng công bằng xã hội (tr. 87–88)."],
+ ["Vô vi là gì, và nó khác cách hiểu của Khổng, Trang, Hàn Phi thế nào?","Vô vi không phải không làm gì, mà là thuận tự nhiên, không can thiệp (tr. 75); “vô vi nhi vô bất vi” (ch. 37). Trong trị nước: giảm chính sự, nhẹ thuế, không thượng hiền, dạy bằng không nói, vua khiêm hạ (tr. 125–142). Khổng: vua cảm hóa bằng đức và lễ nhạc. Trang: bỏ chính phủ. Hàn Phi: vua trị quan bằng pháp thuật, thực là cực hữu vi. Lão ở giữa, gần Trang (tr. 136–137)."],
+ ["Lão tử lật ngược đạo Khổng ở những điểm nào?","Luân lí: đạo mất mới có nhân, nghĩa, lễ (ch. 38, 18); tuyệt thánh khí trí, tuyệt nhân khí nghĩa (ch. 19); bất thượng hiền (ch. 3); bỏ học, “học bất học” (ch. 48, 64); không hề nhắc Nghiêu, Thuấn (tr. 96–103). Tôn ti: bình đẳng và tự do; vua khiêm hạ, đặt mình sau dân (ch. 66, 7); trọng nữ tính, đạo là mẹ (ch. 28, 61, 6) (tr. 103–105). Vậy mà ông không hề nêu tên Khổng (tr. 95–96)."],
+ ["Nguyễn Hiến Lê vừa phê bình vừa bênh Lão tử ra sao?","Phê bình: con người sơ khai không hẳn tốt; tự nhiên không cực hoàn hảo, nhân vi giúp nó tiến; đối lập tự nhiên với nhân vi là vô lí; ch. 3 không cận nhân tình; bất tranh có thể dẫn đến diệt chủng; Lão không xét do đâu loài người mất đức (tr. 82, 106, 146–150). Bênh: Lão là triết gia thuần túy, chỉ hướng đi ngược lại một xã hội đa dục, và hướng ấy đúng; ông nói quá để gây chú ý; giá trị nhân bản của ông rất cao (tr. 150–152)."]
+];
+$("#recallList").innerHTML=recall.map(function(r,i){return '<details class="rec"><summary>'+(i+1)+'. '+esc(r[0])+'</summary><p>'+esc(r[1])+'</p></details>'}).join("");
+
+/* ---------- glossary ---------- */
+var gloss=[
+ ["Đạo","Bản nguyên của vũ trụ, mẹ của vạn vật; tiếng cũ (con đường, lẽ phải, luật tự nhiên) dùng với ý mới; tạm gọi vì không có tên.","ch. 1, 25 · tr. 56–58"],
+ ["Đức","Phần đạo hiển hiện trong mỗi vật, bao bọc và nuôi lớn vật ấy; khác “đức” của Nho.","ch. 21, 51 · tr. 65–66"],
+ ["Thường","Vĩnh cửu bất biến; cũng có nghĩa phổ biến (thường đạo, tri thường viết minh).","ch. 1, 16 · tr. 59, 71"],
+ ["Di · hi · vi","Nhìn không thấy, nghe không thấy, nắm không được: vô sắc, vô thanh, vô hình.","ch. 14 · tr. 61, 184"],
+ ["Hoảng hốt","Mập mờ, thấp thoáng: trạng thái của đạo, tựa có tựa không.","ch. 14, 21 · tr. 61–62"],
+ ["Tinh","Cái tinh túy “rất thật” trong đạo, có lẽ vừa là nguyên lí vừa là nguyên chất của vạn vật.","ch. 21 · tr. 62, 195"],
+ ["Huyền tẫn · cốc thần","Mẹ nhiệm màu; thần hang: hai hình ảnh của đạo.","ch. 6 · tr. 105, 174"],
+ ["Phác","Mộc mạc, chất phác như gỗ chưa đẽo; tính cách của đạo và cũng là tên khác của đạo.","ch. 28, 32, 37 · tr. 73–74"],
+ ["Tự nhiên","Cái tự có, không do bàn tay người; “đạo pháp tự nhiên”: đạo với tự nhiên là một.","ch. 25, 51 · tr. 74–75"],
+ ["Vô vi","Thuận theo tự nhiên mà làm, không can thiệp; không phải là không làm gì cả.","ch. 3, 37, 48 · tr. 75, 125"],
+ ["Phản phục","Quay trở lại và trái lại: luật vận hành của đạo.","ch. 16, 25, 40 · tr. 76–79"],
+ ["Qui căn · phục mệnh","Trở về gốc, trở về mệnh: luật bất biến của vạn vật.","ch. 16 · tr. 78–79"],
+ ["Tổn hữu dư, bổ bất túc","Bớt chỗ dư, bù chỗ thiếu: đạo trời như buộc dây cung.","ch. 77 · tr. 87–88"],
+ ["Hữu vô tương sinh / tương thành","Có và không sinh ra nhau, làm nên nhau.","ch. 2, 11 · tr. 85, 89–91"],
+ ["Sô cẩu","Chó rơm dùng khi cúng, cúng xong thì vứt: hình ảnh trời đất không tư vị.","ch. 5 · tr. 75, 171"],
+ ["Phản phác","Trở về mộc mạc, tức trở về đạo; tóm cả nhân sinh quan và chính trị quan.","tr. 93"],
+ ["Tuyệt thánh khí trí","Dứt thánh (theo quan niệm Khổng, Mặc), bỏ trí: dân lợi gấp trăm.","ch. 19 · tr. 99, 191"],
+ ["Bất thượng hiền","Không trọng người hiền, để dân không tranh danh lợi.","ch. 3 · tr. 99, 167"],
+ ["Học bất học","Học sao cho được vô tri vô thức; lấy không học làm học.","ch. 64 · tr. 102"],
+ ["Cơ tâm","Lòng máy móc, mưu mẹo (truyện ông lão làm vườn trong Trang tử).","tr. 102"],
+ ["Quả dục","Giảm dục vọng; vô dục nghĩa là không muốn gì ngoài nhu cầu tự nhiên tối thiểu.","ch. 19, 37 · tr. 107–108"],
+ ["Tri túc","Biết thế nào là đủ; điều kiện cốt yếu của hạnh phúc.","ch. 33, 44, 46 · tr. 111"],
+ ["Khiêm nhu","Nhún nhường và mềm mỏng: diệu dụng của đạo (“nhược giả đạo chi dụng”).","ch. 40 · tr. 112–113"],
+ ["Bất tranh","Không tranh với ai nên không ai tranh được với mình.","ch. 22, 66, 73 · tr. 114–115"],
+ ["Hư tĩnh","Để lòng trống không và yên lặng: hai chữ gồm phép dưỡng sinh.","ch. 16 · tr. 117"],
+ ["Nhiếp sinh","Dưỡng sinh, giữ gìn sự sống.","ch. 50 · tr. 117, 236"],
+ ["Sắc","Hà tiện, tức tiết kiệm tinh thần, trí óc.","ch. 59 · tr. 118, 248"],
+ ["Xích tử · anh nhi","Con đỏ, trẻ sơ sinh: hình ảnh người đức dày, hồn nhiên.","ch. 10, 28, 55 · tr. 119"],
+ ["Huyền đồng","Hòa đồng với vạn vật một cách hoàn toàn.","ch. 56 · tr. 120, 246"],
+ ["Huyền đức","Đức huyền diệu: sinh mà không chiếm, làm mà không cậy, nuôi lớn mà không làm chủ.","ch. 10, 51, 65 · tr. 178, 239"],
+ ["Phanh tiểu tiên","Nấu cá nhỏ: hình ảnh trị nước lớn mà không can thiệp nhiều.","ch. 60 · tr. 124"],
+ ["Ti sát","Đấng chuyên lo việc giết, tức đạo trời; vua thay ti sát mà giết như thay thợ đẽo.","ch. 74 · tr. 128, 267"],
+ ["Tam bảo","Ba vật báu: từ, kiệm, không dám đứng trước thiên hạ.","ch. 67 · tr. 131, 259"],
+ ["Tiểu quốc quả dân","Nước nhỏ, dân ít: quốc gia lí tưởng của Lão.","ch. 80 · tr. 142, 274"],
+ ["Kết thằng","Thắt nút dây để ghi nhớ khi chưa có chữ viết.","ch. 80 · tr. 274"],
+ ["Tả khế","Nửa bên trái tờ hợp đồng, bản ít được coi trọng: giữ nó là nhường người.","ch. 79 · tr. 273"],
+ ["Chính ngôn nhược phản","Lời hợp đạo nghe như ngược đời.","ch. 78 · tr. 87, 272"],
+ ["Nhân vi","Cái do người làm ra, đối với tự nhiên; tác giả cho việc đối lập hai cái là vô lí.","Kết · tr. 147–148"],
+ ["Hội ý · bất cầu thậm giải","Đọc để nắm ý, không cầu hiểu chi li từng chữ (Đào Tiềm).","tr. 44, 151"]
+];
+$("#glossList").innerHTML=gloss.map(function(g){return '<div><dt>'+esc(g[0])+'</dt><dd>'+esc(g[1])+' <span class="pg">'+g[2]+'</span></dd></div>'}).join("");
+})();
+
+</script>
+</body>
+</html>
