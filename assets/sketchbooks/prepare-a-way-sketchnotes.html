@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sổ tay Prepare a way for the Lord | Gia Ân</title>
+<meta name="description" content="Sổ tay học tiếng Anh cho bài suy niệm Chúa nhật II Mùa Vọng, Prepare a way for the Lord: bản đồ, cụm động từ, cụm danh từ, thẻ nhớ và tự kiểm tra.">
+<link rel="icon" type="image/png" href="../images/favicon-64.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: một trang sổ tay kẻ chấm, cột đọc 960px, lề trái kẻ đỏ; vòng nến Mùa Vọng làm mô-típ tiến độ */
+:root{
+  --paper:#f8f9fc; --dot:#c9d0e0; --ink:#1d2433; --muted:#5a6478; --blue:#1f4fa3;
+  --hl:#ffe45c; --hl-soft:#fff3a8; --violet:#6b3fa0; --rose:#c2577f; --card:#ffffff; --line:#d9deea;
+  --ok:#1f7a4d; --bad:#b3362f; --margin:#e7a3a3;
+  --hand:"Patrick Hand","Comic Sans MS",cursive; --body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#14161d; --dot:#2b3040; --ink:#e6e9f2; --muted:#a3acc0; --blue:#8fb3ff;
+  --hl:#8a7400; --hl-soft:#4a4010; --violet:#b99be8; --rose:#e98fb2; --card:#1c1f29; --line:#30364a;
+  --ok:#5fd39a; --bad:#ff8a80; --margin:#6b3a3a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14161d; --dot:#2b3040; --ink:#e6e9f2; --muted:#a3acc0; --blue:#8fb3ff;
+  --hl:#8a7400; --hl-soft:#4a4010; --violet:#b99be8; --rose:#e98fb2; --card:#1c1f29; --line:#30364a;
+  --ok:#5fd39a; --bad:#ff8a80; --margin:#6b3a3a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:22px 22px;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.hand{font-family:var(--hand);font-weight:400;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.05;margin:0 0 10px;color:var(--ink)}
+h2{font-size:2rem;margin:0 0 6px;color:var(--blue);display:flex;gap:10px;align-items:baseline}
+h2 .n{font-family:var(--mono);font-size:.85rem;color:var(--violet);border:1.5px solid var(--violet);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;flex:none;transform:translateY(-4px)}
+h3{font-size:1.45rem;margin:0}
+section{margin-top:56px}
+.lede{color:var(--muted);max-width:65ch;margin:0 0 18px}
+mark,.hl{background:linear-gradient(transparent 45%,var(--hl) 45%,var(--hl) 88%,transparent 88%);color:inherit;padding:0 2px}
+.ref{font-family:var(--mono);font-size:.78rem;color:var(--violet);white-space:nowrap}
+.sk{filter:url(#wobble)}
+svg text{font-family:var(--hand)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:center;border-left:2px solid var(--margin);padding-left:20px}
+.hero>*{min-width:0}
+.thesis{font-size:1.08rem;max-width:62ch}
+.quote{font-family:var(--hand);font-size:1.6rem;color:var(--violet);margin:14px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{font-family:var(--hand);font-size:1.1rem;border:1.5px dashed var(--blue);color:var(--blue);border-radius:999px;padding:2px 12px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:22px;font-size:.92rem}
+.toc a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted)}
+.toc a:hover,.toc a:focus-visible{color:var(--blue);border-color:var(--blue)}
+/* map */
+.scroll{overflow-x:auto;border:1.5px solid var(--line);border-radius:6px;background:var(--card);-webkit-overflow-scrolling:touch}
+.scroll svg{display:block;min-width:1100px}
+.node rect{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
+.node.hi rect{fill:var(--hl-soft);stroke:var(--violet);stroke-width:2.2}
+.node.lang rect{stroke:var(--blue);stroke-dasharray:5 4}
+.node .t{fill:var(--ink);font-size:17px}
+.node .r{fill:var(--violet);font-family:var(--mono);font-size:11px}
+.arrow{stroke:var(--ink);stroke-width:1.6;fill:none}
+.arrow.d{stroke:var(--blue);stroke-dasharray:6 5}
+.ah{fill:var(--ink)} .ah.b{fill:var(--blue)}
+.lbl{fill:var(--muted);font-size:15px}
+/* spine */
+.grid-scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.93rem}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{font-family:var(--hand);font-weight:400;font-size:1.15rem;color:var(--blue);background:color-mix(in srgb,var(--blue) 7%,var(--card))}
+td.letter{font-family:var(--hand);font-size:2rem;color:var(--violet);text-align:center;width:52px}
+.memo{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.memo>div{background:var(--card);border:1.5px solid var(--ink);border-radius:4px 10px 6px 12px;padding:14px;min-width:0}
+.memo .hand{font-size:1.3rem;color:var(--blue);margin:0 0 4px}
+.big{font-family:var(--hand);font-size:1.9rem;line-height:1.1;color:var(--violet)}
+/* cloze */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+button{font:inherit;font-family:var(--hand);font-size:1.1rem;color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:8px 6px 9px 5px;padding:4px 14px;cursor:pointer}
+button:hover{background:var(--hl-soft)}
+button:focus-visible,.blank:focus-visible,.fc:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.on{background:var(--blue);color:var(--paper);border-color:var(--blue)}
+ol.props{padding-left:1.4em;display:grid;gap:10px;margin:0}
+ol.props li{max-width:70ch}
+.blank{display:inline-block;min-width:5ch;border-bottom:2px solid var(--blue);cursor:pointer;color:var(--blue);font-weight:600;padding:0 3px;border-radius:2px}
+.blank.hide{color:transparent;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 9px);user-select:none}
+/* chapters */
+.part{font-family:var(--hand);font-size:1.4rem;color:var(--muted);margin:22px 0 10px;border-bottom:1.5px dashed var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.ch{background:var(--card);border:1.6px solid var(--ink);border-radius:6px 12px 8px 14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ch header{display:flex;gap:12px;align-items:center}
+.ch header svg{width:54px;height:54px;flex:none;color:var(--blue)}
+.ch .claim{font-weight:600}
+.ch ol{margin:0;padding-left:1.2em;font-size:.92rem;display:grid;gap:2px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:.78rem;background:color-mix(in srgb,var(--violet) 12%,var(--card));color:var(--ink);border-radius:999px;padding:1px 9px}
+.hook{font-family:var(--hand);font-size:1.15rem;color:var(--violet);margin-top:auto}
+/* palace */
+.palace{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;counter-reset:room}
+.room{border-left:3px solid var(--violet);background:var(--card);padding:10px 12px;border-radius:0 8px 8px 0;min-width:0}
+.room .hand{font-size:1.2rem;color:var(--blue)}
+.room .hand::before{counter-increment:room;content:counter(room) ". ";color:var(--violet)}
+.room p{margin:4px 0 0;font-size:.92rem}
+/* rivals */
+.rivals{display:grid;gap:12px}
+.rival{display:grid;grid-template-columns:1fr 32px 1fr;gap:10px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:12px}
+.rival>*{min-width:0}
+.rival .vs{font-family:var(--hand);font-size:1.6rem;color:var(--rose);text-align:center}
+.rival b{font-family:var(--hand);font-weight:400;font-size:1.2rem;display:block}
+.rival .foe b{color:var(--bad)} .rival .ans b{color:var(--ok)}
+.rival p{margin:2px 0 0;font-size:.92rem}
+/* flashcards */
+.fc-wrap{display:grid;gap:12px;justify-items:center}
+.progress{width:100%;height:12px;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--card)}
+.progress>div{height:100%;background:var(--hl);width:0;transition:width .3s}
+.fc{width:min(560px,100%);min-height:230px;perspective:1000px;cursor:pointer;background:none;border:0;padding:0}
+.fc-inner{position:relative;width:100%;min-height:230px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:2px solid var(--ink);border-radius:10px 16px 12px 18px;display:grid;place-items:center;padding:22px;text-align:center;font-size:1.05rem}
+.face.back{transform:rotateY(180deg);background:color-mix(in srgb,var(--hl) 22%,var(--card))}
+.face .front-t{font-family:var(--hand);font-size:1.9rem;line-height:1.15}
+.face small{display:block;color:var(--muted);font-size:.85rem;margin-top:8px}
+.fc-meta{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.filters button{font-size:.95rem;padding:2px 10px}
+/* quiz */
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+.q .stem{font-weight:600;margin-bottom:8px}
+.opts{display:grid;gap:6px}
+.opts button{font-family:var(--body);font-size:.95rem;text-align:left;border-radius:6px}
+.opts button.right{background:color-mix(in srgb,var(--ok) 18%,var(--card));border-color:var(--ok)}
+.opts button.wrong{background:color-mix(in srgb,var(--bad) 15%,var(--card));border-color:var(--bad)}
+.why{margin-top:8px;font-size:.9rem;color:var(--muted)}
+.score{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding:6px 0;font-family:var(--hand);font-size:1.3rem;color:var(--blue);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+details{background:var(--card);border:1.5px dashed var(--line);border-radius:8px;padding:10px 14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600}
+/* glossary */
+dl.gl{display:grid;grid-template-columns:minmax(170px,240px) 1fr;gap:0;background:var(--card);border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+dl.gl dt,dl.gl dd{margin:0;padding:8px 12px;border-bottom:1px solid var(--line);min-width:0}
+dl.gl dt{font-weight:600;color:var(--blue)}
+.note{background:var(--card);border:1.5px solid var(--line);border-left:4px solid var(--violet);border-radius:6px;padding:14px 16px}
+.note ul{margin:6px 0 0;padding-left:1.2em}
+footer{margin-top:50px;color:var(--muted);font-size:.85rem}
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr;padding-left:12px}
+  .memo{grid-template-columns:1fr}
+  .rival{grid-template-columns:1fr}
+  .rival .vs{transform:rotate(90deg)}
+  dl.gl{grid-template-columns:1fr}
+  dl.gl dt{border-bottom:0;padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){.fc-inner,.progress>div{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah b" d="M0,0 L10,5 L0,10 z"/></marker>
+</svg>
+
+<div class="wrap">
+
+<header class="hero" id="top">
+  <div>
+    <div class="ref">Chúa Nhật II Mùa Vọng · Fr. Luke Gregory, OFM · tài liệu 10 tr.</div>
+    <h1>Prepare a way <span class="hl">for the Lord</span></h1>
+    <p class="thesis">Mùa Vọng là lúc <mark>dọn đường cho Chúa</mark> (prepare a way for the Lord). Bốn tiếng nói trong các bài đọc (Isaia an ủi, Thánh vịnh hứa ơn cứu độ, thánh Phêrô nhắc sống thánh, Gioan Tẩy Giả kêu gọi sám hối) trang bị cho ta để sửa đường cho thẳng và dọn lòng sẵn sàng. Phần phân tích biến chính bài suy niệm thành một kho cụm động từ và cụm danh từ tiếng Anh để học thuộc.</p>
+    <p class="quote">"Prepare a way for the Lord!" <span class="ref">tr. 1</span></p>
+    <div class="tags"><span class="tag">xem bản đồ</span><span class="tag">thuộc C·S·H·R</span><span class="tag">lật thẻ</span><span class="tag">tự kiểm tra</span></div>
+  </div>
+  <svg class="sk" viewBox="0 0 240 200" role="img" aria-label="Vòng nến Mùa Vọng với hai nến đã thắp">
+    <ellipse cx="120" cy="150" rx="100" ry="32" fill="none" stroke="var(--ok)" stroke-width="10" stroke-dasharray="3 5"/>
+    <ellipse cx="120" cy="150" rx="100" ry="32" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+    <g stroke="var(--ink)" stroke-width="1.6">
+      <rect x="40" y="85" width="22" height="62" fill="var(--violet)"/>
+      <rect x="88" y="70" width="22" height="72" fill="var(--violet)"/>
+      <rect x="132" y="70" width="22" height="72" fill="var(--rose)"/>
+      <rect x="178" y="85" width="22" height="62" fill="var(--violet)"/>
+    </g>
+    <path d="M51 82 q-8 -14 0 -26 q8 12 0 26z" fill="var(--hl)" stroke="var(--ink)" stroke-width="1.4"/>
+    <path d="M99 67 q-8 -14 0 -26 q8 12 0 26z" fill="var(--hl)" stroke="var(--ink)" stroke-width="1.4"/>
+    <line x1="51" y1="85" x2="51" y2="80" stroke="var(--ink)"/><line x1="99" y1="70" x2="99" y2="66" stroke="var(--ink)"/>
+    <line x1="143" y1="70" x2="143" y2="62" stroke="var(--ink)"/><line x1="189" y1="85" x2="189" y2="77" stroke="var(--ink)"/>
+    <text x="120" y="196" text-anchor="middle" fill="var(--muted)" font-size="16">tuần II: hai ngọn nến</text>
+  </svg>
+</header>
+
+<nav class="toc" aria-label="Mục lục">
+  <a href="../../2026/12/lop-tieng-anh-dan-vien-my-ca-08-12-2026/" target="_top" style="font-weight:700">← Về trang chính</a>  <a href="#map">Bản đồ</a><a href="#spine">Xương sống</a><a href="#props">Mệnh đề</a><a href="#chapters">12 chương</a><a href="#palace">Cung điện ký ức</a><a href="#rivals">Đối trọng</a><a href="#cards">Thẻ ghi nhớ</a><a href="#quiz">Tự kiểm tra</a><a href="#glossary">Thuật ngữ</a><a href="#edition">Ấn bản</a>
+</nav>
+
+<section id="map">
+  <h2><span class="n">1</span>Cả tài liệu trong một trang</h2>
+  <p class="lede">Đi từ trái sang phải ở hàng trên, vòng xuống hàng giữa đến kết luận. Hàng dưới (viền xanh đứt nét) là bộ công cụ ngôn ngữ rút ra từ chính bài đọc. Kéo ngang để xem hết.</p>
+  <div class="scroll">
+  <svg viewBox="0 0 1180 460" role="img" aria-label="Bản đồ khái niệm của tài liệu">
+    <g class="sk">
+    <!-- row 1 -->
+    <g class="node"><rect x="20" y="30" width="170" height="78" rx="10"/><text class="t" x="105" y="62" text-anchor="middle">Isaia: an ủi dân</text><text class="r" x="105" y="90" text-anchor="middle">Ch.1 · tr.1</text></g>
+    <g class="node"><rect x="215" y="30" width="170" height="78" rx="10"/><text class="t" x="300" y="62" text-anchor="middle">Thánh vịnh: ơn cứu độ gần</text><text class="r" x="300" y="90" text-anchor="middle">Ch.1 · tr.1</text></g>
+    <g class="node"><rect x="410" y="30" width="170" height="78" rx="10"/><text class="t" x="495" y="62" text-anchor="middle">Phêrô: tỉnh thức, thánh</text><text class="r" x="495" y="90" text-anchor="middle">Ch.1 · tr.1</text></g>
+    <g class="node"><rect x="605" y="30" width="170" height="78" rx="10"/><text class="t" x="690" y="62" text-anchor="middle">Gioan: người tiền hô</text><text class="r" x="690" y="90" text-anchor="middle">Ch.2 · tr.1</text></g>
+    <g class="node"><rect x="800" y="30" width="170" height="78" rx="10"/><text class="t" x="885" y="62" text-anchor="middle">Nước ⟷ Thánh Thần</text><text class="r" x="885" y="90" text-anchor="middle">Ch.3 · tr.1</text></g>
+    <g class="node"><rect x="995" y="30" width="170" height="78" rx="10"/><text class="t" x="1080" y="62" text-anchor="middle">Ta: sứ giả hy vọng</text><text class="r" x="1080" y="90" text-anchor="middle">Ch.4 · tr.1–2</text></g>
+    <path class="arrow" d="M190 69 H212" marker-end="url(#ah)"/><path class="arrow" d="M385 69 H407" marker-end="url(#ah)"/><path class="arrow" d="M580 69 H602" marker-end="url(#ah)"/><path class="arrow" d="M775 69 H797" marker-end="url(#ah)"/><path class="arrow" d="M970 69 H992" marker-end="url(#ah)"/>
+    <!-- row 2 -->
+    <path class="arrow" d="M1080 108 V162" marker-end="url(#ah)"/>
+    <g class="node"><rect x="975" y="165" width="190" height="78" rx="10"/><text class="t" x="1070" y="197" text-anchor="middle">Nhìn vào lòng, buông bỏ</text><text class="r" x="1070" y="225" text-anchor="middle">Ch.5 · tr.2</text></g>
+    <path class="arrow" d="M975 204 H900" marker-end="url(#ah)"/>
+    <g class="node"><rect x="680" y="165" width="218" height="78" rx="10"/><text class="t" x="789" y="197" text-anchor="middle">Hành động: tử tế, cầu nguyện</text><text class="r" x="789" y="225" text-anchor="middle">Ch.6 · tr.2</text></g>
+    <path class="arrow" d="M680 204 H606" marker-end="url(#ah)"/>
+    <g class="node hi"><rect x="330" y="158" width="274" height="92" rx="12"/><text class="t" x="467" y="192" text-anchor="middle" style="font-size:20px">Đường thẳng · lòng sẵn sàng</text><text class="t" x="467" y="218" text-anchor="middle" style="fill:var(--violet)">C · S · H · R</text><text class="r" x="467" y="238" text-anchor="middle">kết luận · tr.2</text></g>
+    <text class="lbl" x="40" y="200">Comfort · Salvation</text><text class="lbl" x="40" y="222">Holiness · Repentance</text><path class="arrow" d="M195 210 H326" marker-end="url(#ah)" style="stroke-dasharray:2 4"/>
+    <!-- link to row 3 -->
+    <path class="arrow d" d="M590 300 V255" marker-end="url(#ahb)"/>
+    <text class="lbl" x="602" y="288">Phần II khai thác ngôn ngữ của Phần I</text>
+    <!-- row 3 -->
+    <g class="node lang"><rect x="20" y="320" width="170" height="78" rx="10"/><text class="t" x="105" y="352" text-anchor="middle">Phrasal verbs</text><text class="r" x="105" y="380" text-anchor="middle">Ch.7 · tr.3–4</text></g>
+    <g class="node lang"><rect x="215" y="320" width="170" height="78" rx="10"/><text class="t" x="300" y="352" text-anchor="middle">Động từ + giới từ</text><text class="r" x="300" y="380" text-anchor="middle">Ch.8 · tr.5–6</text></g>
+    <g class="node lang"><rect x="410" y="320" width="170" height="78" rx="10"/><text class="t" x="495" y="352" text-anchor="middle">be + adj + giới từ</text><text class="r" x="495" y="380" text-anchor="middle">Ch.9 · tr.6</text></g>
+    <g class="node lang"><rect x="605" y="320" width="170" height="78" rx="10"/><text class="t" x="690" y="352" text-anchor="middle">Kết hợp từ</text><text class="r" x="690" y="380" text-anchor="middle">Ch.10 · tr.6–7</text></g>
+    <g class="node lang"><rect x="800" y="320" width="170" height="78" rx="10"/><text class="t" x="885" y="352" text-anchor="middle">Cụm danh từ Kinh Thánh</text><text class="r" x="885" y="380" text-anchor="middle">Ch.11 · tr.7–9</text></g>
+    <g class="node lang"><rect x="995" y="320" width="170" height="78" rx="10"/><text class="t" x="1080" y="352" text-anchor="middle">Cụm danh từ thiêng liêng</text><text class="r" x="1080" y="380" text-anchor="middle">Ch.12 · tr.9–10</text></g>
+    <path class="arrow d" d="M20 420 H1165"/><text class="lbl" x="20" y="446">động từ ─────────────────────────────────────────▶ danh từ</text>
+    </g>
+  </svg>
+  </div>
+</section>
+
+<section id="spine">
+  <h2><span class="n">2</span>Xương sống: C · S · H · R</h2>
+  <p class="lede">Cuối bài, tác giả gom bốn tiếng nói của các bài đọc thành một câu <span class="ref">tr. 2</span>. Mỗi tiếng nói mang một thông điệp và một bộ cụm từ riêng. Học bảng này là nắm được cả nội dung lẫn từ vựng.</p>
+  <div class="grid-scroll">
+  <table>
+    <thead><tr><th></th><th>Tiếng nói</th><th>Thông điệp</th><th>Cụm động từ chìa khoá</th><th>Cụm danh từ chìa khoá</th><th>Ta đáp lại</th></tr></thead>
+    <tbody>
+      <tr><td class="letter">C</td><td><b>Comfort</b><br>Isaia <span class="ref">tr.1</span></td><td>Gian khổ sẽ được đáp lại bằng sự can thiệp và hy vọng của Thiên Chúa.</td><td>comfort the people · prepare a way for · be met with</td><td>divine intervention · times of despair</td><td>tin rằng ân sủng gần hơn ta tưởng</td></tr>
+      <tr><td class="letter">S</td><td><b>Salvation</b><br>Thánh vịnh <span class="ref">tr.1</span></td><td>Ơn cứu độ của Chúa đã gần.</td><td>open our hearts to</td><td>the Lord's salvation · the blessings that follow repentance</td><td>mở lòng đón nhận ơn lành</td></tr>
+      <tr><td class="letter">H</td><td><b>Holiness</b><br>Phêrô <span class="ref">tr.1</span></td><td>Không biết giờ Chúa đến, nên hãy tỉnh thức và sống ngay chính.</td><td>urge sb to · remain vigilant · live lives of integrity · embody a spirit of</td><td>a spirit of preparedness and expectation · holy living</td><td>sống tỉnh thức, sẵn sàng</td></tr>
+      <tr><td class="letter">R</td><td><b>Repentance</b><br>Gioan <span class="ref">tr.1–2</span></td><td>Sám hối dọn đường cho phép rửa trong Thánh Thần.</td><td>proclaim a baptism · turn away from · call back to · usher in</td><td>a baptism of repentance · Christ's forerunner · clarion call</td><td>buông bỏ, hoán cải, đi xưng tội</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="memo">
+    <div><p class="hand">Câu dễ nhớ</p><p class="big">Christ Soon,<br>Hearts Ready</p><p style="margin:6px 0 0;font-size:.9rem">C·S·H·R = Comfort · Salvation · Holiness · Repentance</p></div>
+    <div><p class="hand">Câu hỏi cốt lõi</p><ol style="margin:0;padding-left:1.2em;font-size:.93rem"><li>"Dọn đường cho Chúa" nghĩa là gì trong đời tôi?</li><li>Phép rửa của Gioan khác phép rửa của Chúa Giêsu thế nào?</li><li>Mùa Vọng xin tôi buông bỏ điều gì?</li></ol></div>
+    <div><p class="hand">Định nghĩa để thi</p><p style="margin:0;font-size:.93rem"><b>Mùa Vọng</b> là thời gian suy niệm và chuẩn bị để dọn đường cho Chúa. <span class="ref">tr.2</span></p></div>
+  </div>
+</section>
+
+<section id="props">
+  <h2><span class="n">3</span>Học thuộc các mệnh đề chính</h2>
+  <p class="lede">Mười ý chính, diễn đạt lại cho dễ nhớ. Chạm vào ô trống để hiện từ khoá, chạm lần nữa để ẩn.</p>
+  <div class="toolbar"><button type="button" id="hideAll">Ẩn tất cả</button><button type="button" id="showAll">Hiện tất cả</button></div>
+  <ol class="props" id="propList"></ol>
+</section>
+
+<section id="chapters">
+  <h2><span class="n">4</span>Sketchnote từng chương</h2>
+  <p class="lede">Tài liệu không chia chương, nên trang này chia thành 12 "chương": 6 bước ý của bài đọc gốc và 6 nhóm cụm từ của phần phân tích.</p>
+  <div id="chapterHost"></div>
+</section>
+
+<section id="palace">
+  <h2><span class="n">5</span>Cung điện ký ức: một vòng quanh giáo xứ</h2>
+  <p class="lede">Đi từ cổng nhà thờ vào trong, rồi sang nhà xứ. Mỗi chỗ dừng là một chương, theo đúng thứ tự.</p>
+  <div class="palace" id="palaceHost"></div>
+</section>
+
+<section id="rivals">
+  <h2><span class="n">6</span>Đối trọng và cạm bẫy</h2>
+  <p class="lede">Bài suy niệm không tranh luận với ai, nhưng đặt mỗi lời mời đối diện một trở ngại cụ thể. Ba dòng cuối là cạm bẫy ngôn ngữ do người biên soạn ghi chú.</p>
+  <div class="rivals" id="rivalHost"></div>
+</section>
+
+<section id="cards">
+  <h2><span class="n">7</span>Thẻ ghi nhớ</h2>
+  <p class="lede">Nhấp vào thẻ hoặc nhấn Space để lật. Tiến độ được lưu trong trình duyệt này.</p>
+  <div class="fc-wrap">
+    <div class="filters" id="fcFilters"></div>
+    <div class="progress" aria-hidden="true"><div id="fcBar"></div></div>
+    <div class="fc-meta" id="fcMeta"></div>
+    <button type="button" class="fc" id="fc" aria-label="Lật thẻ"><div class="fc-inner"><div class="face front" id="fcFront"></div><div class="face back" id="fcBack"></div></div></button>
+    <div class="toolbar" style="justify-content:center">
+      <button type="button" id="fcPrev">← Trước</button><button type="button" id="fcNext">Sau →</button>
+      <button type="button" id="fcAgain">Lại</button><button type="button" id="fcKnow">Đã thuộc ✓</button>
+      <button type="button" id="fcShuffle">Xáo trộn</button><button type="button" id="fcWrong">Chỉ thẻ còn sai</button><button type="button" id="fcReset">Làm lại từ đầu</button>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2><span class="n">8</span>Tự kiểm tra</h2>
+  <div class="score"><span id="quizScore">Điểm: 0 / 0</span><button type="button" id="quizShuffle">Xáo trộn câu hỏi</button></div>
+  <div id="quizHost"></div>
+  <h3 style="margin-top:28px;color:var(--blue)">Câu hỏi tự nhớ</h3>
+  <p class="lede">Tự trả lời trước, rồi mở đáp án mẫu.</p>
+  <div id="recallHost"></div>
+</section>
+
+<section id="glossary">
+  <h2><span class="n">9</span>Bảng thuật ngữ</h2>
+  <dl class="gl" id="glHost"></dl>
+</section>
+
+<section id="edition">
+  <h2><span class="n">10</span>Ghi chú về ấn bản</h2>
+  <div class="note">
+    <ul>
+      <li><b>Nguồn:</b> file <i>Phan_tich_cum_tu_Prepare_a_way_for_the_Lord.pdf</i> (10 trang A4, 5/12/2026). Trang 1–2 là văn bản gốc của Fr. Luke Gregory, OFM, đăng trên <a href="https://www.vaticannews.va/en/church/news/2026-12/gospel-reflection-second-sunday-advent.html" style="color:var(--blue)">Vatican News</a> cho Chúa Nhật II Mùa Vọng 2026.</li>
+      <li><b>Phần do người biên soạn thêm:</b> toàn bộ trang 3–10 (phân tích tiếng Việt, nghĩa, ví dụ, lưu ý ngữ pháp) là ghi chú của lớp, không phải lời của tác giả. Chú thích "trích Isaia 40,3" cũng là của người biên soạn.</li>
+      <li><b>Vấn đề dịch thuật:</b> <i>repentance</i> dịch là "sám hối", <i>conversion</i> là "hoán cải"; hai từ gần nghĩa nhưng bài dùng riêng. <i>Forerunner</i> theo cách dịch Công giáo là "tiền hô". Tên riêng theo cách gọi Công giáo Việt Nam (Isaia, Gioan, Phêrô). Bài viết theo chính tả Anh–Anh: <i>Saviour</i>, <i>whilst</i>.</li>
+      <li>Các phần tóm tắt là diễn đạt lại, không phải trích nguyên văn. Số trang là số trang của file PDF (tài liệu không in số trang).</li>
+    </ul>
+  </div>
+</section>
+
+<footer>Trang học tập cho lớp tiếng Anh · soạn từ tài liệu ngày 5/12/2026.</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ---------- 3. propositions ---------- */
+var props=[
+ ["Trong những lúc {tuyệt vọng} (times of despair), ân sủng của Chúa {gần hơn} ta tưởng.","tr.1"],
+ ["Gioan Tẩy Giả là {người tiền hô} (Christ's forerunner), nhân vật then chốt {mở ra} (usher in) sứ vụ của Chúa Giêsu.","tr.1"],
+ ["Việc Gioan ở {hoang địa} (wilderness) tượng trưng cho sự {đoạn tuyệt với quá khứ} (a break from the past).","tr.1"],
+ ["Phép rửa của Gioan là dấu chỉ {quay lưng khỏi tội} (turning away from sin); phép rửa của Chúa Giêsu là {ơn Chúa Thánh Thần}.","tr.1"],
+ ["Chuẩn bị không chỉ là {rửa sạch tội} (washing away of sins) mà là {đón nhận đời sống mới} (embrace a life renewed) trong Thánh Thần.","tr.1"],
+ ["Như Gioan chỉ người ta {vượt qua chính mình} để đến với Chúa Giêsu, ta phải hướng sự chú ý {khỏi bản thân} về Đấng Cứu Độ.","tr.2"],
+ ["Mùa Vọng là {a time of reflection and preparation}: ta {look deep within} để thấy điều cần biến đổi.","tr.2"],
+ ["Đây là mùa để {let go} gánh nặng và tội lỗi, và nhận ơn qua {sacramental reconciliation}.","tr.2"],
+ ["Ta chờ đợi trong {joyful hope}: cả lễ Chúa sinh ở {Bê-lê-em} lẫn ngày Chúa trở lại.","tr.2"],
+ ["Ngữ pháp: <i>wash away</i> là phrasal verb {tách được}; <i>hold on to</i> là phrasal verb {không tách được}.","tr.4"]
+];
+var pl=$("propList");
+props.forEach(function(p){
+  var li=document.createElement("li");
+  li.innerHTML=p[0].replace(/\{([^}]+)\}/g,function(_,w){return '<span class="blank hide" role="button" tabindex="0" aria-label="Ô trống, chạm để hiện">'+w+'</span>'})+' <span class="ref">'+p[1]+'</span>';
+  pl.appendChild(li);
+});
+function toggleBlank(b){b.classList.toggle("hide");b.setAttribute("aria-label",b.classList.contains("hide")?"Ô trống, chạm để hiện":b.textContent)}
+pl.addEventListener("click",function(e){var b=e.target.closest(".blank");if(b)toggleBlank(b)});
+pl.addEventListener("keydown",function(e){var b=e.target.closest(".blank");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toggleBlank(b)}});
+$("hideAll").onclick=function(){pl.querySelectorAll(".blank").forEach(function(b){b.classList.add("hide")})};
+$("showAll").onclick=function(){pl.querySelectorAll(".blank").forEach(function(b){b.classList.remove("hide")})};
+
+/* ---------- icons ---------- */
+var S='fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
+var icons={
+ lantern:'<path '+S+' d="M22 8h20M26 8v6h12V8M20 14h24l-3 30H23zM24 44h16v6H24zM32 22v14"/><path d="M32 24q-4 6 0 10q4-4 0-10z" fill="var(--hl)" stroke="currentColor" stroke-width="1.5"/>',
+ finger:'<path '+S+' d="M10 40h18l4-6h18M28 40v8h14q6 0 6-6v-2M14 40V30q0-4 4-4h10"/><path '+S+' d="M50 34l6-2-2 6"/><circle cx="14" cy="16" r="6" '+S+'/>',
+ water:'<path '+S+' d="M18 46q-10-12 0-28q10 16 0 28zM34 26c6-8 18-8 22 0c-6-2-10 0-12 4c-2-6-6-6-10-4z"/><path '+S+' d="M40 30l-4 14M48 30l2 14"/>',
+ trumpet:'<path '+S+' d="M8 28h8l26-12v32L16 36H8zM42 20q12 12 0 24M48 14q18 18 0 36"/>',
+ stones:'<path '+S+' d="M14 20q4-10 18-10t18 10v24H14zM22 20v-4M42 20v-4"/><ellipse cx="32" cy="54" rx="8" ry="4" fill="var(--hl)" stroke="currentColor" stroke-width="2"/><path '+S+' d="M32 44v6"/>',
+ sunrise:'<path '+S+' d="M6 46h52M14 46a18 18 0 0 1 36 0M32 14v8M14 24l5 5M50 24l-5 5M8 36h6M50 36h6"/>',
+ door:'<path '+S+' d="M14 54V10h28v44M42 54h10M30 32h2"/><path '+S+' d="M42 10l12 6v34l-12 4"/>',
+ sign:'<path '+S+' d="M32 8v48M14 14h30l6 6-6 6H14zM50 32H20l-6 6 6 6h30z"/><text x="20" y="24" font-size="9" fill="currentColor" stroke="none">to</text><text x="24" y="42" font-size="9" fill="currentColor" stroke="none">from</text>',
+ shirt:'<path '+S+' d="M20 10l-12 8 6 10 6-4v30h24V24l6 4 6-10-12-8q-6 6-12 0z"/>',
+ puzzle:'<path '+S+' d="M8 18h16q0-8 6-8t6 8h6v14q-8 0-8 6t8 6v8H8z"/><path '+S+' d="M42 32h14v20H42"/>',
+ book:'<path '+S+' d="M8 14q12-4 24 2q12-6 24-2v36q-12-4-24 2q-12-6-24-2zM32 16v36"/><text x="14" y="36" font-size="11" fill="currentColor" stroke="none">\'s</text><text x="38" y="36" font-size="11" fill="currentColor" stroke="none">of</text>',
+ tree:'<path '+S+' d="M32 6l16 22h-8l12 16H12l12-16h-8zM32 44v12"/><circle cx="26" cy="32" r="2.5" fill="var(--hl)"/><circle cx="38" cy="26" r="2.5" fill="var(--rose)"/><circle cx="34" cy="38" r="2.5" fill="var(--hl)"/>'
+};
+function ico(k){return '<svg class="sk" viewBox="0 0 64 64" aria-hidden="true">'+icons[k]+'</svg>'}
+
+/* ---------- 4. chapters ---------- */
+var chapters=[
+ {part:"Phần I · Bài đọc gốc",n:1,pg:"tr.1",icon:"lantern",title:"Ba tiếng nói đầu",claim:"Isaia, Thánh vịnh và thư Phêrô cùng nói: ơn cứu độ đã gần, hãy sẵn sàng.",
+  steps:["Isaia an ủi dân Israel và gọi họ dọn đường cho Chúa.","Gian khổ sẽ được đáp lại bằng sự can thiệp của Thiên Chúa.","Thánh vịnh xác nhận: ơn cứu độ đã gần, hãy mở lòng.","Thư Phêrô thúc giục tín hữu tỉnh thức và sống thánh.","Ta không biết giờ Chúa đến, nên cần một tinh thần sẵn sàng."],
+  terms:["comfort the people","divine intervention","an apt reminder","remain vigilant","live lives of integrity"],hook:"⟶ ngọn đèn của Isaia trong đêm tối"},
+ {part:"Phần I · Bài đọc gốc",n:2,pg:"tr.1",icon:"finger",title:"Gioan, người tiền hô",claim:"Gioan Tẩy Giả là nhân vật then chốt mở ra sứ vụ của Chúa Giêsu.",
+  steps:["Tin Mừng đi thẳng vào sứ vụ của Gioan.","Lời kêu gọi sám hối của Gioan đặt nền cho phép rửa của Chúa Giêsu.","Gioan ở hoang địa: dấu chỉ đoạn tuyệt với quá khứ.","Từ lối sống cũ chuyển sang bình minh mới của ơn cứu độ."],
+  terms:["Christ's forerunner","a pivotal figure","usher in","clarion call","a new dawn of salvation"],hook:"⟶ ngón tay chỉ về Đấng đến sau"},
+ {part:"Phần I · Bài đọc gốc",n:3,pg:"tr.1",icon:"water",title:"Hai phép rửa",claim:"Nước của Gioan dẫn đến sám hối; Thánh Thần của Chúa Giêsu ban đời sống mới.",
+  steps:["Gioan rao giảng phép rửa sám hối.","Sám hối gọi dân trở về tương quan đúng với Chúa.","Chuẩn bị không chỉ là rửa sạch tội.","Đó là lời mời khẩn thiết đón nhận đời sống trong Thánh Thần.","Phép rửa của Chúa Giêsu là ơn Thánh Thần, giúp ta sống đầy sự hiện diện của Chúa."],
+  terms:["a baptism of repentance","wash away","turn away from","the gift of the Holy Spirit"],hook:"⟶ giọt nước và cánh chim bồ câu"},
+ {part:"Phần I · Bài đọc gốc",n:4,pg:"tr.1–2",icon:"trumpet",title:"Sứ vụ của ta",claim:"Như Gioan, ta được gọi làm sứ giả hy vọng và chỉ người khác đến với Chúa.",
+  steps:["Gioan là mẫu gương cho đời ta.","Ta là người loan báo tin vui, sứ giả của hy vọng.","Thế giới đầy bất ổn cần những môn đệ sống chân thực.","Phép Rửa sai ta đến với người xung quanh.","Hướng sự chú ý khỏi bản thân về Đấng Cứu Độ và Hội Thánh."],
+  terms:["heralds of the good news","messengers of hope","reach out to","point beyond…to"],hook:"⟶ chiếc kèn hiệu báo tin vui"},
+ {part:"Phần I · Bài đọc gốc",n:5,pg:"tr.2",icon:"stones",title:"Mùa Vọng: nhìn vào lòng",claim:"Mùa Vọng là thời gian suy niệm, xét mình và buông bỏ những gì cản trở.",
+  steps:["Mùa Vọng là thời gian suy niệm và chuẩn bị.","Nhìn sâu vào lòng, tìm điều cần biến đổi.","Dành chỗ cho Chúa và cho ân sủng của Ngài.","Tự hỏi: tôi có đang níu giữ gánh nặng và tội lỗi?","Buông bỏ, hoán cải, nhận ơn qua bí tích Hoà Giải."],
+  terms:["look within","make room for","hold on to","let go","sacramental reconciliation"],hook:"⟶ ba lô đầy đá đặt xuống"},
+ {part:"Phần I · Bài đọc gốc",n:6,pg:"tr.2",icon:"sunrise",title:"Hãy hành động",claim:"Các bài đọc thôi thúc ta hành động để lòng sẵn sàng đón Chúa.",
+  steps:["Dân thời Gioan khao khát Đấng Mê-si-a; ta hôm nay cũng vậy.","Ta chờ Chúa đến trong niềm hy vọng hân hoan.","Chuẩn bị nhà, nhà thờ và tâm hồn.","Tạo bầu khí đón Chúa bằng việc tử tế, cầu nguyện, sống Tin Mừng.","Bước ra khỏi mùa này đã được biến đổi, mang ánh sáng Chúa cho thế giới."],
+  terms:["acts of kindness","prayerful reflection","live out","compel to","emerge from"],hook:"⟶ mặt trời mọc sau Mùa Vọng"},
+ {part:"Phần II · Phân tích ngôn ngữ",n:7,pg:"tr.3–4",icon:"door",title:"Phrasal verbs",claim:"Mười phrasal verbs trong bài; nghĩa cả cụm khác nghĩa từng chữ.",
+  steps:["Động từ + tiểu từ (in, away, out…).","usher in, wash away, turn away from, call back to, launch into.","reach out to, look within, hold on to, let go, live out.","Tách được: wash our sins away, live it out.","Không tách được: launch into, reach out to, hold on to."],
+  terms:["usher in","launch into","reach out to","live out"],hook:"⟶ cánh cửa người hướng dẫn mở vào"},
+ {part:"Phần II · Phân tích ngôn ngữ",n:8,pg:"tr.5–6",icon:"sign",title:"Động từ + giới từ",claim:"Hai mươi động từ đi với giới từ cố định; phải học cả cụm.",
+  steps:["call sb to, urge sb to, compel sb to: thúc đẩy ai.","reflect on, participate in, trust in: tâm trí và niềm tin.","save from, benefit from, emerge from: đi ra khỏi.","guide toward, point beyond…to, direct away from…toward: chỉ hướng.","resonate with, share with, be met with: đi cùng."],
+  terms:["reflect on","benefit from","resonate with","direct away from"],hook:"⟶ cột biển chỉ đường đầy giới từ"},
+ {part:"Phần II · Phân tích ngôn ngữ",n:9,pg:"tr.6",icon:"shirt",title:"be + tính từ + giới từ",claim:"Sáu cấu trúc bị động hoặc tính từ đi kèm giới từ cố định.",
+  steps:["be called to: được mời gọi để.","be filled with: tràn đầy.","be overwhelmed by: bị đè nặng.","be eager for, be equipped to.","be closer than we think."],
+  terms:["be filled with","be eager for","be equipped to"],hook:"⟶ sáu chiếc áo ca đoàn treo trên móc"},
+ {part:"Phần II · Phân tích ngôn ngữ",n:10,pg:"tr.6–7",icon:"puzzle",title:"Kết hợp từ",claim:"Mười sáu cặp động từ + tân ngữ làm nên giọng văn suy niệm.",
+  steps:["prepare a way for, comfort the people.","remain vigilant, live lives of integrity, embody a spirit of.","lay the foundation for, proclaim, embrace a life.","make room for, convert our hearts, make our path straight.","create an atmosphere, take time to, become instruments of."],
+  terms:["lay the foundation for","make room for","embody a spirit of","become instruments of"],hook:"⟶ hai mảnh ghép khớp vào nhau"},
+ {part:"Phần II · Phân tích ngôn ngữ",n:11,pg:"tr.7–9",icon:"book",title:"Cụm danh từ Kinh Thánh",claim:"Cụm danh từ được dựng theo bốn mẫu: tính từ + N, 's, of, đồng vị ngữ.",
+  steps:["Tính từ + danh từ: divine intervention.","Sở hữu cách: the Lord's salvation, Jesus' ministry.","N + of + N: a baptism of repentance.","Đồng vị ngữ: the prophet Isaiah, John the Baptist.","the + tính từ = danh từ số nhiều: the faithful."],
+  terms:["divine intervention","Jesus' ministry","the faithful","the gospel message"],hook:"⟶ cuốn Kinh Thánh mở ra với 's và of"},
+ {part:"Phần II · Phân tích ngôn ngữ",n:12,pg:"tr.9–10",icon:"tree",title:"Cụm danh từ thiêng liêng",claim:"Hai mươi sáu cụm dùng được cả ngoài ngữ cảnh tôn giáo.",
+  steps:["Cảm xúc: times of despair, longing for hope.","Lời gọi: clarion call, an urgent call, an apt reminder.","Con người: heralds, messengers of hope.","Hành động: acts of kindness, prayerful reflection.","Cấu trúc đặc biệt: commitment to + V-ing."],
+  terms:["clarion call","messengers of hope","acts of kindness","commitment to living"],hook:"⟶ cây thông treo đầy cụm danh từ"}
+];
+var host=$("chapterHost"),lastPart="",grid=null;
+chapters.forEach(function(c){
+  if(c.part!==lastPart){var h=document.createElement("div");h.className="part";h.textContent=c.part;host.appendChild(h);grid=document.createElement("div");grid.className="cards";host.appendChild(grid);lastPart=c.part}
+  var a=document.createElement("article");a.className="ch";
+  a.innerHTML='<header>'+ico(c.icon)+'<div><div class="ref">Ch.'+c.n+' · '+c.pg+'</div><h3>'+esc(c.title)+'</h3></div></header><div class="claim">'+esc(c.claim)+'</div><ol>'+c.steps.map(function(s){return"<li>"+esc(s)+"</li>"}).join("")+'</ol><div class="chips">'+c.terms.map(function(t){return'<span class="chip">'+esc(t)+'</span>'}).join("")+'</div><div class="hook">'+esc(c.hook)+'</div>';
+  grid.appendChild(a);
+});
+
+/* ---------- 5. palace ---------- */
+var rooms=[
+ ["Cổng nhà thờ","Ch.1","Isaia cầm đèn lồng đứng ở cổng, ôm vai người lữ khách mệt mỏi. Hai bên cổng, ca đoàn hát Thánh vịnh và thánh Phêrô gõ chuông đánh thức mọi người."],
+ ["Lối đi giữa","Ch.2","Gioan mặc áo lông lạc đà đứng chắn giữa lối, tay chỉ thẳng lên bàn thờ: \"Không phải tôi, là Ngài!\""],
+ ["Giếng rửa tội","Ch.3","Nước trong giếng tự xoáy cuốn trôi vết bẩn (wash away), rồi một chim bồ câu sà xuống mặt nước."],
+ ["Bục giảng","Ch.4","Trên bục không có micro mà là chiếc kèn hiệu; ai thổi vào thì thành sứ giả hy vọng và đi ra cửa bên."],
+ ["Toà giải tội","Ch.5","Trước toà giải tội có đống ba lô đầy đá người ta đã đặt xuống (let go). Bước ra, ai cũng nhẹ tênh."],
+ ["Vòng nến Mùa Vọng","Ch.6","Mỗi việc tử tế thắp thêm một ngọn nến; cánh cửa phía sau mở ra một bình minh."],
+ ["Cửa nhà xứ","Ch.7","Người hướng dẫn chỗ ngồi (usher) mở cửa mời vào; trên tay vịn cầu thang ghi hold on to."],
+ ["Hành lang","Ch.8","Hành lang dựng đầy biển chỉ đường: to, on, from, with, toward. Đi sai biển là lạc."],
+ ["Phòng ca đoàn","Ch.9","Sáu chiếc áo treo trên móc, mỗi áo thêu một cụm: filled with, eager for, equipped to…"],
+ ["Nhà bếp","Ch.10","Nồi nào úp vung nấy: make + room, lay + the foundation, create + an atmosphere."],
+ ["Thư viện","Ch.11","Kệ sách dán nhãn 's và of; cuốn Kinh Thánh to nhất mang tên the prophet Isaiah."],
+ ["Khu vườn","Ch.12","Một cây thông treo đầy quả châu, mỗi quả là một cụm danh từ: messengers of hope, acts of kindness."]
+];
+$("palaceHost").innerHTML=rooms.map(function(r){return'<div class="room"><div class="hand">'+esc(r[0])+' <span class="ref">'+r[1]+'</span></div><p>'+esc(r[2])+'</p></div>'}).join("");
+
+/* ---------- 6. rivals ---------- */
+var rivals=[
+ ["Tuyệt vọng","Gian khổ khiến ta nghĩ Chúa ở xa.","Ân sủng gần hơn ta tưởng; Chúa đáp lại bằng can thiệp và hy vọng.","Ch.1 · tr.1"],
+ ["Sám hối hời hợt","Coi việc chuẩn bị chỉ là rửa sạch tội.","Đó là lời mời khẩn thiết đón nhận đời sống mới trong Thánh Thần.","Ch.3 · tr.1"],
+ ["Bất ổn và vật lộn","Một thế giới bị đè nặng bởi bất an.","Cam kết sống chân thực như môn đệ Đức Kitô càng thiết yếu.","Ch.4 · tr.1"],
+ ["Tập trung vào bản thân","Thu hút sự chú ý về mình.","Như Gioan, chỉ người khác vượt qua mình để đến với Chúa và Hội Thánh.","Ch.4 · tr.2"],
+ ["Gánh nặng và tội lỗi","Những điều ta níu giữ cản trở tương quan với Chúa.","Buông bỏ, hoán cải, đón ơn qua bí tích Hoà Giải.","Ch.5 · tr.2"],
+ ["Bỏ qua sự chuẩn bị","Để Mùa Vọng trôi qua mà không dọn gì.","Chuẩn bị nhà, nhà thờ, tâm hồn bằng việc tử tế, cầu nguyện, sống Tin Mừng.","Ch.6 · tr.2"],
+ ["Cạm bẫy: tách sai phrasal verb","Viết *hold anger on to.","hold on to không tách được; chỉ wash away, call back, live out mới tách được.","Ch.7 · tr.4 (ghi chú biên soạn)"],
+ ["Cạm bẫy: sở hữu cách","Viết Jesus's ministry trong bài viết theo văn phong của bài.","Bài dùng Jesus' ministry: tên tận cùng -s chỉ thêm dấu '.","Ch.11 · tr.7 (ghi chú biên soạn)"],
+ ["Cạm bẫy: Anh–Anh hay Anh–Mỹ","Tưởng whilst, Saviour là lỗi chính tả.","Đó là chính tả Anh–Anh; Anh–Mỹ viết while, Savior.","Ch.12 · tr.10 (ghi chú biên soạn)"]
+];
+$("rivalHost").innerHTML=rivals.map(function(r){return'<div class="rival"><div class="foe"><b>'+esc(r[0])+'</b><p>'+esc(r[1])+'</p></div><div class="vs">⟷</div><div class="ans"><b>Lời đáp</b><p>'+esc(r[2])+' <span class="ref">'+esc(r[3])+'</span></p></div></div>'}).join("");
+
+/* ---------- 7. flashcards ---------- */
+var cards=[
+ ["PV","usher in","mở ra, khai mở","The Council ushered in a new era."],
+ ["PV","wash away","rửa sạch, cuốn trôi","Only God's mercy can wash away our sins."],
+ ["PV","turn away from","quay lưng với, từ bỏ","Repentance means turning away from sin."],
+ ["PV","launch into","bắt đầu ngay, đi thẳng vào","The teacher launched into the new lesson."],
+ ["PV","reach out to","tìm đến, giúp đỡ","Our parish reaches out to the poor."],
+ ["PV","look within","nhìn vào nội tâm, xét mình","Before confession, we look within."],
+ ["PV","hold on to","níu giữ, bám lấy","Don't hold on to anger."],
+ ["PV","live out","sống ra, thực hành","Saint Francis lived out the Gospel."],
+ ["VP","be met with","được đáp lại bằng","His proposal was met with silence."],
+ ["VP","reflect on","suy ngẫm về","Reflect on today's Gospel."],
+ ["VP","point sb beyond X to Y","hướng ai vượt qua X đến Y","John pointed people beyond himself to Jesus."],
+ ["VP","direct sth away from X toward Y","chuyển sự chú ý khỏi X về Y","Direct the conversation toward solutions."],
+ ["VP","resonate with","đánh động, vang vọng nơi","Her story resonated with young people."],
+ ["VP","benefit from","được lợi ích từ","You will benefit from reading daily."],
+ ["VP","compel sb to","thôi thúc ai đến","These readings compel us to action."],
+ ["VP","emerge from","bước ra từ (đã đổi khác)","He emerged from the retreat calmer."],
+ ["CO","prepare a way for","dọn đường cho","We prepare a way for the Lord."],
+ ["CO","embody a spirit of","là hiện thân của tinh thần…","She embodied a spirit of compassion."],
+ ["CO","lay the foundation for","đặt nền móng cho","Good habits lay the foundation for life."],
+ ["CO","make room for","dành chỗ cho","Make room for prayer."],
+ ["CO","convert our hearts","hoán cải tâm hồn","Advent is a time to convert our hearts."],
+ ["CO","make our path straight","làm cho đường lối ta ngay thẳng","Make your paths straight."],
+ ["CO","become instruments of","trở nên khí cụ của","Make me an instrument of your peace."],
+ ["NP","divine intervention","sự can thiệp của Thiên Chúa","Her recovery seemed like divine intervention."],
+ ["NP","Christ's forerunner","người tiền hô của Đức Kitô","John is called Christ's forerunner."],
+ ["NP","a pivotal figure","nhân vật then chốt","Paul was a pivotal figure in the early Church."],
+ ["NP","the faithful","các tín hữu (số nhiều)","The faithful gathered for Mass."],
+ ["NP","sacramental reconciliation","bí tích Hoà Giải","Parishes offer reconciliation before Christmas."],
+ ["NP","a clarion call","lời kêu gọi vang dội","The message was a clarion call for peace."],
+ ["NP","heralds of the good news","những người loan báo tin vui","Missionaries are heralds of the good news."],
+ ["NP","a new dawn of salvation","bình minh mới của ơn cứu độ","The end of the war was a new dawn."],
+ ["ND","C·S·H·R là gì?","Comfort (Isaia) · Salvation (Thánh vịnh) · Holiness (Phêrô) · Repentance (Gioan)","tr.2"],
+ ["ND","Hai phép rửa khác nhau thế nào?","Gioan: nước, quay lưng khỏi tội. Chúa Giêsu: Thánh Thần, đời sống mới.","tr.1"],
+ ["ND","Gioan ở hoang địa tượng trưng cho gì?","Sự đoạn tuyệt với quá khứ, chuyển sang bình minh mới của ơn cứu độ.","tr.1"],
+ ["ND","Ba cách tạo bầu khí đón Chúa?","Việc tử tế, suy niệm trong cầu nguyện, sống Tin Mừng.","tr.2"],
+ ["ND","Ta chờ Chúa đến theo hai nghĩa nào?","Mừng Chúa sinh ở Bê-lê-em và chờ Chúa trở lại trong niềm hy vọng hân hoan.","tr.2"]
+];
+var groups={ALL:"Tất cả",PV:"Phrasal verbs",VP:"Động từ + giới từ",CO:"Kết hợp từ",NP:"Cụm danh từ",ND:"Nội dung"};
+var KEY="prepareAway.fc.v1",state={known:{},wrong:{}};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);state.known=p.known||{};state.wrong=p.wrong||{}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+var filter="ALL",onlyWrong=false,order=cards.map(function(_,i){return i}),deck=[],pos=0;
+function build(){deck=order.filter(function(i){return(filter==="ALL"||cards[i][0]===filter)&&(!onlyWrong||state.wrong[i])});if(pos>=deck.length)pos=0;render()}
+function render(){
+  var fc=$("fc");fc.classList.remove("flip");
+  var knownN=Object.keys(state.known).length;
+  $("fcBar").style.width=(knownN/cards.length*100)+"%";
+  if(!deck.length){$("fcFront").innerHTML='<div><div class="front-t">Không còn thẻ nào</div><small>'+(onlyWrong?"Bạn không còn thẻ sai nào ở nhóm này.":"Hãy chọn nhóm khác.")+'</small></div>';$("fcBack").innerHTML="";$("fcMeta").textContent="Đã thuộc "+knownN+" / "+cards.length;return}
+  var i=deck[pos],c=cards[i];
+  $("fcFront").innerHTML='<div><div class="front-t">'+esc(c[1])+'</div><small>'+groups[c[0]]+(state.known[i]?" · ✓ đã thuộc":"")+'</small></div>';
+  $("fcBack").innerHTML='<div><div style="font-weight:600;font-size:1.15rem">'+esc(c[2])+'</div><small>'+esc(c[3])+'</small></div>';
+  $("fcMeta").textContent="Thẻ "+(pos+1)+" / "+deck.length+" · đã thuộc "+knownN+" / "+cards.length;
+}
+$("fcFilters").innerHTML=Object.keys(groups).map(function(k){return'<button type="button" data-g="'+k+'"'+(k==="ALL"?' class="on"':'')+'>'+groups[k]+'</button>'}).join("");
+$("fcFilters").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;filter=b.dataset.g;pos=0;$("fcFilters").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});build()});
+$("fc").onclick=function(){if(deck.length)this.classList.toggle("flip")};
+$("fcPrev").onclick=function(){if(deck.length){pos=(pos-1+deck.length)%deck.length;render()}};
+$("fcNext").onclick=function(){if(deck.length){pos=(pos+1)%deck.length;render()}};
+$("fcKnow").onclick=function(){if(!deck.length)return;var i=deck[pos];state.known[i]=1;delete state.wrong[i];save();if(onlyWrong){build()}else{pos=(pos+1)%deck.length;render()}};
+$("fcAgain").onclick=function(){if(!deck.length)return;var i=deck[pos];state.wrong[i]=1;delete state.known[i];save();pos=(pos+1)%deck.length;render()};
+$("fcShuffle").onclick=function(){for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}pos=0;build()};
+$("fcWrong").onclick=function(){onlyWrong=!onlyWrong;this.classList.toggle("on",onlyWrong);pos=0;build()};
+$("fcReset").onclick=function(){state={known:{},wrong:{}};save();pos=0;build()};
+document.addEventListener("keydown",function(e){
+  var r=$("cards").getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  var t=e.target.tagName;if(t==="INPUT"||t==="TEXTAREA")return;
+  if(e.key===" "&&(e.target===document.body||e.target===$("fc"))){e.preventDefault();if(deck.length)$("fc").classList.toggle("flip")}
+  else if(e.key==="ArrowRight"&&e.target===document.body)$("fcNext").click();
+  else if(e.key==="ArrowLeft"&&e.target===document.body)$("fcPrev").click();
+});
+build();
+
+/* ---------- 8. quiz ---------- */
+var quiz=[
+ ["\"usher in\" trong bài có nghĩa là gì?",["mở ra, khai mở","dẫn ra ngoài","đẩy lùi","kết thúc"],0,"Gioan là nhân vật then chốt mở ra (ushering in) sứ vụ của Chúa Giêsu. Ch.2, Ch.7"],
+ ["Trong bài đọc đầu, Isaia an ủi ai?",["the people of Israel","the apostles","the Gentiles","the Pharisees"],0,"Isaia an ủi dân Israel và gọi họ dọn đường cho Chúa. Ch.1 · tr.1"],
+ ["Thư Phêrô thúc giục tín hữu điều gì?",["remain vigilant and holy","build a new temple","leave the city","fast for forty days"],0,"The epistle urges the faithful to remain vigilant and holy. Ch.1 · tr.1"],
+ ["Việc Gioan ở hoang địa tượng trưng cho…",["a break from the past","a time of rest","a return to Egypt","a royal procession"],0,"Một sự đoạn tuyệt với quá khứ, chuyển sang bình minh mới. Ch.2 · tr.1"],
+ ["Phép rửa của Gioan là dấu chỉ…",["a turning away from sin","the gift of the Holy Spirit","the end of the world","a royal anointing"],0,"Ơn Thánh Thần thuộc về phép rửa của Chúa Giêsu. Ch.3 · tr.1"],
+ ["Theo bài, việc chuẩn bị KHÔNG chỉ là…",["a washing away of sins","a time of prayer","a call to holiness","an act of hope"],0,"Không chỉ rửa sạch tội mà là đón nhận đời sống mới. Ch.3 · tr.1"],
+ ["Theo bài, Mùa Vọng là…",["a time of reflection and preparation","a time of feasting","the end of the liturgical year","a season of mourning"],0,"Ch.5 · tr.2"],
+ ["Ba cách tạo bầu khí đón Chúa trong bài là:",["acts of kindness, prayerful reflection, living out the gospel","singing, dancing, feasting","fasting, silence, pilgrimage","reading, writing, teaching"],0,"Ch.6 · tr.2"],
+ ["Phrasal verb nào TÁCH ĐƯỢC?",["wash away","launch into","reach out to","hold on to"],0,"Có thể nói wash our sins away. Ch.7 · tr.4"],
+ ["\"hold on to\" nghĩa là…",["níu giữ, bám lấy","buông bỏ","chờ đợi","nắm quyền"],0,"Ngược nghĩa với let go. Ch.7"],
+ ["Điền giới từ: \"We will benefit ___ the grace.\"",["from","of","with","by"],0,"benefit from. Ch.8"],
+ ["Điền giới từ: \"Take a moment to reflect ___ today's Gospel.\"",["on","to","at","for"],0,"reflect on. Ch.8"],
+ ["Điền: \"Our commitment to ___ authentically\"",["living","live","lived","lives"],0,"commitment to + V-ing, vì to ở đây là giới từ. Ch.12"],
+ ["\"make room for\" nghĩa là…",["dành chỗ cho","dọn phòng","xây phòng","rời khỏi phòng"],0,"Ch.10"],
+ ["\"the prophet Isaiah\" thuộc mẫu cụm danh từ nào?",["đồng vị ngữ (appositive)","sở hữu cách 's","N + of + N","tính từ + danh từ"],0,"Hai danh từ cùng chỉ một người. Ch.11"],
+ ["Cách viết sở hữu nào đúng như trong bài?",["Jesus' ministry","Jesus ministry's","Jesuses ministry","ministry of Jesus's"],0,"Tên tận cùng -s chỉ thêm dấu '. Ch.11"],
+ ["\"the faithful\" là…",["danh từ số nhiều chỉ các tín hữu","tính từ bổ nghĩa","danh từ số ít","động từ"],0,"the + tính từ = nhóm người. Ch.11"],
+ ["\"whilst\" trong bài tương đương với…",["while","until","because","unless"],0,"Chính tả Anh–Anh. Ch.12 · ghi chú biên soạn"]
+];
+var qOrder=quiz.map(function(_,i){return i}),answered={},correct=0;
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function renderQuiz(){
+  var h=$("quizHost");h.innerHTML="";answered={};correct=0;updScore();
+  qOrder.forEach(function(qi,k){
+    var q=quiz[qi],d=document.createElement("div");d.className="q";
+    var opts=shuffle(q[1].map(function(_,i){return i}));
+    d.innerHTML='<div class="stem">'+(k+1)+'. '+esc(q[0])+'</div><div class="opts">'+opts.map(function(o){return'<button type="button" data-o="'+o+'">'+esc(q[1][o])+'</button>'}).join("")+'</div><div class="why" hidden></div>';
+    d.querySelector(".opts").addEventListener("click",function(e){
+      var b=e.target.closest("button");if(!b||answered[qi])return;answered[qi]=1;
+      var o=+b.dataset.o,ok=o===q[2];if(ok)correct++;
+      d.querySelectorAll(".opts button").forEach(function(x){if(+x.dataset.o===q[2])x.classList.add("right");x.disabled=true});
+      if(!ok)b.classList.add("wrong");
+      var w=d.querySelector(".why");w.hidden=false;w.textContent=(ok?"Đúng. ":"Chưa đúng. ")+q[3];updScore();
+    });
+    h.appendChild(d);
+  });
+}
+function updScore(){$("quizScore").textContent="Điểm: "+correct+" / "+Object.keys(answered).length+" (tổng "+quiz.length+" câu)"}
+$("quizShuffle").onclick=function(){shuffle(qOrder);renderQuiz()};
+renderQuiz();
+
+var recall=[
+ ["Giải thích câu dễ nhớ C·S·H·R và gắn mỗi chữ với một bài đọc.","C = Comfort (Isaia an ủi dân, hứa can thiệp của Chúa); S = Salvation (Thánh vịnh: ơn cứu độ đã gần); H = Holiness (Phêrô: tỉnh thức, sống thánh); R = Repentance (Gioan: phép rửa sám hối). Cả bốn trang bị cho ta sửa đường cho thẳng và dọn lòng. tr.1–2"],
+ ["So sánh phép rửa của Gioan và của Chúa Giêsu, dùng ít nhất hai cụm từ trong bài.","John's baptism is a baptism of repentance that signals a turning away from sin. Jesus' baptism brings the gift of the Holy Spirit and empowers believers to live lives filled with God's presence. tr.1"],
+ ["Theo bài, người Kitô hữu hôm nay giống Gioan ở điểm nào?","Ta cũng được gọi dọn đường cho Chúa, làm heralds of the good news và messengers of hope, reach out to người xung quanh, và point people beyond ourselves to Jesus. tr.1–2"],
+ ["Viết 3 câu về Mùa Vọng của bạn với look within, let go và make room for.","Gợi ý: This Advent I will look within and examine my conscience. I want to let go of my anger. I will make room for prayer every evening."],
+ ["Nêu bốn mẫu cụm danh từ, mỗi mẫu một ví dụ trong bài.","Tính từ + N: divine intervention. Sở hữu cách: the Lord's salvation. N + of + N: a baptism of repentance. Đồng vị ngữ: the prophet Isaiah. tr.7–8"]
+];
+$("recallHost").innerHTML=recall.map(function(r,i){return'<details><summary>'+(i+1)+'. '+esc(r[0])+'</summary><p style="margin:8px 0 0">'+esc(r[1])+'</p></details>'}).join("");
+
+/* ---------- 9. glossary ---------- */
+var gl=[
+ ["Advent","Mùa Vọng: bốn tuần chuẩn bị mừng lễ Giáng Sinh. Ch.1–6"],
+ ["epistle","thư của các Tông đồ; trong Thánh lễ là bài đọc II. Ch.1"],
+ ["psalm / psalmist","thánh vịnh / tác giả Thánh vịnh. Ch.1"],
+ ["the faithful","các tín hữu (the + tính từ dùng như danh từ số nhiều). Ch.1, Ch.11"],
+ ["vigilant","tỉnh thức, cảnh giác. Ch.1"],
+ ["integrity","sự ngay chính, chính trực. Ch.1"],
+ ["forerunner","người tiền hô, người đi trước dọn đường. Ch.2"],
+ ["pivotal","then chốt, mang tính bản lề. Ch.2"],
+ ["clarion call","lời kêu gọi vang dội, rõ ràng (clarion = kèn hiệu). Ch.2"],
+ ["wilderness","hoang địa, sa mạc. Ch.2"],
+ ["repentance","sự sám hối. Ch.3"],
+ ["conversion","sự hoán cải. Ch.2, Ch.5"],
+ ["transformative","có sức biến đổi. Ch.2, Ch.11"],
+ ["forthcoming","sắp đến. Ch.3"],
+ ["herald","người loan báo, sứ giả. Ch.4"],
+ ["sacramental reconciliation","bí tích Hoà Giải (xưng tội). Ch.5"],
+ ["Messiah","Đấng Mê-si-a, Đấng được xức dầu. Ch.6"],
+ ["whilst / Saviour","chính tả Anh–Anh của while / Savior. Ch.12"],
+ ["phrasal verb","cụm động từ: động từ + tiểu từ, nghĩa thường khác nghĩa từng chữ. Ch.7"],
+ ["separable / inseparable","tách được (wash sins away) / không tách được (hold on to). Ch.7"],
+ ["collocation","kết hợp từ: cặp từ người bản ngữ quen dùng chung (make room for). Ch.10"],
+ ["appositive","đồng vị ngữ: hai danh từ cùng chỉ một đối tượng (the prophet Isaiah). Ch.11"],
+ ["possessive 's","sở hữu cách; tên tận cùng -s chỉ thêm ' (Jesus' ministry). Ch.11"]
+];
+$("glHost").innerHTML=gl.map(function(g){return"<dt>"+esc(g[0])+"</dt><dd>"+esc(g[1])+"</dd>"}).join("");
+})();
+</script>
+</body>
+</html>
