@@ -13,7 +13,7 @@ book:
 tags: [sách tiếng Việt, Trần Thái Đỉnh, triết học nhập môn, hiện sinh, ghi chép học tập]
 ---
 
-Tôi làm sổ phác họa này khi học cuốn *Triết-học Nhập-môn* của linh mục Trần Thái Đỉnh. Với tác giả, triết học là suy tư về con người như một nhân vị tự do, nên không bao giờ khép lại thành một khoa học chính xác. Ông theo đối tượng ấy qua ba thời kỳ: con người lẫn giữa sự vật (Hữu thể), bị thu gọn thành tư duy (Tri thức), rồi được gặp lại như một hiện sinh tự do trước Thiên Chúa (Hiện sinh). Như Jaspers nói, triết lý là đi đường.
+Đây là sổ tay phác hoạ giúp sinh viên ghi nhớ khi đọc cuốn *Triết-học Nhập-môn* của Trần Thái Đỉnh. Theo tác giả, triết học là suy tư về con người như một nhân vị tự do, nên không bao giờ được giới hạn và định nghĩa như một khoa học cụ thể. Bởi lẽ, con người là một hữu thể huyền nhiệm có nhân vị. Hữu thể đó trải qua ba thời kỳ: con người hoà quyện giữa sự vật (Hữu thể), bị thu gọn thành tư duy (Tri thức), rồi được gặp lại như một hiện sinh tự do trước Thiên Chúa (Hiện sinh). Thực vậy, triết lý là đi đường (Jasper). (Nếu các bạn muốn tìm hiểu kỹ hơn xin mời đọc trực tiếp sách của tác giả)
 
 Sổ phác họa đặt cả cuốn sách trên một trang để dễ học và dễ nhớ:
 
