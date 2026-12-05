@@ -2,6 +2,9 @@
 title: "A Study Sketchbook for Rahner’s Hearers of the Word"
 subtitle: "The whole argument on one page: map, the three-by-two spine, six propositions, flashcards and a quiz"
 category: rahner
+banner: /assets/images/graduation-day.jpg
+banner_alt: "Br. Jacinto Gia - An Nguyen, O.Cist., in graduation gown holding flowers and a diploma, between two people in doctoral robes, on graduation day"
+banner_focus: "62%"
 summary: >-
   An interactive study sketchbook for Karl Rahner’s Hearers of the Word: a concept map of
   the whole book, the three-by-two grid of its propositions, a card for every chapter, a
