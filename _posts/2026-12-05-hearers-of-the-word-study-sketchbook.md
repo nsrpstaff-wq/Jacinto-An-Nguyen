@@ -22,7 +22,7 @@ The sketchbook puts the whole argument on one page so it can be learned and reme
 
 - **Map:** how the question about being splits three ways, each yielding a claim about God and a claim about the human being.
 - **Spine:** the three-by-two grid that holds the book together: being is light, God is free, being appears; the human being is spirit, loves, and is historical.
-- **Propositions and chapters:** Rahner’s six propositions to recite, and a sketchnote card for each of the fourteen chapters.
+- **Propositions and chapters:** six propositions to recite, and a sketchnote card for each of the fourteen chapters.
 - **Memory palace, foils and glossary:** the book walked as a house at night, the positions Rahner argues against, and the Latin terms to know.
 - **Flashcards and quiz:** for testing yourself. Flashcard progress is kept only in your own browser.
 
@@ -32,4 +32,4 @@ The sketchbook puts the whole argument on one page so it can be learned and reme
   <iframe src="{{ '/assets/sketchbooks/hearers-of-the-word-sketchnotes.html' | relative_url }}" title="Study sketchbook for Karl Rahner, Hearers of the Word" loading="lazy"></iframe>
 </div>
 
-All summaries, cards and quiz items are my own paraphrase. Page numbers refer to the printed pages of the 1969 Herder and Herder edition, which follows J. B. Metz’s 1963 revision of Rahner’s 1941 lectures.
+All summaries, cards and quiz items are my own paraphrase. Page numbers refer to the printed pages of the 1969 Herder and Herder edition, which follows J. B. Metz’s 1963 revision of Rahner’s lectures, first published in 1941.
