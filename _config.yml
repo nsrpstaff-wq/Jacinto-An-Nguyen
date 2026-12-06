@@ -20,7 +20,7 @@ author:
   email: ""                       # optional; leave empty to hide
 
 # Your channels: shown as icons in the footer of every page.
-# To remove one, delete its three lines. "icon" must be facebook, youtube or instagram.
+# To remove one, delete its three lines. "icon" must be facebook, youtube, instagram or linkedin.
 channels:
   - name: Facebook
     icon: facebook
@@ -31,6 +31,9 @@ channels:
   - name: Instagram
     icon: instagram
     url: https://www.instagram.com/an.nguyen503/
+  - name: LinkedIn
+    icon: linkedin
+    url: https://www.linkedin.com/in/an-nguyen-815012136/
 
 # Gold "Support" button in the header of every page (opens PayPal in a new tab).
 # Leave url empty ("") to hide the button.
