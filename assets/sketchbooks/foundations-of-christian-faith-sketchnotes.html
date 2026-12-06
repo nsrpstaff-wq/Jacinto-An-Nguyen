@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foundations of Christian Faith Sketchbook | Gia Ân</title>
+<meta name="description" content="Study sketchnotes for Karl Rahner, Foundations of Christian Faith: concept map, nine-step spine, ten theses, chapter sketchnotes, memory palace, foils, flashcards, quiz and glossary.">
+<link rel="icon" type="image/png" href="../images/favicon-64.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a dot-grid field notebook. Hand-lettered heads + doodles carry the sketchnote voice; body stays plain and readable for study. */
+:root{
+  --paper:#f5f7fa; --card:#ffffff; --ink:#1b2234; --muted:#5a6377; --rule:#d5dbe5;
+  --blue:#2b55c9; --hl:#ffe45c; --hl-soft:#fff3b0; --good:#1f7a4d; --bad:#b3261e;
+  --dot:#c9d1de;
+  --f-hand:"Kalam","Comic Neue","Segoe Print","Bradley Hand",cursive;
+  --f-body:"Atkinson Hyperlegible",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#13161c; --card:#1b1f28; --ink:#e7eaf1; --muted:#9ba4b6; --rule:#2c3340;
+  --blue:#86a6ff; --hl:#8a7400; --hl-soft:#3a3410; --good:#5fd39a; --bad:#ff8a80; --dot:#262c37; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#13161c; --card:#1b1f28; --ink:#e7eaf1; --muted:#9ba4b6; --rule:#2c3340;
+  --blue:#86a6ff; --hl:#8a7400; --hl-soft:#3a3410; --good:#5fd39a; --bad:#ff8a80; --dot:#262c37; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6;
+  background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-hand);font-weight:700;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.8rem,3.6vw,2.4rem)}
+h3{font-size:1.45rem}
+p{margin:0}
+a{color:var(--blue)}
+.hl{background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 92%,transparent 92%);padding:0 .1em}
+.mono{font-family:var(--f-mono);font-size:.82em;color:var(--muted)}
+.lat{font-style:italic}
+.muted{color:var(--muted)}
+svg.doodle{color:var(--ink);overflow:visible}
+svg.doodle .acc{stroke:var(--blue)}
+svg.doodle .fillhl{fill:var(--hl)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+
+/* sticky nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1.5px solid var(--rule)}
+nav.top .wrap{display:flex;gap:4px 18px;align-items:center;flex-wrap:wrap;padding-block:8px}
+nav.top b{font-family:var(--f-hand);font-size:1.15rem;margin-right:auto}
+nav.top a{font-size:.9rem;text-decoration:none;color:var(--muted);padding:2px 0}
+nav.top a:hover{color:var(--ink);text-decoration:underline wavy var(--blue)}
+
+/* hero */
+header.hero{padding-block:44px 18px}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.5vw,4.4rem)}
+.hero .kicker{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.hero .lede{font-size:1.15rem;max-width:58ch;margin-top:16px}
+.hero blockquote{margin:18px 0 0;font-family:var(--f-hand);font-size:1.5rem;line-height:1.3;color:var(--blue)}
+.hero blockquote small{display:block;font-family:var(--f-mono);font-size:.75rem;color:var(--muted);margin-top:4px}
+.howto{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:1px 10px;font-size:.82rem;background:var(--card)}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr}}
+
+section{padding-block:40px 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head .mono{font-size:.8rem}
+.sec-intro{max-width:68ch;color:var(--muted);margin-bottom:20px}
+
+/* map */
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mapbox{background:var(--card);border:2px solid var(--ink);border-radius:14px 18px 12px 16px;padding:10px}
+svg.map{display:block;min-width:900px;width:100%;height:auto}
+svg.map text{fill:var(--ink);font-family:var(--f-hand)}
+svg.map .t-sm{font-size:15px}
+svg.map .t-md{font-size:19px}
+svg.map .t-lg{font-size:25px;font-weight:700}
+svg.map .t-mono{font-family:var(--f-mono);font-size:11.5px;fill:var(--muted)}
+svg.map .box{fill:var(--card);stroke:var(--ink);stroke-width:2}
+svg.map .boxhl{fill:var(--hl-soft);stroke:var(--ink);stroke-width:2}
+svg.map .arrow{stroke:var(--blue);stroke-width:2.4;fill:none}
+svg.map .arrowhead{fill:var(--blue)}
+svg.map .ink{stroke:var(--ink);stroke-width:2;fill:none}
+
+/* spine table */
+.spine{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:2px solid var(--ink);border-radius:12px;overflow:hidden;min-width:760px}
+.spine th,.spine td{padding:12px 14px;vertical-align:top;border-bottom:1.5px solid var(--rule);text-align:left}
+.spine tr:last-child td{border-bottom:0}
+.spine th{font-family:var(--f-hand);font-size:1.15rem;background:var(--hl-soft)}
+.spine td:first-child{font-family:var(--f-hand);font-size:1.15rem;width:20%}
+.spine .tag{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);display:block;margin-top:4px}
+.mnemo{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.note{background:var(--card);border:2px dashed var(--ink);border-radius:12px;padding:14px 16px}
+.note h3{font-size:1.25rem;margin-bottom:6px}
+.big-mnemo{font-family:var(--f-hand);font-size:1.5rem;line-height:1.35}
+.big-mnemo b{color:var(--blue)}
+
+/* propositions cloze */
+.props{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.prop{background:var(--card);border:2px solid var(--ink);border-radius:10px 14px 10px 12px;padding:14px 16px;min-width:0}
+.prop .who{font-family:var(--f-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.prop p{margin-top:6px;font-size:1.05rem}
+button.blank{font:inherit;color:transparent;background:var(--hl-soft);border:0;border-bottom:2px solid var(--ink);border-radius:3px;padding:0 4px;cursor:pointer;min-width:5ch}
+button.blank.shown{color:var(--ink);background:var(--hl);cursor:default}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.btn{font:inherit;font-size:.9rem;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 12px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--hl)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+/* chapter cards */
+.part{margin-top:26px}
+.part-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:14px}
+.part-head h3{font-size:1.55rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.ch{background:var(--card);border:2px solid var(--ink);border-radius:12px 16px 11px 15px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.ch-top{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.ch-top svg{width:96px;height:72px}
+.ch .num{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.ch h4{font-family:var(--f-hand);font-size:1.35rem;line-height:1.15;margin:0}
+.ch .one{font-weight:700}
+.ch ul{margin:0;padding-left:1.1em}
+.ch li{margin:2px 0}
+.ch .terms{display:flex;flex-wrap:wrap;gap:6px}
+.ch .terms span{font-size:.78rem;border:1.5px solid var(--muted);border-radius:999px;padding:0 8px;color:var(--muted)}
+.ch .hook{border-top:1.5px dashed var(--rule);padding-top:8px;font-family:var(--f-hand);font-size:1.12rem;color:var(--blue)}
+
+/* palace */
+.palace{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;counter-reset:room}
+.room{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:12px 14px;position:relative}
+.room .where{font-family:var(--f-hand);font-size:1.25rem}
+.room .ch-ref{font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+.room p{font-size:.95rem;margin-top:4px}
+
+/* flashcards */
+.fc-wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.fc-wrap{grid-template-columns:1fr}}
+.flip{perspective:1200px;cursor:pointer;min-height:270px}
+.flip-in{position:relative;width:100%;min-height:270px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px;box-shadow:4px 4px 0 var(--ink);overflow:auto}
+.face.back{transform:rotateY(180deg)}
+.face .term{font-family:var(--f-hand);font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.15}
+.face .meta{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.face .def{font-size:1.02rem}
+@media (prefers-reduced-motion:reduce){.flip-in{transition:none}}
+.fc-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.fc-side .note{border-style:solid}
+.progress{height:10px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--card);margin-top:8px}
+.progress i{display:block;height:100%;background:var(--hl);width:0;transition:width .3s}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+
+/* quiz */
+.quiz{display:grid;gap:14px}
+.q{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:14px 16px}
+.q .qn{font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.q .qt{font-weight:700;margin:2px 0 8px}
+.q .opts{display:grid;gap:6px}
+.q button.opt{font:inherit;text-align:left;background:transparent;color:var(--ink);border:1.5px solid var(--rule);border-radius:8px;padding:7px 10px;cursor:pointer}
+.q button.opt:hover:not(:disabled){border-color:var(--ink)}
+.q button.opt.right{border-color:var(--good);box-shadow:inset 4px 0 0 var(--good)}
+.q button.opt.wrong{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.q button.opt:disabled{cursor:default}
+.q .why{margin-top:8px;font-size:.95rem;border-left:3px solid var(--blue);padding-left:10px}
+.score{font-family:var(--f-hand);font-size:1.4rem}
+details.recall{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:10px 16px}
+details.recall+details.recall{margin-top:10px}
+details.recall summary{cursor:pointer;font-weight:700}
+details.recall div{margin-top:8px;color:var(--ink)}
+
+/* foils */
+.foils{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.foil{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:14px 16px}
+.foil .vs{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.foil h4{font-family:var(--f-hand);font-size:1.3rem;margin:2px 0 6px}
+.foil p+p{margin-top:6px}
+
+/* glossary */
+.gloss{columns:2 340px;column-gap:28px}
+.gloss dl{margin:0}
+.gloss div{break-inside:avoid;padding:8px 0;border-bottom:1.5px dashed var(--rule)}
+.gloss dt{font-weight:700}
+.gloss dd{margin:2px 0 0;color:var(--ink)}
+.gloss dd .mono{margin-left:4px}
+
+footer{padding-block:40px 60px;color:var(--muted);font-size:.9rem}
+.edition{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.edition svg{width:80px;height:80px}
+</style>
+<!-- GoatCounter: count this page only when opened on its own, not when embedded in a post (the post is already counted) -->
+<script>
+  if (window.top === window.self) {
+    var gc = document.createElement('script');
+    gc.async = true; gc.src = 'https://gc.zgo.at/count.js';
+    gc.setAttribute('data-goatcounter', 'https://jacintogiaannguyen.goatcounter.com/count');
+    document.head.appendChild(gc);
+  }
+</script>
+</head>
+<body>
+
+<!-- shared hand-drawn wobble filter -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--blue)"/>
+    </marker>
+  </defs>
+</svg>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <a href="../../2026/08/foundations-of-christian-faith-sketchnotes/" target="_top" style="color:var(--blue);font-weight:700">← Back to the site</a>
+    <b>Foundations</b>
+    <a href="#map">Map</a><a href="#spine">Spine</a><a href="#props">Theses</a><a href="#chapters">Chapters</a><a href="#palace">Memory palace</a><a href="#foils">Foils</a><a href="#cards">Flashcards</a><a href="#quiz">Quiz</a><a href="#terms">Terms</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">Karl Rahner · Grundkurs des Glaubens · 1976 · tr. William V. Dych 1978</div>
+      <h1>Foundations of Christian <span class="hl">Faith</span></h1>
+      <p class="lede">What is a Christian, and can one be a Christian today with intellectual honesty (p. 2)? Rahner answers on a first level of reflection, before all the specialist sciences. Every person already lives toward an incomprehensible mystery. Christianity says that this mystery, God, does not stay distant. He gives himself to everyone, and in Jesus Christ that gift has become irrevocable in history.</p>
+      <blockquote>“…the event of a free, unmerited and forgiving, and absolute self-communication of God.”<small>p. 116 · what a human being is</small></blockquote>
+      <div class="howto">
+        <span class="chip">1 · Walk the map</span><span class="chip">2 · Say the nine-word sentence</span><span class="chip">3 · Recite the ten theses</span><span class="chip">4 · Drill cards and quiz</span>
+      </div>
+    </div>
+    <svg class="doodle" viewBox="0 0 320 250" role="img" aria-label="Sketch: a person stands on a small floating island in a wide sea. Waves rise to meet the shore, and a sun sits low on the open horizon.">
+      <g filter="url(#rough)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 92 H314" class="acc" stroke-dasharray="7 8"/>
+        <path d="M96 166 C110 140 138 132 160 134 C186 134 208 144 222 166"/>
+        <path d="M84 168 C112 160 138 174 160 168 S212 162 236 168"/>
+        <path d="M108 178 C128 206 190 208 212 178" stroke-dasharray="4 6"/>
+        <circle cx="150" cy="84" r="11"/>
+        <path d="M150 95 v26 M150 103 l-14 10 M150 103 l18 -8 M150 121 l-9 14 M150 121 l9 13"/>
+        <path d="M194 142 v-22 M194 120 c-12 -2 -14 8 -14 8 M194 120 c12 -2 14 8 14 8 M194 120 c0 -10 8 -12 8 -12"/>
+        <path d="M6 194 c18 -10 30 10 48 0 s30 10 48 0 M218 196 c18 -10 30 10 48 0 s30 10 48 0" class="acc"/>
+        <path d="M20 220 c18 -10 30 10 48 0 s30 10 48 0 s30 10 48 0 s30 10 48 0 s30 10 48 0 s24 8 40 0" class="acc"/>
+        <path d="M60 178 C70 172 76 170 84 166" class="acc" marker-end="url(#ah)"/>
+        <path d="M262 178 C252 172 246 170 238 166" class="acc" marker-end="url(#ah)"/>
+        <path d="M236 92 a28 28 0 0 1 56 0 M264 54 v-12 M236 64 l-8 -8 M292 64 l8 -8"/>
+      </g>
+      <circle cx="264" cy="80" r="7" class="fillhl" stroke="currentColor" stroke-width="2"/>
+      <text x="10" y="80" font-family="Kalam, cursive" font-size="16" fill="currentColor">the open horizon</text>
+      <text x="98" y="246" font-family="Kalam, cursive" font-size="16" fill="currentColor">the sea carries the island</text>
+    </svg>
+  </div>
+</header>
+
+<!-- MAP -->
+<section id="map">
+  <div class="wrap">
+    <div class="sec-head"><h2>The book on one page</h2><span class="mono">follow the arrows</span></div>
+    <p class="sec-intro">Chapters I–III describe the one who is addressed. Chapter IV states what Christianity says to them. Chapter V asks how that can happen in a history, and Chapter VI where it became irrevocable. Chapters VII–IX follow it into community, daily life and the end.</p>
+    <div class="mapbox scroll-x" tabindex="0" role="region" aria-label="Concept map, scrolls sideways">
+      <svg class="map" viewBox="0 0 1000 862" role="img" aria-label="Concept map. The guiding question leads to the person as hearer, before absolute mystery, and threatened by guilt. These meet in chapter four: God's free, forgiving self-communication. It has an inward side and a historical side, which meet in Jesus Christ, the absolute saviour. From him come the church, Christian life and eschatology, and the three short creeds.">
+        <g filter="url(#rough)">
+          <rect class="box" x="20" y="12" width="960" height="66" rx="12"/>
+          <rect class="box" x="20" y="112" width="300" height="122" rx="12"/>
+          <rect class="box" x="350" y="112" width="300" height="122" rx="12"/>
+          <rect class="box" x="680" y="112" width="300" height="122" rx="12"/>
+          <rect class="boxhl" x="130" y="268" width="740" height="90" rx="14"/>
+          <rect class="box" x="20" y="396" width="440" height="102" rx="12"/>
+          <rect class="box" x="540" y="396" width="440" height="102" rx="12"/>
+          <rect class="boxhl" x="130" y="534" width="740" height="108" rx="14"/>
+          <rect class="box" x="20" y="678" width="300" height="104" rx="12"/>
+          <rect class="box" x="350" y="678" width="300" height="104" rx="12"/>
+          <rect class="box" x="680" y="678" width="300" height="104" rx="12"/>
+          <rect class="box" x="130" y="808" width="740" height="46" rx="12"/>
+          <path class="arrow" d="M170 80 V108" marker-end="url(#ah)"/>
+          <path class="arrow" d="M322 172 H346" marker-end="url(#ah)"/>
+          <path class="arrow" d="M652 172 H676" marker-end="url(#ah)"/>
+          <path class="arrow" d="M830 236 C830 254 790 258 770 264" marker-end="url(#ah)"/>
+          <path class="arrow" d="M300 360 C290 374 260 380 250 392" marker-end="url(#ah)"/>
+          <path class="arrow" d="M700 360 C710 374 740 380 750 392" marker-end="url(#ah)"/>
+          <path class="arrow" d="M466 447 H534" marker-end="url(#ah)" marker-start="url(#ah)"/>
+          <path class="arrow" d="M250 500 C260 514 290 520 300 530" marker-end="url(#ah)"/>
+          <path class="arrow" d="M750 500 C740 514 710 520 700 530" marker-end="url(#ah)"/>
+          <path class="arrow" d="M220 644 C210 656 180 664 172 674" marker-end="url(#ah)"/>
+          <path class="arrow" d="M322 730 H346" marker-end="url(#ah)"/>
+          <path class="arrow" d="M652 730 H676" marker-end="url(#ah)"/>
+          <path class="arrow" d="M800 784 V804" marker-end="url(#ah)"/>
+        </g>
+        <text class="t-mono" x="38" y="34">INTRODUCTION · pp. 1–23</text>
+        <text class="t-md" x="38" y="62">What is a Christian, and can one be one today with intellectual honesty?</text>
+
+        <text class="t-mono" x="34" y="134">CH I · pp. 24–43</text>
+        <text class="t-lg" x="34" y="164">HEARER</text>
+        <text class="t-sm" x="34" y="190">A free person who asks without</text>
+        <text class="t-sm" x="34" y="211">limit and is asked about the whole.</text>
+
+        <text class="t-mono" x="364" y="134">CH II · pp. 44–89</text>
+        <text class="t-lg" x="364" y="164">MYSTERY</text>
+        <text class="t-sm" x="364" y="190">The term of that asking is holy</text>
+        <text class="t-sm" x="364" y="211">mystery, never one thing among others.</text>
+
+        <text class="t-mono" x="694" y="134">CH III · pp. 90–115</text>
+        <text class="t-lg" x="694" y="164">GUILT</text>
+        <text class="t-sm" x="694" y="190">Freedom can say no to God, and acts</text>
+        <text class="t-sm" x="694" y="211">in a world marked by others' guilt.</text>
+
+        <text class="t-mono" x="500" y="290" text-anchor="middle">CH IV · pp. 116–137 · THE CENTRE</text>
+        <text class="t-lg" x="500" y="320" text-anchor="middle">SELF-COMMUNICATION: the giver is the gift</text>
+        <text class="t-sm" x="500" y="344" text-anchor="middle">offered to every person, as an offer that freedom accepts or refuses</text>
+
+        <text class="t-mono" x="34" y="418">CH V · TRANSCENDENTAL SIDE</text>
+        <text class="t-md" x="34" y="446">In the depths of every existence</text>
+        <text class="t-sm" x="34" y="472">grace, the Holy Spirit; revelation as offered</text>
+        <text class="t-sm" x="34" y="490">everywhere, often unnoticed</text>
+        <text class="t-mono" x="554" y="418">CH V · CATEGORICAL SIDE · pp. 138–175</text>
+        <text class="t-md" x="554" y="446">In HISTORY, in word and deed</text>
+        <text class="t-sm" x="554" y="472">religions, Israel, the prophets: the inner</text>
+        <text class="t-sm" x="554" y="490">offer becoming explicit</text>
+
+        <text class="t-mono" x="500" y="556" text-anchor="middle">CH VI · pp. 176–321 · ALMOST A THIRD OF THE BOOK</text>
+        <text class="t-lg" x="500" y="588" text-anchor="middle">JESUS CHRIST: the absolute saviour</text>
+        <text class="t-sm" x="500" y="612" text-anchor="middle">God's offer and its human acceptance in one person;</text>
+        <text class="t-sm" x="500" y="631" text-anchor="middle">through death and resurrection, irreversible</text>
+
+        <text class="t-mono" x="34" y="700">CH VII · pp. 322–401</text>
+        <text class="t-lg" x="34" y="728">CHURCH</text>
+        <text class="t-sm" x="34" y="752">Christ's continuing presence in a</text>
+        <text class="t-sm" x="34" y="771">community that professes him.</text>
+        <text class="t-mono" x="364" y="700">CH VIII · pp. 402–430</text>
+        <text class="t-lg" x="364" y="728">LIFE</text>
+        <text class="t-sm" x="364" y="752">Accept all of existence; at its</text>
+        <text class="t-sm" x="364" y="771">decisive moments, sacraments.</text>
+        <text class="t-mono" x="694" y="700">CH IX · pp. 431–447</text>
+        <text class="t-lg" x="694" y="728">ESCHATOLOGY</text>
+        <text class="t-sm" x="694" y="752">What grace already is now, seen</text>
+        <text class="t-sm" x="694" y="771">as final and definitive.</text>
+        <text class="t-md" x="500" y="838" text-anchor="middle">EPILOGUE · pp. 448–460 · all of it again in three short creeds</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- SPINE -->
+<section id="spine">
+  <div class="wrap">
+    <div class="sec-head"><h2>The spine: one gift, two sides, nine steps</h2><span class="mono">within · in history</span></div>
+    <p class="sec-intro">Rahner names the one content of faith on p. 12: God gives himself in the depths of existence (grace) and in history (Jesus Christ). Each chapter can be read by asking for both sides. The table is a study arrangement made for this page. The claims and page numbers are from the book.</p>
+    <div class="scroll-x" tabindex="0" role="region" aria-label="Spine table, scrolls sideways">
+      <table class="spine">
+        <thead><tr><th>Chapter</th><th>Claim</th><th>Within (transcendental)</th><th>In history (categorical)</th></tr></thead>
+        <tbody>
+          <tr><td><b>H</b>earer<span class="tag">I · pp. 24–43</span></td><td>The message presupposes a hearer and also calls that hearer into being.</td><td>Unlimited openness to being; freedom to decide about oneself.<span class="tag">pp. 31–39</span></td><td>A person is always dependent, placed in a world, body and time.<span class="tag">pp. 40–43</span></td></tr>
+          <tr><td><b>M</b>ystery<span class="tag">II · pp. 44–89</span></td><td>God is the holy mystery toward which we always already move.</td><td>Unthematic experience of God in every act of knowing and freedom.<span class="tag">pp. 51–66</span></td><td>The word <i>God</i>, the proofs, and concrete religion make it explicit.<span class="tag">pp. 44–51, 68–71, 81–89</span></td></tr>
+          <tr><td><b>G</b>uilt<span class="tag">III · pp. 90–115</span></td><td>Freedom can close itself to God, and this threat stays with us.</td><td>A yes or no to God is at stake in free acts, mostly unthematically.<span class="tag">pp. 97–102</span></td><td>Original sin: our situation is co-determined by the guilt of others.<span class="tag">pp. 106–115</span></td></tr>
+          <tr><td><b>S</b>elf-communication<span class="tag">IV · pp. 116–137</span></td><td>God gives not something but himself.</td><td>The supernatural existential: the offer is in every person, and is still grace.<span class="tag">pp. 126–133</span></td><td>God comes as Spirit in the heart and as Son in history: the Trinity of salvation is the immanent Trinity.<span class="tag">pp. 133–137</span></td></tr>
+          <tr><td><b>H</b>istory<span class="tag">V · pp. 138–175</span></td><td>Salvation history is coextensive with world history.</td><td>Universal, transcendental revelation.<span class="tag">pp. 142–153</span></td><td>Special, categorical revelation, where the self-interpretation succeeds.<span class="tag">pp. 153–161</span></td></tr>
+          <tr><td><b>C</b>hrist<span class="tag">VI · pp. 176–321</span></td><td>In Jesus the offer is made and accepted irrevocably.</td><td>Transcendental Christology: our hope already searches for an absolute saviour.<span class="tag">pp. 206–212, 295–298</span></td><td>Jesus of Nazareth, his claim, death and resurrection.<span class="tag">pp. 228–285</span></td></tr>
+          <tr><td><b>C</b>hurch<span class="tag">VII · pp. 322–401</span></td><td>Christianity is essentially ecclesial, though the church is not its core truth.</td><td>The Spirit, faith, and the lonely decision of conscience.<span class="tag">pp. 324, 346</span></td><td>A public, historical community with scripture and office.<span class="tag">pp. 329–335, 369–388</span></td></tr>
+          <tr><td><b>L</b>ife<span class="tag">VIII · pp. 402–430</span></td><td>To be a Christian is to accept human existence without reservation.</td><td>The existentiell act of faith, hope and love (<span class="lat">opus operantis</span>).<span class="tag">pp. 402–411, 429</span></td><td>The sacraments (<span class="lat">opus operatum</span>) of the church as basic sacrament.<span class="tag">pp. 411–430</span></td></tr>
+          <tr><td><b>E</b>schatology<span class="tag">IX · pp. 431–447</span></td><td>Statements about the last things transpose present grace into its fulfilment.</td><td>Eternity comes to be in time, in acts of freedom.<span class="tag">pp. 436–441</span></td><td>The whole person, humankind and the world are fulfilled, not a bare soul.<span class="tag">pp. 434–436, 444–447</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mnemo">
+      <div class="note">
+        <h3>Nine chapters, nine words</h3>
+        <p class="big-mnemo"><b>H</b>ungry <b>M</b>inds <b>G</b>o <b>S</b>eeking. <b>H</b>e <b>C</b>omes, <b>C</b>alling: <b>L</b>ive <b>E</b>ternally.</p>
+        <p class="muted" style="margin-top:6px">Hearer, Mystery, Guilt, Self-communication. History, Christ, Church, Life, Eschatology. The full stop falls after Chapter IV, the centre.</p>
+      </div>
+      <div class="note">
+        <h3>The four words of page 116</h3>
+        <p><b>Free:</b> God does not have to.<br><b>Unmerited:</b> it is grace even though everyone is offered it.<br><b>Forgiving:</b> it comes to those Chapter III described.<br><b>Absolute:</b> the gift is God himself.</p>
+      </div>
+      <div class="note">
+        <h3>The definition to use in an exam</h3>
+        <p>Christianity professes that the <span class="hl">incomprehensible mystery</span> every person lives toward, called God, gives <span class="hl">himself</span> to all in forgiving love, and that this self-gift has become historically <span class="hl">irreversible</span> in Jesus Christ (a paraphrase of pp. 116, 126–127 and 454).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THESES CLOZE -->
+<section id="props">
+  <div class="wrap">
+    <div class="sec-head"><h2>Recite the ten theses</h2><span class="mono">tap a yellow blank to reveal it</span></div>
+    <p class="sec-intro">These paraphrase claims Rahner makes outright, worded for memorizing and given in book order. Say each one aloud before you reveal the blanks, then check the printed page.</p>
+    <div class="tools">
+      <button class="btn" id="hideAll" type="button">Hide all blanks</button>
+      <button class="btn primary" id="showAll" type="button">Reveal all</button>
+    </div>
+    <div class="props" id="propGrid"></div>
+  </div>
+</section>
+
+<!-- CHAPTERS -->
+<section id="chapters">
+  <div class="wrap">
+    <div class="sec-head"><h2>Chapter sketchnotes</h2><span class="mono" id="unitCount"></span></div>
+    <p class="sec-intro">The long chapters are split along Rahner's own section numbers, so Chapter VI has six cards. Each card has a doodle, the claim in one line, the steps of the argument, the terms to know, and a recall hook. The five group headings are this page's, not Rahner's.</p>
+    <div id="chapterParts"></div>
+  </div>
+</section>
+
+<!-- PALACE -->
+<section id="palace">
+  <div class="wrap">
+    <div class="sec-head"><h2>Memory palace: a day in a harbour town</h2><span class="mono">one stop per card, in order</span></div>
+    <p class="sec-intro">Step off the morning ferry and walk through town to the lighthouse at night. Rahner compares our knowledge to a small island carried by an untravelled sea (p. 22), so the sea stays in view all day. Walk it twice tonight and once tomorrow.</p>
+    <div class="palace" id="palaceGrid"></div>
+  </div>
+</section>
+
+<!-- FOILS -->
+<section id="foils">
+  <div class="wrap">
+    <div class="sec-head"><h2>Opponents and foils</h2><span class="mono">know what Rahner is answering</span></div>
+    <p class="sec-intro">Rahner names few opponents in this book. He mostly argues with positions, including habits of thought found among Christians. The labels below are positions he describes on the pages given.</p>
+    <div class="foils" id="foilGrid"></div>
+  </div>
+</section>
+
+<!-- FLASHCARDS -->
+<section id="cards">
+  <div class="wrap">
+    <div class="sec-head"><h2>Flashcards</h2><span class="mono">click or press Space to flip · ← → to move</span></div>
+    <div class="filters" id="fcFilters" role="group" aria-label="Filter cards by part"></div>
+    <div class="fc-wrap">
+      <div>
+        <div class="flip" id="flip" tabindex="0" role="button" aria-label="Flashcard. Activate to flip.">
+          <div class="flip-in">
+            <div class="face front"><div class="meta" id="fcMetaF"></div><div class="term" id="fcTerm"></div><div class="muted">Say the meaning out loud, then flip.</div></div>
+            <div class="face back"><div class="meta" id="fcMetaB"></div><div class="def" id="fcDef"></div></div>
+          </div>
+        </div>
+        <div class="fc-controls">
+          <button class="btn" id="fcPrev" type="button">← Prev</button>
+          <button class="btn" id="fcAgain" type="button">Again</button>
+          <button class="btn primary" id="fcGot" type="button">Got it ✓</button>
+          <button class="btn" id="fcNext" type="button">Next →</button>
+          <button class="btn" id="fcShuffle" type="button">Shuffle</button>
+          <span class="mono" id="fcPos"></span>
+        </div>
+      </div>
+      <div class="fc-side">
+        <div class="note">
+          <h3>Your deck</h3>
+          <p><span id="fcKnown">0</span> of <span id="fcTotal">0</span> marked “got it”</p>
+          <div class="progress" aria-hidden="true"><i id="fcBar"></i></div>
+          <p class="muted" style="margin-top:10px;font-size:.9rem">“Again” sends a card to the back of the pile. Cards you mark “got it” are skipped in “missing only” mode. Progress is saved in this browser only.</p>
+          <div class="tools" style="margin-top:10px">
+            <button class="btn" id="fcOnlyNew" type="button" aria-pressed="false">Only cards I'm missing</button>
+            <button class="btn" id="fcReset" type="button">Reset progress</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="wrap">
+    <div class="sec-head"><h2>Self-quiz</h2><span class="score" id="score">0 / 0</span></div>
+    <p class="sec-intro">Pick an answer and the explanation appears. Then try the open-recall prompts: write your answer before you open the model.</p>
+    <div class="tools"><button class="btn" id="qShuffle" type="button">Shuffle &amp; restart</button></div>
+    <div class="quiz" id="quizList"></div>
+    <h3 style="margin:28px 0 10px">Open recall: explain it in your own words</h3>
+    <div id="recallList"></div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="terms">
+  <div class="wrap">
+    <div class="sec-head"><h2>Terms, German, Greek and Latin</h2><span class="mono">how this book uses them</span></div>
+    <div class="gloss"><dl id="glossList"></dl></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="note edition">
+      <svg class="doodle" viewBox="0 0 80 80" aria-hidden="true"><g filter="url(#rough)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M14 14 h44 a8 8 0 0 1 8 8 v46 h-46 a6 6 0 0 1 -6 -6z"/><path d="M14 62 a6 6 0 0 1 6 -6 h46"/><path d="M26 26 h26 M26 35 h20" class="acc"/></g></svg>
+      <div>
+        <h3 style="font-size:1.3rem">Which edition are you reading?</h3>
+        <p>This page follows <b>William V. Dych's English translation</b> (copyright 1978; Crossroad, New York, 1987 printing) of <i>Grundkurs des Glaubens: Einführung in den Begriff des Christentums</i> (Herder, Freiburg, 1976). Other printings may differ in pagination.</p>
+        <p style="margin-top:8px"><b>What kind of book it is.</b> Rahner's preface says it grew out of lecture courses in Munich and Münster, reuses some earlier texts, keeps scripture references and footnotes to a minimum on purpose, and is not a final summary of his theology. A note on p. 139 says Chapter V overlaps with A. Darlap's work in <i>Mysterium Salutis</i>.</p>
+        <p style="margin-top:8px"><b>Translation traps.</b> Dych keeps two words apart (translator's note, p. 16). <i>Existential</i> is a structure that belongs to human existence before any free choice. <i>Existentiell</i> is the free, personal living-out of it. <i>Evangelical</i> here means the Lutheran church in Germany (translator's note, p. 346), not the English-language evangelical movement. The translation says <i>man</i> for the human being; this page usually says <i>person</i> or <i>human being</i>.</p>
+        <p class="mono" style="margin-top:8px">Built from a full reading of the PDF, whose scanned text has some recognition errors. Page numbers are printed pages (PDF page minus 12). Everything except the quotation at the top is paraphrase, so check the wording in the book before you quote it.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* doodles, viewBox 0 0 120 90 */
+const K=(x,y,t,s=12)=>`<text x="${x}" y="${y}" font-family="Kalam, cursive" font-size="${s}" fill="currentColor" stroke="none">${t}</text>`;
+const P=(x,y)=>`<circle cx="${x}" cy="${y}" r="5"/><path d="M${x} ${y+5} v14 M${x} ${y+9} l-7 5 M${x} ${y+9} l7 5 M${x} ${y+19} l-6 11 M${x} ${y+19} l6 11"/>`;
+const D={
+circle:`<circle cx="60" cy="16" r="10"/><circle cx="24" cy="70" r="10"/><circle cx="96" cy="70" r="10"/><path d="M50 22 C32 32 24 44 23 56" class="acc" marker-end="url(#ah)"/><path d="M37 76 C52 84 68 84 83 76" class="acc" marker-end="url(#ah)"/><path d="M97 57 C96 44 88 32 72 22" class="acc" marker-end="url(#ah)"/>${K(56,21,"?",15)}`,
+ear:`<path d="M44 74 c-8 8 -20 2 -18 -10 c0 -8 -8 -14 -8 -28 c0 -32 48 -32 46 0 c-1 18 -16 18 -20 38z"/><path d="M30 38 c0 -18 24 -18 23 0 c-1 10 -12 8 -12 18"/><path d="M76 28 c8 10 8 22 0 32 M88 20 c14 16 14 32 0 48 M100 12 c20 22 20 42 0 64" class="acc"/>`,
+blank:`<path d="M6 60 H114" class="acc" stroke-dasharray="6 7"/><path d="M34 60 a26 26 0 0 1 52 0"/><path d="M22 72 c10 -6 18 6 28 0 s18 6 28 0 s16 4 22 0 M36 82 c10 -6 18 6 28 0 s14 4 20 0"/><path d="M60 26 v-14 M36 34 l-10 -10 M84 34 l10 -10" class="acc"/>`,
+tree:`<path d="M6 58 H114"/><path d="M60 58 V28"/><path d="M60 28 c-26 4 -30 -20 -10 -20 c6 -10 24 -8 24 2 c18 4 10 22 -14 18z"/><path d="M60 58 c-4 12 -20 12 -26 26 M60 58 c0 14 2 16 0 28 M60 58 c4 12 20 12 26 26" class="acc"/><path d="M100 50 V20" class="acc" marker-end="url(#ah)"/><path d="M100 66 V84" class="acc" marker-end="url(#ah)"/>`,
+banana:`<path d="M20 26 c4 40 44 58 74 36 c4 -4 2 -8 -4 -7 c-26 6 -48 -6 -58 -32 c-2 -5 -12 -4 -12 3z"/><path d="M20 26 l-4 -10 h10 l4 7"/><path d="M78 60 L92 30" class="acc"/><path d="M84 8 h26 v22 h-26 l-6 -11z" class="acc"/>${K(91,24,"$",15)}`,
+gift:`<path d="M24 42 h72 v40 h-72z M18 30 h84 v12 h-84z"/><path d="M60 30 v52"/><path d="M60 30 c-24 0 -24 -20 -8 -18 c6 1 8 10 8 18 c0 -8 2 -17 8 -18 c16 -2 16 18 -8 18"/><path d="M60 8 v-6 M34 12 l-6 -6 M86 12 l6 -6 M14 56 h-8 M106 56 h8" class="acc"/>`,
+river:`<path d="M4 12 C30 14 34 40 56 44 M4 44 C26 44 36 46 56 46 M4 78 C30 76 36 52 56 48" class="acc"/><path d="M30 4 C34 20 40 36 56 44 M28 88 C34 74 44 58 56 49" class="acc"/><circle cx="62" cy="46" r="6" class="fillhl"/><path d="M70 40 C86 34 100 38 116 32 M70 52 C86 58 100 54 116 60"/>`,
+spiral:`<path d="M6 82 h24 v-16 h24 v-18 h24 v-20 h34"/><circle cx="18" cy="74" r="3"/><path d="M42 64 v-12 M42 56 c-8 0 -8 -6 -8 -6 M42 54 c8 0 8 -6 8 -6"/><path d="M60 42 c0 -8 14 -8 14 0 v4 M60 42 v4 M74 36 l4 -3"/><circle cx="94" cy="8" r="4"/><path d="M94 12 v8 M88 15 h12 M94 20 l-4 7 M94 20 l4 7"/><path d="M14 56 C30 40 50 26 76 12" class="acc" marker-end="url(#ah)"/>`,
+speech:`<path d="M12 8 h74 a10 10 0 0 1 10 10 v40 a10 10 0 0 1 -10 10 h-46 l-18 16 v-16 h-10 a8 8 0 0 1 -8 -8 v-44 a8 8 0 0 1 8 -8z" class="acc"/>${P(50,22)}`,
+steps:`<path d="M8 80 C30 60 60 66 78 44 S104 18 114 10" stroke-dasharray="5 6" class="acc"/><ellipse cx="26" cy="72" rx="7" ry="4" transform="rotate(-30 26 72)"/><ellipse cx="44" cy="56" rx="7" ry="4" transform="rotate(-20 44 56)"/><ellipse cx="66" cy="58" rx="7" ry="4" transform="rotate(-40 66 58)"/><ellipse cx="78" cy="36" rx="7" ry="4" transform="rotate(-50 78 36)"/><path d="M98 50 v34 M86 60 h24"/>`,
+hourglass:`<path d="M34 34 h44 M34 86 h44 M38 34 c0 18 14 20 14 26 c0 6 -14 8 -14 26 M74 34 c0 18 -14 20 -14 26 c0 6 14 8 14 26"/><path d="M44 80 h24 M48 74 h16"/><path d="M56 34 V14 M56 22 c-12 0 -14 -10 -14 -10 c10 -2 14 4 14 10 M56 18 c10 0 14 -10 14 -10 c-10 -2 -14 4 -14 10" class="acc"/><circle cx="84" cy="14" r="6" class="fillhl"/><path d="M70 16 h8" class="acc"/>`,
+meet:`<path d="M6 45 H40 M80 45 H114" stroke-dasharray="4 6"/><path d="M60 4 V32" class="acc" marker-end="url(#ah)"/><path d="M60 86 V58" class="acc" marker-end="url(#ah)"/><circle cx="60" cy="45" r="8" class="fillhl"/>${K(68,16,"from above",11)}${K(68,82,"from below",11)}`,
+two:`${P(34,30)}${P(86,30)}<path d="M44 46 C54 52 66 52 76 46" class="acc"/><path d="M18 14 C40 2 80 2 102 14" class="acc" stroke-dasharray="4 6"/><circle cx="60" cy="18" r="5" class="fillhl"/><path d="M12 74 H108"/>`,
+people:`<path d="M60 6 L104 34 H16z"/><path d="M24 34 V82 M96 34 V82 M14 82 H106"/><circle cx="42" cy="54" r="5"/><circle cx="60" cy="50" r="5"/><circle cx="78" cy="54" r="5"/><path d="M34 78 c0 -22 16 -22 16 0 M52 78 c0 -26 16 -26 16 0 M70 78 c0 -22 16 -22 16 0" class="acc"/>`,
+stool:`<ellipse cx="60" cy="26" rx="42" ry="10"/><path d="M28 34 L16 82 M60 37 V86 M92 34 L104 82"/><path d="M22 60 H98" class="acc"/>${K(32,55,"1")}${K(66,55,"2")}${K(82,55,"3")}`,
+bookhouse:`<path d="M60 4 L110 34 V84 H10 V34z"/><path d="M60 44 c-10 -8 -22 -8 -32 -4 v32 c10 -4 22 -4 32 4 c10 -8 22 -8 32 -4 v-32 c-10 -4 -22 -4 -32 4z M60 44 v32" class="acc"/><path d="M36 50 c6 -1 10 0 16 3 M36 60 c6 -1 10 0 16 3 M84 50 c-6 -1 -10 0 -16 3 M84 60 c-6 -1 -10 0 -16 3"/>`,
+boat:`<path d="M24 54 h72 l-14 18 h-44z"/><path d="M58 54 V10 M58 12 c24 8 28 26 26 34 h-26 M58 18 c-16 8 -22 20 -22 28 h22"/><path d="M4 76 c12 -12 22 10 34 0 s22 10 34 0 s22 10 42 -2" class="acc"/><path d="M10 86 c12 -8 22 6 34 0 s22 6 34 0 s16 4 26 0" class="acc"/>`,
+seven:`<path d="M60 86 V62 M36 86 h48"/><path d="M60 62 c-16 0 -18 -10 -18 -22 M60 62 c16 0 18 -10 18 -22 M60 62 c-30 2 -36 -12 -36 -22 M60 62 c30 2 36 -12 36 -22 M60 66 c-46 2 -52 -14 -52 -26 M60 66 c46 2 52 -14 52 -26 M60 62 V40"/><path d="M60 34 c-5 -6 0 -10 0 -14 c0 4 5 8 0 14 M42 34 c-5 -6 0 -10 0 -14 c0 4 5 8 0 14 M78 34 c-5 -6 0 -10 0 -14 c0 4 5 8 0 14 M24 34 c-5 -6 0 -10 0 -14 c0 4 5 8 0 14 M96 34 c-5 -6 0 -10 0 -14 c0 4 5 8 0 14 M8 34 c-5 -6 0 -10 0 -14 c0 4 5 8 0 14 M112 34 c-5 -6 0 -10 0 -14 c0 4 5 8 0 14" class="acc"/>`,
+road:`<path d="M30 88 C40 60 50 44 56 28 M94 88 C80 60 70 44 66 28"/><path d="M62 82 v-10 M62 64 v-8 M61 48 v-6" stroke-dasharray="none"/><path d="M42 58 C28 54 20 56 12 60" stroke-dasharray="4 6"/><path d="M8 52 v16"/><path d="M44 24 a17 17 0 0 1 34 0 M61 4 v-2 M40 10 l-6 -5 M82 10 l6 -5" class="acc"/><circle cx="61" cy="20" r="5" class="fillhl"/>`,
+three:`<circle cx="46" cy="34" r="24"/><circle cx="74" cy="34" r="24"/><circle cx="60" cy="58" r="24" class="acc"/><circle cx="60" cy="42" r="4" class="fillhl"/>`
+};
+const doodle=(k,label)=>`<svg class="doodle" viewBox="0 0 120 90" role="img" aria-label="${esc(label)}"><g filter="url(#rough)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${D[k]}</g></svg>`;
+
+/* theses */
+const PROPS=[
+ {who:"1 · the question · p. 11",t:"The person is a [question] before having one. This question creates the condition for [hearing], and only the [answer] brings the question fully to itself."},
+ {who:"2 · transcendental experience · pp. 20–21",t:"In every act of knowledge and freedom there is a co-present, [unthematic] awareness of oneself and an openness to the [unlimited] expanse of reality. An unthematic [knowledge of God] is given with it."},
+ {who:"3 · God · pp. 62–66",t:"God is not one [existent alongside others]. He is the [holy mystery], and he himself [establishes the difference] between himself and the world."},
+ {who:"4 · creatureliness · p. 79",t:"Radical dependence on God and genuine autonomy grow in [direct], not [inverse], proportion."},
+ {who:"5 · freedom · pp. 94–96",t:"Freedom is not first the power to do [this or that], but to decide about [oneself] finally. It is the capacity for the [eternal]."},
+ {who:"6 · the centre · pp. 116–128",t:"The human being is the event of God's self-communication, in which the [giver] is himself the [gift]. It is offered to [every person] as a supernatural [existential], and it remains grace."},
+ {who:"7 · revelation · pp. 142–155, 171–174",t:"The history of salvation and revelation is [coextensive] with world history. [Categorical] revelation is the historical self-interpretation of [transcendental] revelation, and it reaches its climax in [Jesus Christ]."},
+ {who:"8 · absolute saviour · pp. 193–195, 279–280",t:"The absolute saviour is the historical person in whom God's self-communication becomes [irrevocable], as both [offer] and [acceptance]. The [resurrection] vindicates Jesus in this claim."},
+ {who:"9 · church and sacrament · pp. 322, 412",t:"The church is the historical [continuation] of Christ in the community that professes him. As the [basic sacrament] it is an efficacious [sign] of salvation, and not simply [salvation itself]."},
+ {who:"10 · the last things · pp. 432–437",t:"Eschatology is not an advance [eyewitness report]. It projects our [present] in grace into its fulfilment. Eternity comes to be [through] death, not [after] it, as the mature fruit of [time]."}
+];
+
+$("#propGrid").innerHTML=PROPS.map(p=>`<div class="prop"><div class="who">${esc(p.who)}</div><p>${esc(p.t).replace(/\[([^\]]+)\]/g,(m,w)=>`<button type="button" class="blank" aria-label="Reveal hidden words">${w}</button>`)}</p></div>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("button.blank");if(b&&!b.classList.contains("shown")){b.classList.add("shown");b.removeAttribute("aria-label")}});
+$("#showAll").onclick=()=>document.querySelectorAll("button.blank").forEach(b=>{b.classList.add("shown");b.removeAttribute("aria-label")});
+$("#hideAll").onclick=()=>document.querySelectorAll("button.blank").forEach(b=>{b.classList.remove("shown");b.setAttribute("aria-label","Reveal hidden words")});
+
+/* chapter cards */
+const PARTS=[
+{n:"Introduction, I–III",t:"The one who is addressed",ch:[
+ {n:"Introduction",p:"1–23",d:"circle",a:"Three circles joined by arrows in a ring, the first holding a question mark",t:"A first level of reflection",one:"Faith can be justified with intellectual honesty without first mastering every science.",moves:["The sciences and theology have become too many for anyone to survey, so in most fields we are all amateurs (pp. 7–9).","A first level of reflection gives an account of faith as a whole; Newman's illative sense, a convergence of probabilities, describes how such certainty works (p. 10).","The course has three moments: the person as question, the conditions of hearing a revelation, and Christianity as answer. They form a circle that should not be dissolved (p. 11).","Original self-possession always runs ahead of our concepts, against both rationalism and modernism (pp. 15–17).","In every act of knowing the subject is co-known and reaches beyond the object: this is transcendental experience (pp. 18–21)."],terms:["first level of reflection","transcendental experience","unthematic","pre-apprehension"],hook:"You know more than you can say: the small island is carried by the sea (p. 22)."},
+ {n:"Chapter I",p:"24–43",d:"ear",a:"An ear with sound waves arriving",t:"The Hearer of the Message",one:"The message needs a hearer who is person, transcendent, free, and dependent.",moves:["Philosophy and theology interlock: the message presupposes its hearer and also creates that hearer's capacity (pp. 24–26).","Sciences may try to explain the whole human being. Yet one who can confront the whole of oneself is more than the sum of those parts: person and subject (pp. 26–31).","Every answer opens a new question. One can evade this infinity, but evasion presupposes it (pp. 31–33).","Freedom is responsibility for oneself as a whole, not one datum among others (pp. 35–39).","Salvation is the final validity of a person's true self-understanding and self-realization before God (p. 39).","Still, we do not posit ourselves. We are between finite and infinite, and at the disposal of another (pp. 42–43)."],terms:["person","subject","transcendence","salvation","dependence"],hook:"The gospel speaks to someone who is already listening."},
+ {n:"Chapter II, §§1–2",p:"44–71",d:"blank",a:"A half sun on a dashed horizon over the sea",t:"The word God and the knowledge of God",one:"We know God as the horizon of everything else we know, before any proof.",moves:["The word itself exists, and even the atheist keeps it alive (pp. 44–47).","If it vanished without trace, we would no longer be faced with the whole of reality and would sink to being clever animals (pp. 47–49).","Knowledge of God is transcendental, because it belongs to our openness, and a posteriori, because the world mediates it (pp. 51–54).","The term of our transcendence is nameless, cannot be defined or controlled, and is holy as the term of freedom and love: holy mystery (pp. 61–66).","God does not exist as one item within the household of reality. Atheism and naive theism share that false picture (p. 63).","Proofs of God make explicit what is already affirmed in every act of the spirit (pp. 68–71)."],terms:["holy mystery","term of transcendence","a posteriori","proofs of God"],hook:"Not one more thing on the map, but the horizon that lets there be a map."},
+ {n:"Chapter II, §§3–5",p:"71–89",d:"tree",a:"A tree whose roots and crown both grow, with arrows up and down",t:"God as person, creatureliness, God in the world",one:"The closer to God, the more truly oneself.",moves:["Calling God person is analogical. The ground of personal beings cannot be less than personal (pp. 71–75).","Analogy is not a compromise between two kinds of word. It is the most original way we speak, because we ourselves live between the finite and mystery (pp. 72–73).","Creation is not one case of causality, nor only a first moment. It is a continuing relation known in transcendental experience (pp. 75–78).","Dependence on God and real autonomy rise together (p. 79).","The world is thereby freed of gods and open to our work (pp. 80–81).","God works through secondary causes. An intervention is the concrete historical form of a self-gift already present in the world (pp. 86–89)."],terms:["analogy","creatureliness","direct proportion","mediated immediacy","secondary causes"],hook:"Deeper roots, taller tree: more dependent on God means more free."},
+ {n:"Chapter III",p:"90–115",d:"banana",a:"A banana with a price tag",t:"Threatened radically by guilt",one:"Freedom can say a final no to God, and it acts in a world already marked by guilt.",moves:["Today people think God has to be justified before them, not they before God. Guilt is fully understood only together with forgiveness (pp. 91–93).","Freedom means doing oneself, not just doing something. It aims at what is final (pp. 94–96).","Yes or no to God is at stake in concrete acts, above all toward other people, mostly without naming God (pp. 98–101).","No to God lives on the very yes that it denies, so it is an absolute contradiction and not a possibility parallel to yes (pp. 99, 102).","We cannot judge with certainty whether we or anyone else has said it finally (pp. 97, 101–104).","Original sin is not Adam's personal act passed on to us. It means that our situation is universally, permanently and originally co-determined by the guilt of others (pp. 106–114)."],terms:["transcendental freedom","capacity for the eternal","original sin","co-determined situation"],hook:"Buy a banana and you step into a web of injustice you did not spin (p. 110)."}
+]},
+{n:"IV–V",t:"What is offered, and how it has a history",ch:[
+ {n:"Chapter IV",p:"116–137",d:"gift",a:"An open-handed gift box giving off light",t:"The event of God's self-communication",one:"God gives himself, not information about himself or some created thing.",moves:["In his own reality God makes himself the innermost element of the person (pp. 116–117).","Grace now and the vision of God later are two phases of one gift (pp. 117–118).","Giver and gift are the same. Rahner uses an analogy with formal causality rather than efficient causality (pp. 120–122).","The gift is addressed to every person as a supernatural existential. Being universal does not make it any less grace (pp. 126–127).","Accepting it is itself made possible by the gift (pp. 118, 128).","The Trinity we meet in salvation is the Trinity God is: abiding mystery (Father), present in history (Son), present in the heart (Spirit) (pp. 135–137)."],terms:["self-communication","supernatural existential","formal causality","economic = immanent Trinity"],hook:"Open the box and find the giver inside."},
+ {n:"Chapter V",p:"138–175",d:"river",a:"Many streams flowing into one bright point and on",t:"The history of salvation and revelation",one:"Revelation happens wherever there is human history, and becomes explicit in special history.",moves:["If God is already given everywhere, what can still happen in history (pp. 138–139)? Answer: transcendence itself has a history (pp. 140–142).","Salvation history is coextensive with world history, but not identical with it, because history also contains guilt (pp. 142–144).","God wills all to be saved, and salvation needs faith and faith needs revelation. So revelation must be possible everywhere (pp. 146–149).","Transcendental revelation interprets itself in history; that is categorical revelation. It is special where it succeeds purely and knows itself willed by God (pp. 153–155).","The prophet is one who expresses this shared experience rightly (pp. 158–160). Jesus Christ is the criterion (p. 157).","Nature leaves God as a question. Revelation is the event in which he answers (pp. 170–171)."],terms:["coextensive","transcendental revelation","categorical revelation","prophet","criterion"],hook:"The river runs under the whole land; here and there it comes up as a spring."}
+]},
+{n:"VI",t:"Jesus Christ",ch:[
+ {n:"Chapter VI, §§1–3",p:"176–212",d:"spiral",a:"Steps rising from a dot to a plant, an animal and a person",t:"The idea of an absolute saviour",one:"A world that rises beyond itself, and people who hope, are already looking for a God-Man.",moves:["Someone without contact with Christian preaching can live in grace. But only explicit faith and baptism make one a Christian in the full historical sense (p. 176).","Matter and spirit form one history. Becoming is active self-transcendence by the power of absolute being (pp. 181–187).","In the human being the cosmos becomes conscious of itself, and its goal is God's self-communication (pp. 187–192).","The absolute saviour is the person in whom that self-gift becomes irrevocable (pp. 193–195).","Creation and Incarnation are two phases of one process of self-giving (p. 197).","Transcendental Christology shows why we look for such a saviour. It cannot show that he is Jesus: history does that (pp. 206–212)."],terms:["active self-transcendence","absolute saviour","transcendental Christology","anonymous Christianity"],hook:"The search can describe what it seeks, but cannot supply the name."},
+ {n:"Chapter VI, §4",p:"212–228",d:"speech",a:"A speech bubble with a human figure inside it",t:"What does it mean that God became man?",one:"When God wants to express himself in what is not God, a human being comes to be.",moves:["We know what <i>human</i> means only as openness to mystery, so human nature is not a closed and familiar thing (pp. 215–217).","The Incarnation is the unique and highest case of what human reality is (p. 218).","God, unchanging in himself, can himself become something in another (pp. 219–222).","Self-emptying comes first. God's power to create derives from his power to give himself (p. 222).","So Christology is the beginning and end of anthropology (p. 225).","If Christ's humanity were only God's costume, the Incarnation would be a myth. The church rejected that as heresy (pp. 226–227)."],terms:["self-emptying","self-expression","obediential potency","Logos"],hook:"The Word is not spoken by a puppet. The human being is the word."},
+ {n:"Chapter VI, §5",p:"228–264",d:"steps",a:"Footprints along a dashed road leading to a cross",t:"The life and death of Jesus of Nazareth",one:"Faith needs real history, but it does not need to prove everything by it.",moves:["Historical knowledge is only relatively certain and faith is absolute. That gap occurs in every serious commitment (pp. 233–235).","The grounds of faith are reached within faith, and still really ground it (pp. 238–242).","Two theses are enough to ground it: Jesus understood himself as the final, eschatological prophet and saviour, and his resurrection makes this claim credible (pp. 245–246).","A short historical sketch: a reformer rooted in Israel, close to outcasts, who proclaimed that God's kingdom was near and went resolutely to his death (pp. 247–249).","He had a truly human consciousness that learned and had a history (p. 249).","He proclaimed the kingdom, yet its nearness was bound up with his person (pp. 250–254).","Miracles are signs and a call to someone, not chiefly breaches of natural law (pp. 255–263)."],terms:["ground of faith","eschatological prophet","kingdom of God","sign (semeion)"],hook:"Follow the footprints; the trail is thin, but it is a trail."},
+ {n:"Chapter VI, §6",p:"264–285",d:"hourglass",a:"An hourglass with a fruit-bearing shoot growing from the top",t:"Death and resurrection",one:"Jesus died into the resurrection: his whole life is accepted by God as finally valid.",moves:["Death and resurrection are one event with two sides (p. 266).","Resurrection is not the revival of a corpse. An empty tomb alone could not prove it (pp. 266–267).","Every person hopes, knowingly or not, for a final validity of their own existence. This hope is the horizon for hearing the Easter witness (pp. 268–276).","The Easter experience was of its own kind: given from without, tied to the crucified Jesus, and open only to faith (pp. 276–277).","God's word in Jesus is final because in him God has given himself, and there is nothing further to say (p. 280).","The cross does not change God's mind. It saves as a real symbol: God's saving will becomes present and irrevocable in it (pp. 282–284)."],terms:["transcendental hope","validity","vindication","real-symbolic causality"],hook:"Eternity is the ripe fruit of time, not more time."},
+ {n:"Chapter VI, §§7–8",p:"285–305",d:"meet",a:"An arrow from above and an arrow from below meeting at one point",t:"Classical Christology and new approaches",one:"The old formulas remain valid, and they need help to be heard rightly today.",moves:["Classical Christology goes downward: the Logos takes on a human nature, unmixed and unseparated, in one hypostasis (pp. 286–288).","It rightly keeps Jesus from being one more prophet or religious genius (pp. 288–289).","It also has limits. It can sound mythological, and its <i>is</i> sentences can be heard as a simple identity (pp. 289–291). It says too little about what unites the natures and about salvation for us (pp. 292–293).","Searching Christology appeals to three experiences: absolute love of neighbour, readiness for death, and hope for the future (pp. 295–298).","Christology from below, when followed to the end, says the same as Christology from above (pp. 298–301).","Jesus' death belongs to God's own self-expression (p. 305)."],terms:["hypostatic union","communicatio idiomatum","Christology from below","three appeals"],hook:"Love, death, hope: three doors to the same room."},
+ {n:"Chapter VI, §§9–10",p:"305–321",d:"two",a:"Two people holding hands beneath a light",t:"Personal relationship and other religions",one:"Christ is loved as a person, and is present even where his name is unknown.",moves:["Christian faith is something lived, an existentiell relation to Jesus himself, always still to be made one's own (pp. 305–307).","Jesus is the most concrete absolute, so in loving him love of God and love of a human being are most fully one (pp. 309–310).","Discipleship is not copying. It is a unique call out of one's own life (pp. 310–311).","On other religions Rahner argues as a dogmatic theologian and leaves the evidence to historians of religion (pp. 312, 315–316, 321).","Two premises: God's saving will is universal, and a person's religion cannot be assumed to play no positive part in their salvation (pp. 313–315).","Christ is present through his Spirit, whose outpouring has the Christ event as its goal, and in the searching memory that belongs to all faith (pp. 316–321)."],terms:["existentiell Christology","most concrete absolute","searching memory","final cause"],hook:"We remember ahead: faith searches for the one it has not yet met."}
+]},
+{n:"VII",t:"The church",ch:[
+ {n:"Chapter VII, §§1–4",p:"322–346",d:"people",a:"A house sheltering three people",t:"Founded by Jesus, necessarily church",one:"Salvation is social and historical, so Christianity is too.",moves:["Church is the historical continuation of Christ in the community that explicitly professes him (p. 322).","It is not the central truth. That is Jesus Christ, faith and love (p. 324).","Jesus founded the church in this basic sense: God's irreversible offer in him must remain present as public, shared faith with a history (pp. 329–331).","Later structures can be binding if they lie within the genuine possibilities of that origin, even without a separate founding word of Jesus (pp. 331–332).","The New Testament has several pictures of church and an underlying unity (pp. 335–342).","God's word meets me as something I did not invent, so it has an authoritative form. Accepting it is still my own lonely decision (pp. 343–346)."],terms:["ecclesial","ius divinum","hierarchy of truths","the twelve"],hook:"Nobody invents their own mother tongue, or their own gospel."},
+ {n:"Chapter VII, §5",p:"346–369",d:"stool",a:"A stool with three numbered legs",t:"An indirect way to the Catholic church",one:"Begin from the church you live in and test it by three criteria.",moves:["A full historical proof is too much for an ordinary believer, so Rahner looks for an indirect way (pp. 346–347).","Christ's church must be one (pp. 348–349). Anyone may first trust the community in which they have known grace (pp. 350–351).","Three criteria: continuity with the origin, the basic substance of Christianity preserved, and an authority independent of my own subjectivity (pp. 352–356).","He finds closer and clearer continuity in the Catholic church (pp. 357–358).","Grace alone and faith alone are also Catholic teaching. Scripture alone is right as the norm, but scripture arose within the church (pp. 359–365).","Reformation Christianity is also a gift and a goad to the Catholic church, and what unites is more basic than what divides (pp. 366–369)."],terms:["indirect method","three criteria","sola gratia / fide / scriptura","norma non normata"],hook:"A three-legged stool: roots, substance, authority."},
+ {n:"Chapter VII, §§6–8",p:"369–401",d:"bookhouse",a:"An open book inside a house",t:"Scripture, teaching office, life in the church",one:"Scripture and office both serve a truth that Christ will not let the church lose.",moves:["Scripture is the first church's faith set down in writing as a norm for later ages (pp. 371–373).","God is its author because he wills the original church with everything that constitutes it. The human writers are real authors (pp. 374–375).","Its truth belongs to the whole; each text must be read within it (pp. 375–377).","The teaching office rests on Christ: his victory is irreversible, so the church as a whole cannot lose his truth. It receives no new revelation (pp. 379–381).","The Marian dogmas say of Mary what Christians hope for themselves (pp. 387–388).","Love the church soberly. We are the church, with all its failures (p. 390). Church law binds, but not in the way divine law does (pp. 391–398)."],terms:["canon","inspiration","inerrancy","infallibility","church law / divine law"],hook:"The book lives in the house, and the house lives by the book."}
+]},
+{n:"VIII, IX, Epilogue",t:"Life, fulfilment, and the whole in brief",ch:[
+ {n:"Chapter VIII, §1",p:"402–411",d:"boat",a:"A small sailing boat on rough waves",t:"Marks of Christian life",one:"A Christian is a human being who accepts all of existence without reservation.",moves:["Freedom: openness to everything, won by going through what confines us (pp. 402–403).","Realism: life is dark and has to pass through death, and Christianity forbids us to numb this (pp. 403–404).","Hope: this realism is bearable only because God himself is our future (pp. 404–405).","Pluralism: love, work, art and science need not be forced into a system, because their unity lies in God (pp. 405–407).","Responsibility: we always live with the gap between what we are and should be. Sin makes a finite value absolute (pp. 407–410).","So the Christian is justified and a sinner at once (pp. 410–411)."],terms:["pessimistic realism","hope","pluralism","simul justus et peccator"],hook:"Sail the real sea. Do not paint it calm."},
+ {n:"Chapter VIII, §2",p:"411–430",d:"seven",a:"A seven-branched lampstand rising from one stem",t:"The sacramental life",one:"A sacrament is the church committing itself fully to a person at a decisive moment of life.",moves:["Grace is at work in the whole of life before any sacrament. Sacraments make it tangible (pp. 411–412).","The church is the basic sacrament: a sign that brings what it signifies, though not salvation itself (p. 412).","God's offer is certain (<i>opus operatum</i>). It becomes fruitful only in faith, hope and love (<i>opus operantis</i>), so it is not magic (pp. 413–415).","Baptism and confirmation initiate. Orders and marriage give a state in life. Penance and anointing meet guilt and illness (pp. 415–424).","The Eucharist is in a special way the sacrament of the church itself (pp. 424–427).","Each sacrament recalls Christ, effects grace now, and points to fulfilment (pp. 428–429)."],terms:["basic sacrament","opus operatum","opus operantis","three kinds of sign"],hook:"One stem, seven flames, lit where life turns."},
+ {n:"Chapter IX",p:"431–447",d:"road",a:"A wide road running to a sun, with a short dead-end path beside it",t:"Eschatology",one:"Christian talk of the last things speaks about the present, carried to its fulfilment.",moves:["Eschatological statements are not previews of coming events. They carry what we now know in grace into its future (pp. 431–434).","That rule helps to separate content from imagery (p. 433).","The whole person is fulfilled. Immortality of the soul and resurrection of the flesh describe one and the same person (pp. 434–436).","Eternity does not continue time. It is freedom's result, come to be through death (pp. 436–440).","Heaven and hell are not parallel. History as a whole will end well, yet each of us must reckon with the possibility of loss. A doctrine that everyone will certainly be saved goes too far (pp. 435, 443–444).","The world is part of the drama, not only its stage. Work for a better world is love of neighbour in concrete form (pp. 444–447)."],terms:["hermeneutical principle","apocalyptic","apocatastasis","purgatory","absolute future"],hook:"Two ways, but not two equal ways."},
+ {n:"Epilogue",p:"448–460",d:"three",a:"Three overlapping circles with a bright centre",t:"Three brief creeds",one:"The whole of faith can be said briefly, and should be said in more than one way.",moves:["People today need short statements of what is essential. The Apostles' Creed remains the norm, but it takes the word <i>God</i> for granted (pp. 448–449).","No single new creed can serve a worldwide and plural church (pp. 449–452).","Any brief creed must speak explicitly of Jesus (p. 453).","Theological creed: God, the term of our transcendence, gives himself, with its climax in Jesus Christ (p. 454).","Anthropological creed: one finds oneself only by risking oneself for another, and so touches God (p. 456).","Future creed: Christianity keeps open the question of the absolute future (p. 457).","Read together, they point to Father, Son and Spirit (pp. 458–459)."],terms:["brief creed","absolute future","hierarchy of truths","Trinity"],hook:"Mystery, neighbour, future: three ways of saying one faith."}
+]}
+];
+const UNITS=PARTS.flatMap(p=>p.ch);
+$("#unitCount").textContent=UNITS.length+" cards · printed pages of the Crossroad edition";
+$("#chapterParts").innerHTML=PARTS.map(p=>`<div class="part"><div class="part-head"><span class="mono">${esc(p.n)}</span><h3>${esc(p.t)}</h3></div><div class="cards">${p.ch.map(c=>`<article class="ch">
+  <div class="ch-top">${doodle(c.d,c.a)}<div><div class="num">${esc(c.n)} · pp. ${c.p}</div><h4>${esc(c.t)}</h4></div></div>
+  <div class="one">${esc(c.one)}</div>
+  <ul>${c.moves.map(m=>`<li>${m}</li>`).join("")}</ul>
+  <div class="terms">${c.terms.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+  <div class="hook">⟶ ${esc(c.hook)}</div>
+</article>`).join("")}</div></div>`).join("");
+
+/* palace: one room per unit, in order */
+const ROOMS=[
+ ["Ferry landing","A professor drops a trunk with the labels of a hundred sciences into the harbour and walks ashore with one small bag. First level of reflection."],
+ ["Harbour bell","The bell rings, and your own ears grow as it does. The message makes its hearer."],
+ ["Sea wall","You look for God among the boats, reading each name. Then you notice the horizon behind all of them."],
+ ["Giant plane tree","The deeper you watch the roots push down, the higher the crown shoots up. Dependence and freedom grow together."],
+ ["Fruit market","A single banana sits on the scales, and the weight of the whole market hangs from it. You buy into guilt you did not make."],
+ ["Post office","A parcel with your name on it. You open it and the sender steps out. The giver is the gift."],
+ ["Town fountain","Water from under every street comes up here in one clear jet. Hidden revelation becomes explicit."],
+ ["Hillside steps","Stone, then moss, then a cat, then a child, each on a higher step. At the top is an empty frame labelled <i>saviour</i>, with no name."],
+ ["Puppet theatre","The puppet stage is closed for good. A living person stands in front of it and is the word being spoken."],
+ ["Museum","Dusty sandals and a trail of footprints in sand. The trail is short, and clear enough to follow out of the door."],
+ ["Orchard","An hourglass stands in the grass. From its top grows a branch with one ripe fruit. Time has borne eternity."],
+ ["Lift shaft","One lift comes down and one goes up, and they open on the same floor. From above and from below. On the wall are three buttons: love, death, hope."],
+ ["Café table","A friend waits for you at one table. At the next, a stranger keeps a seat for someone whose name they do not know yet."],
+ ["Town square","A family house with its doors open and everyone speaking one mother tongue that none of them invented."],
+ ["Carpenter's shop","A three-legged stool. The legs are carved <i>roots</i>, <i>substance</i>, <i>authority</i>. A visiting carpenter from the next town prods it with a goad and it gets better."],
+ ["Library","The librarian does not write the great book and may not add a page. She keeps it open and reads it aloud."],
+ ["Slipway","A little boat goes out into real waves. The skipper refuses the sleeping pills and hoists a sail called hope."],
+ ["Chapel","One lampstand with seven flames. Each flares up as somebody passes a turning point in life."],
+ ["Coast road","A broad road runs into the sunrise. Beside it is a short dark lane with a warning sign and no list of names."],
+ ["Lighthouse","Three beams sweep the sea: mystery, neighbour, future. They come from one lamp."]
+];
+$("#palaceGrid").innerHTML=ROOMS.map((r,i)=>`<div class="room"><div class="ch-ref">STOP ${i+1} → ${esc(UNITS[i].n)}</div><div class="where">${esc(r[0])}</div><p>${r[1]}</p></div>`).join("");
+
+/* foils */
+const FOILS=[
+ ["Intro · pp. 15–17","Rationalism and modernism","Rationalism: a reality is present to us only through its concept. Modernism, as Rahner sketches it: concepts are secondary and could be left out.","Experience runs ahead of its concepts, but it contains a moment of reflection and pushes toward being expressed. Neither can replace the other."],
+ ["Ch I · pp. 26–31","A human being explained piece by piece","Biology, psychology and sociology together account for everything a person is.","They may investigate the whole person, and no separate soul-part need be kept from them. But the one who can ask about the whole of oneself is not just the sum of the parts."],
+ ["Ch II · p. 63","Atheism and naive theism","God would be a particular being within reality. One denies it and the other affirms it.","Both look for the wrong God. God is the ground and horizon of all beings, never one of them."],
+ ["Ch II · pp. 62–63","Pantheism and dualism","Either God and the world are the same, or they stand side by side as two things.","God establishes the difference between himself and the world, and is that difference. So difference and closeness belong together."],
+ ["Ch II · p. 79","God as rival","The more depends on God, the less is left for us.","That is how it goes with causes inside the world. With God, dependence and autonomy increase together."],
+ ["Ch III · pp. 109–111","Optimism without guilt","Idealism or communism: guilt can be overcome within history by progress. Opposite error: we inherit Adam's personal guilt.","The co-determination of our situation by guilt is permanent, and realism about it serves a better world. Adam's own act is neither imputed nor biologically passed on."],
+ ["Ch IV · pp. 123–127","Grace as an outside addition","If it is offered to all, it is no longer grace; or if it is grace, it must be added to us from outside.","God creates the openness in order to fill it. A gift may be given to everyone and still be wholly free."],
+ ["Ch V · pp. 144–149","Revelation only in Israel and Christianity","Outside Old and New Testament history there is at best natural knowledge of God.","God's saving will is universal, and salvation needs faith in revelation. So real revelation is possible throughout history, though often obscured."],
+ ["Ch VI · pp. 226, 290","Christ's humanity as costume","God appears in a human disguise, or works Jesus like an instrument.","This is the old heresy (docetism, monophysitism) and the myth that people today rightly reject. Closeness to God makes Jesus more fully and freely human."],
+ ["Ch VI · pp. 266–268","Two reductions of Easter","Resurrection as the revival of a corpse; or only as the survival of Jesus' cause in his disciples' faith.","It is the final validity of Jesus himself, person and cause together. The disciples' faith belongs to it but does not produce it."],
+ ["Ch VI · pp. 254–255, 282–284, 288","Satisfaction theory taken alone","Since Anselm: Jesus' death offers infinite satisfaction to an offended God.","God does not need to be changed, for he is the one who reconciles. The cross is the real symbol in which his saving will becomes irrevocable."],
+ ["Ch VII · pp. 323, 343–345","Purely private religion","Faith is an inner matter; church is an optional organization.","The whole person is saved, including the social and historical person. A religion made only by me could never address me."],
+ ["Ch VII · pp. 353–354","All churches equally valid","Which church one belongs to is a matter of accident and taste.","The Reformers did not think so either. If unity is already enough, ecumenical work has no real goal."],
+ ["Ch VII · pp. 361–365","Scripture alone, used against the church","The Bible stands by itself, independent of any church.","The church's preaching came first, and the canon cannot establish itself. Rightly understood, scripture is still the norm above which no other norm stands."],
+ ["Ch VIII · pp. 414–415","Sacraments as magic","The rite works by itself and spares me the decision.","The offer is certain because it is God's. It bears fruit only where freedom accepts it in faith, hope and love."],
+ ["Ch IX · pp. 432–437","The future as a film; the soul on a long journey","Scripture gives advance reports of the end; after death things simply carry on.","It speaks in images about what grace already is. Death ends time for the whole person, and what freedom has become is made final."]
+];
+$("#foilGrid").innerHTML=FOILS.map(f=>`<div class="foil"><div class="vs">${esc(f[0])}</div><h4>${esc(f[1])}</h4><p><b>Claim or risk:</b> ${f[2]}</p><p><b>Rahner:</b> ${f[3]}</p></div>`).join("");
+
+/* flashcards: [term, unit, def, part] */
+const CARDS=[
+ ["Guiding question of the book","Intro · p. 2","What is a Christian, and why can one live this existence today with intellectual honesty?",0],
+ ["The three moments of the course","Intro · p. 11","The person as the question; the conditions that make hearing revelation possible; Christianity's basic claim as the answer. They condition one another in a circle.",0],
+ ["The only absolute mysteries","Intro · p. 12","God's self-communication in the depths of existence (grace) and in history (Jesus Christ). This includes the Trinity.",0],
+ ["Existential vs existentiell","Intro · p. 16 n.","Existential: a structure of human existence prior to free choice. Existentiell: its free, personal appropriation in life.",0],
+ ["Transcendental experience","Intro · p. 20","The subject's unthematic, necessary and unfailing awareness of itself in every spiritual act, with its openness to the unlimited expanse of all possible reality.",0],
+ ["Person","Ch I · p. 30","Self-possession of a subject in a conscious and free relation to the totality of itself.",0],
+ ["Salvation","Ch I · p. 39","The final and definitive validity of a person's true self-understanding and true self-realization in freedom before God.",0],
+ ["How knowledge of God is both a posteriori and transcendental","Ch II · pp. 51–54","It always comes through experience of the world, yet rests on an orientation to mystery that belongs permanently to us. Explicit concepts reflect on this orientation.",0],
+ ["Holy mystery","Ch II · pp. 61–66","Mystery: the term of transcendence cannot be defined or encompassed. Holy: it is the term of freedom and love as well as of knowledge.",0],
+ ["Direct proportion","Ch II · p. 79","Dependence on God and genuine autonomy grow together. Among worldly causes they vary inversely.",0],
+ ["Freedom (theological)","Ch III · pp. 94–96","The power to decide about oneself as a whole and finally; the capacity for the eternal. It is exercised through many particular acts.",0],
+ ["Why yes and no to God are not parallel","Ch III · pp. 99, 102","A no to God can be said only by the power of the transcendental yes that it contradicts. It is real but self-contradictory.",0],
+ ["Original sin","Ch III · pp. 106–114","The universal, permanent and original co-determination of our situation of freedom by the guilt of others. It is called sin only analogously and is not Adam's personal act transferred to us.",0],
+ ["Self-communication of God","Ch IV · pp. 116–122","God makes himself, in his own reality, the innermost element of the person. The giver is the gift. It is neither information about God nor a created thing.",1],
+ ["Formal vs efficient causality (in grace)","Ch IV · pp. 120–122","An efficient cause makes something other than itself. By analogy with a formal cause, God becomes an inner principle of the creature while remaining God.",1],
+ ["Supernatural existential","Ch IV · pp. 126–129","God's offer of himself is present in every person prior to their free response, at least as an offer. It belongs to everyone's concrete existence and remains unmerited.",1],
+ ["Economic and immanent Trinity","Ch IV · pp. 135–137","The Trinity met in salvation history is the Trinity God is in himself. Otherwise God would not really have given himself.",1],
+ ["Coextensive, not identical","Ch V · pp. 142–144","Salvation history takes place throughout all world history. It is not the same as world history, since there is also guilt and refusal.",1],
+ ["Transcendental vs categorical revelation","Ch V · pp. 149–155","Transcendental: God's self-offer raising the horizon of every human spirit. Categorical: the historical expression and interpretation of this in word and deed.",1],
+ ["Anonymous Christianity","Ch VI · pp. 176, 306","Living in the grace of Christ, by accepting one's existence without reservation, without explicit contact with the Christian message. It is not Christianity in its full, explicit historical form.",2],
+ ["Active self-transcendence","Ch VI · pp. 183–187","Becoming as a real rising to something more, done by the creature itself through the power of absolute being. It explains the link between matter and spirit.",2],
+ ["Absolute saviour","Ch VI · pp. 193–195","The historical person with whom God's self-communication begins irrevocably and recognizably moves to victory. Both God's offer and its human acceptance are in him.",2],
+ ["Transcendental Christology and its limit","Ch VI · pp. 206–212","It shows why a hoping person looks in history for an absolute saviour. It arises after the encounter with Jesus and cannot by itself prove that he is the one.",2],
+ ["Christology and anthropology","Ch VI · p. 225","The human being is what comes to be when God expresses himself in what is other than God. So Christology is the beginning and end of anthropology.",2],
+ ["The two theses fundamental theology must show","Ch VI · pp. 245–246","Jesus understood himself not as one prophet among many but as the eschatological prophet, the absolute and definitive saviour; and this claim is credible in view of his resurrection.",2],
+ ["Resurrection (what it is)","Ch VI · pp. 266–268","The final, accepted validity of Jesus' person and cause before God. It is neither a return to this life nor merely the disciples' continuing faith.",2],
+ ["How the cross saves","Ch VI · pp. 282–284","With quasi-sacramental, real-symbolic causality. God's saving will sets up the sign (Jesus' death and resurrection) and through it becomes present and irrevocable.",2],
+ ["Three appeals of searching Christology","Ch VI · pp. 295–298","To absolute love of neighbour, to readiness for death, and to hope in the future.",2],
+ ["Christ in other religions","Ch VI · pp. 316–321","Present in his Spirit, because the Christ event is the final cause of the Spirit's outpouring, and in the searching memory of all faith, which looks for the absolute saviour.",2],
+ ["Church (basic description)","Ch VII · p. 322","The historical continuation of Christ in and through the community of those who believe in him and explicitly profess him as mediator of salvation.",3],
+ ["Three criteria of the indirect method","Ch VII · pp. 352–356","Closest possible continuity with the original church; the basic substance of Christianity preserved; an objective authority independent of my subjectivity.",3],
+ ["God as author of scripture","Ch VII · pp. 374–375","God wills the original church, and scripture as part of what constitutes it as the norm for later ages. The human writers remain real literary authors.",3],
+ ["Ground of the teaching office","Ch VII · pp. 379–381","Christ is God's irreversible victory, so the church as a whole cannot lose his truth. The office interprets and receives no new revelation.",3],
+ ["Pessimistic realism","Ch VIII · pp. 403–405","Seeing life as hard, at risk and bound for death, without idols or painkillers. It is possible only because of hope in God.",4],
+ ["Basic sacrament","Ch VIII · p. 412","The church as the efficacious sign of God's victorious self-offer. It is a sign of salvation, not simply salvation itself.",4],
+ ["Opus operatum / opus operantis","Ch VIII · pp. 413–415, 429","God's unconditional offer in the sacrament / the person's free act of response. Both are events of grace.",4],
+ ["Rule for reading eschatological statements","Ch IX · pp. 431–434","They transpose into fulfilment what a Christian experiences now in grace. What cannot be reached in this way belongs to the imagery and not the content, though the rule needs caution.",4],
+ ["Eternity","Ch IX · p. 437","Not endless time, but the final validity of what freedom has become in time. It comes to be through death, not after it.",4],
+ ["Heaven and hell","Ch IX · pp. 435, 443–444","Not parallel statements. The world as a whole will enter eternal life. For each individual, loss remains a real possibility. We do not know that anyone is lost.",4],
+ ["The three brief creeds","Epilogue · pp. 454–459","Theological (term of transcendence; Father), anthropological (risking oneself in love; Son), future-oriented (absolute future; Spirit).",4]
+];
+const FILTERS=[["all","All"],["0","Intro–III"],["1","IV–V"],["2","VI Christ"],["3","VII Church"],["4","VIII–Epilogue"]];
+
+let known=new Set(store.get("fcf-known",[]));
+let filter="all", onlyNew=false, order=CARDS.map((_,i)=>i), deck=[], pos=0;
+function buildDeck(){deck=order.filter(i=>(filter==="all"||String(CARDS[i][3])===filter)&&(!onlyNew||!known.has(i)));if(pos>=deck.length)pos=0;show()}
+function show(){
+  $("#flip").classList.remove("on");
+  if(!deck.length){$("#fcTerm").textContent="All done here";$("#fcDef").textContent="Reset progress or pick another filter.";$("#fcMetaF").textContent="";$("#fcMetaB").textContent="";$("#fcPos").textContent="0 / 0";stats();return}
+  const c=CARDS[deck[pos]];
+  $("#fcTerm").textContent=c[0];$("#fcDef").innerHTML=c[2];
+  $("#fcMetaF").textContent=c[1]+(known.has(deck[pos])?" · ✓ known":"");$("#fcMetaB").textContent=c[0]+" · "+c[1];
+  $("#fcPos").textContent=(pos+1)+" / "+deck.length;stats();
+}
+function stats(){$("#fcKnown").textContent=known.size;$("#fcTotal").textContent=CARDS.length;$("#fcBar").style.width=(100*known.size/CARDS.length)+"%"}
+function flip(){$("#flip").classList.toggle("on")}
+function next(){if(deck.length){pos=(pos+1)%deck.length;show()}}
+function prev(){if(deck.length){pos=(pos-1+deck.length)%deck.length;show()}}
+$("#flip").addEventListener("click",flip);
+$("#flip").addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}else if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev()});
+$("#fcNext").onclick=next;$("#fcPrev").onclick=prev;
+$("#fcGot").onclick=()=>{if(!deck.length)return;known.add(deck[pos]);store.set("fcf-known",[...known]);if(onlyNew)buildDeck();else next()};
+$("#fcAgain").onclick=()=>{if(!deck.length)return;known.delete(deck[pos]);store.set("fcf-known",[...known]);const i=deck.splice(pos,1)[0];deck.push(i);if(pos>=deck.length)pos=0;show()};
+$("#fcShuffle").onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}pos=0;buildDeck()};
+$("#fcReset").onclick=()=>{known.clear();store.set("fcf-known",[]);buildDeck()};
+$("#fcOnlyNew").onclick=e=>{onlyNew=!onlyNew;e.currentTarget.setAttribute("aria-pressed",String(onlyNew));pos=0;buildDeck()};
+$("#fcFilters").innerHTML=FILTERS.map(([k,l])=>`<button type="button" class="btn" data-f="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
+$("#fcFilters").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;filter=b.dataset.f;document.querySelectorAll("#fcFilters button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));pos=0;buildDeck()});
+document.addEventListener("keydown",e=>{const r=$("#cards").getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>innerHeight*.3&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)&&document.activeElement!==$("#flip")){if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev()}});
+buildDeck();
+
+/* quiz */
+const QUIZ=[
+ {q:"Why does Rahner work on a first level of reflection?",o:["Because scholarship is harmful to faith","Because no one can now master all the sciences that faith touches, yet faith must still be honest","Because beginners cannot follow arguments","Because scripture needs no interpretation"],a:1,w:"Knowledge has become too plural for anyone to survey, so faith is justified as a whole, at a level before the specialist disciplines (pp. 7–10)."},
+ {q:"How are the question that a person is and the Christian answer related?",o:["The answer can be deduced from the question","They have nothing to do with each other","The question should be settled first and then set aside","They form a circle in which each conditions the other"],a:3,w:"The question makes real hearing possible, and only the answer brings the question fully to itself. The circle is to be kept (p. 11)."},
+ {q:"Transcendental experience is…",o:["An unthematic awareness of self and openness present in every spiritual act","A rare mystical state","A conclusion drawn from proofs","The feeling of being dependent on nature"],a:0,w:"It is co-present, necessary and unfailing in every act, though usually not reflected on (p. 20)."},
+ {q:"What do atheism and naive theism have in common, according to p. 63?",o:["Both accept the proofs of God","Both reject the natural sciences","Both picture God as one being among others","Both see God as holy mystery"],a:2,w:"One denies this God and the other thinks it can find him. Such a God does not exist."},
+ {q:"As a creature becomes more dependent on God, its autonomy…",o:["Shrinks","Stays the same","Disappears in the vision of God","Grows"],a:3,w:"Dependence on God and genuine reality vary in direct proportion (p. 79). Christ is the supreme case (p. 226)."},
+ {q:"What does the example of buying a banana show?",o:["That pleasure is sinful","That our free acts take place in a situation already shaped by the guilt of others","That poverty removes responsibility","That original sin is inherited biologically"],a:1,w:"The price may rest on social injustice we did not create but now share in (pp. 110–111). It illustrates how original sin marks our situation."},
+ {q:"In what sense is a no to God possible?",o:["As a real but self-contradictory act that relies on the yes it denies","As an equal alternative to yes","Only for people who know the word God","It is not possible at all"],a:0,w:"Freedom can refuse God, but the refusal affirms its own condition. Yes and no are not parallel (pp. 99, 102)."},
+ {q:"What does God communicate in his self-communication?",o:["True sentences about himself","A created power","Himself, in his own reality","Moral commandments"],a:2,w:"The giver in his own being is the gift (pp. 116, 120)."},
+ {q:"The supernatural existential is found in…",o:["Baptized Christians only","All who consciously believe in God","The saints","Every person, at least as an offer"],a:3,w:"It is an existential of everyone's concrete existence and is still unmerited grace (pp. 126–128)."},
+ {q:"Why is salvation history coextensive but not identical with world history?",o:["Because history also contains guilt and the refusal of God","Because salvation began with Abraham","Because only religious acts count for salvation","Because world history is an illusion"],a:0,w:"God's offer is present in all of history, and so is the freedom that can refuse it (pp. 142–144)."},
+ {q:"Categorical revelation is…",o:["A list of dogmas","The historical self-interpretation of transcendental revelation","Knowledge of God by natural reason","Revelation that applies to only one people"],a:1,w:"The inner self-offer of God needs history to become explicit. Where this succeeds purely and knows itself willed by God, we have special revelation (pp. 153–155)."},
+ {q:"What can transcendental Christology not do by itself?",o:["Describe human hope","Explain why we look for a saviour","Show that the absolute saviour is Jesus of Nazareth","Help us understand what we have found in Jesus"],a:2,w:"That he has come, and in this person, is known only from history (p. 211)."},
+ {q:"Which view of the Incarnation does Rahner call heretical?",o:["That the Logos became man","That closeness to God makes Jesus freer","That Jesus had a human will","That Jesus' humanity is only the garb in which God signals his presence"],a:3,w:"The church opposed this in docetism, Apollinarism, monophysitism and monothelitism. It is what people now reject as mythology (p. 226)."},
+ {q:"What must fundamental theology show about Jesus, according to pp. 245–246?",o:["That every gospel saying is authentic","That he understood himself as the final saviour and that his resurrection makes this credible","That he explicitly taught the Trinity","That his miracles broke the laws of nature"],a:1,w:"If these two theses are credible, the rest of Christology can be treated as the content of faith."},
+ {q:"How does the death of Jesus save?",o:["As the real symbol in which God's saving will becomes present and irrevocable","By changing the mind of an angry God","Only by giving a good example","By paying a ransom to the devil"],a:0,w:"The sign is set up by what it signifies, and brings it about (p. 284). God is himself the source of reconciliation (pp. 282–283)."},
+ {q:"Which three experiences does searching Christology appeal to?",o:["Beauty, truth and goodness","Guilt, shame and fear","Love of neighbour, readiness for death, hope in the future","Prayer, fasting and almsgiving"],a:2,w:"In each, a person who accepts existence resolutely is already looking for the absolute saviour (pp. 295–298)."},
+ {q:"What place does the doctrine of the church have in the hierarchy of truths?",o:["It is the core of Christianity","It is optional","It replaces Christology","It belongs to Christianity but is not its central truth"],a:3,w:"The centre is Jesus Christ, faith, love and trust in God's mystery (p. 324). Christianity is still essentially ecclesial (pp. 342–343)."},
+ {q:"Why can the church as a whole not lose Christ's truth?",o:["Because its leaders are holy","Because God's victory in Christ is irreversible, and the church is its continuing presence","Because it receives new revelations","Because bishops decide by majority"],a:1,w:"This is the Christological ground of the teaching office (pp. 379–381)."},
+ {q:"Why are sacraments not magic?",o:["Because they coerce neither God nor the person, and bear fruit only in free acceptance","Because they have no effect","Because only the words count","Because the minister must be holy"],a:0,w:"God's offer is unconditional, but it meets human freedom in faith, hope and love (pp. 414–415)."},
+ {q:"Which statement fits Rahner's eschatology?",o:["Heaven and hell are two equal outcomes","We know that some are lost","History as a whole ends well, and each person must still reckon with possible loss","It is certain that everyone will be saved"],a:2,w:"He rejects both the parallel of heaven and hell and a positive theoretical doctrine of universal salvation (pp. 435, 443–444)."}
+];
+
+let qOrder=QUIZ.map((_,i)=>i),right=0,answered=0;
+function renderQuiz(){right=0;answered=0;$("#quizList").innerHTML=qOrder.map((qi,k)=>{const Q=QUIZ[qi];return `<div class="q" data-q="${qi}"><div class="qn">Q${k+1}</div><div class="qt">${esc(Q.q)}</div><div class="opts">${Q.o.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div><div class="why" hidden></div></div>`}).join("");updScore()}
+function updScore(){$("#score").textContent=right+" / "+answered+" (of "+QUIZ.length+")"}
+$("#quizList").addEventListener("click",e=>{const b=e.target.closest("button.opt");if(!b)return;const box=b.closest(".q");if(box.dataset.done)return;box.dataset.done="1";const Q=QUIZ[+box.dataset.q],j=+b.dataset.j;answered++;box.querySelectorAll("button.opt").forEach(x=>{x.disabled=true;if(+x.dataset.j===Q.a)x.classList.add("right")});if(j===Q.a)right++;else b.classList.add("wrong");const w=box.querySelector(".why");w.hidden=false;w.innerHTML=(j===Q.a?"<b>Right.</b> ":"<b>Not quite.</b> ")+Q.w;updScore()});
+$("#qShuffle").onclick=()=>{for(let i=qOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qOrder[i],qOrder[j]]=[qOrder[j],qOrder[i]]}renderQuiz()};
+renderQuiz();
+
+const RECALL=[
+ ["Give the argument of the whole book in six sentences.","(1) Every person is a free hearer, open without limit to a mystery they cannot master (I–II). (2) That freedom can refuse God and acts in a world already marked by guilt (III). (3) Christianity says that this mystery gives itself to everyone in forgiving love (IV). (4) This offer has a history as wide as human history and becomes explicit in special revelation (V). (5) In Jesus, through his death and resurrection, offer and acceptance are one and irreversible (VI). (6) The church keeps this present, the sacraments bring it to the turning points of life, and eschatology says what it will finally be (VII–IX)."],
+ ["How can grace be offered to everyone and still be grace?","Gratuity does not depend on how many people receive something. It means that the gift is not owed. God creates the human openness so that he can give himself, and the gift is God himself, who can never be owed. So it can belong to every person's concrete existence as an existential and remain supernatural (pp. 123–128)."],
+ ["Explain how Rahner joins transcendental and historical Christology.","A person who hopes for God's final self-gift looks for it in history, where alone it could become irrevocable. This gives the idea of an absolute saviour. That he has come is learned only from Jesus' life, claim, death and resurrection. In practice the encounter comes first, and the transcendental reflection then shows why it can be believed. Each needs the other (pp. 206–212, 228–246, 279–282)."],
+ ["Is an anonymous Christian simply a Christian? Answer with Rahner's own distinctions.","No. Such a person really lives in the grace of Christ and can be justified, because they accept their existence, and so God's offer, without reservation. But they lack the explicit historical dimension: profession of faith, baptism, church. Rahner keeps the word Christian in its full sense for this explicit form, and he calls the boundary between the two fluid (pp. 176, 306)."],
+ ["Why does Rahner say the resurrection is neither revival nor only the disciples' faith?","Revival would return Jesus to the life that ends in death, but resurrection is the definitive validity of his whole existence before God. Reducing it to the disciples' faith would cut his cause loose from his person. He is risen also into their faith, but that faith knows itself set free by what has happened in Jesus himself, and the Easter experience is given to the disciples from without (pp. 266–268, 276–277)."],
+ ["Set out the three brief creeds and say why there are three.","Theological: the incomprehensible term of our transcendence, called God, gives himself in forgiving love, with its irreversible climax in Jesus Christ. Anthropological: we find ourselves only by risking ourselves for another, and in doing so touch the God who makes such love possible. Future-oriented: Christianity keeps open the question of the absolute future, which wills to give itself. Rahner suggests that they reflect Father, Son and Spirit, and adds that other creeds are possible beside them (pp. 454–459, all paraphrased)."]
+];
+$("#recallList").innerHTML=RECALL.map(r=>`<details class="recall"><summary>${esc(r[0])}</summary><div>${esc(r[1])}</div></details>`).join("");
+
+/* glossary */
+const GLOSS=[
+ ["a posteriori","Ch II","known through experience of the world."],
+ ["absolute future","Ch IX, Epilogue","God himself as the goal that gives itself, unlike any planned or partial future."],
+ ["aetiology","Ch III, V, IX","inference from the present to the beginning that must explain it, as in the Genesis stories; eschatology makes the matching move forward."],
+ ["anamnesis / memoria","Ch VI","memory, after Plato and Augustine; here the searching expectation that makes historical experience possible."],
+ ["apocatastasis","Ch IX","the doctrine that absolutely everyone will be saved; Rahner does not allow it as a positive theory."],
+ ["apocalyptic","Ch IX","speech that pictures the end as though reporting it in advance."],
+ ["categorical","throughout","belonging to the particular, historical, nameable order of things; the counterpart of transcendental."],
+ ["communicatio idiomatum","Ch VI","interchange of predicates: what belongs to either nature can be said of the one Christ."],
+ ["desiderium naturale","Ch VI","natural desire for the vision of God."],
+ ["entelechy","Ch VI","inner drive toward a goal; said of the Spirit in history."],
+ ["epikeia","Ch VII","fair departure from the letter of a law in a case it does not fit."],
+ ["eschatological","throughout","final and unsurpassable; not simply in the far future."],
+ ["existential / existentiell","p. 16 n.","structure of existence prior to freedom / its free personal realization."],
+ ["fides qua / fides quae","Ch VI","the act of believing / the content believed."],
+ ["Grundkurs","title","basic or foundational course; the first word of the German title."],
+ ["hypostatic union","Ch VI","the unity of divine and human nature in the one person (hypostasis) of the Logos."],
+ ["intuitu meritorum Christi","Ch VI","in view of the merits of Christ; a school formula that Rahner finds in need of explanation."],
+ ["iuris divini","Ch VII","of divine right; said of structures of the church that are permanently binding."],
+ ["kenosis","Ch VI","self-emptying; God's going out of himself in love."],
+ ["Kurzformel","Epilogue","brief formula or creed. The three German originals are on p. 460."],
+ ["monophysitism","Ch VI","the error that lets Christ's humanity be absorbed by his divinity; Rahner sees traces of it in ordinary piety."],
+ ["norma non normata","Ch VII","the norm that is not itself measured by another norm: scripture."],
+ ["obediential potency","Ch VI","the human openness to being taken up by God; for Rahner it is what human nature is."],
+ ["ontic / ontological","Ch VI","in terms of things / in terms of being as conscious and present to itself."],
+ ["opus operatum / operantis","Ch VIII","the sacrament as God's sure act / the recipient's act of faith."],
+ ["reditio in seipsum","Ch VI","return to oneself; the measure of a being's degree of being."],
+ ["reductio in mysterium","Ch VIII","leading everything back into mystery; the close of the chapter on Christian life."],
+ ["Selbstmitteilung","Ch IV, p. 460","self-communication."],
+ ["semeion","Ch VI","sign; the New Testament word for a miracle."],
+ ["signa rememorativa, demonstrativa, prognostica","Ch VIII","signs that recall Christ, effect grace now, and point to fulfilment (Aquinas)."],
+ ["simul justus et peccator","Ch VIII","at once justified and a sinner."],
+ ["sola gratia, fide, scriptura","Ch VII","by grace alone, by faith alone, by scripture alone."],
+ ["supernatural existential","Ch IV","God's self-offer as a permanent feature of every person's concrete existence."],
+ ["transcendental","throughout","belonging to the subject's unlimited openness, which is present in all its acts."],
+ ["unthematic","throughout","really experienced but not made an explicit object of thought."],
+ ["Vorgriff","Intro, Ch I","pre-apprehension: the spirit's reach beyond each object toward the whole of being."],
+ ["Woraufhin","p. 460","the term, or that toward which transcendence moves."]
+];
+$("#glossList").innerHTML=GLOSS.map(g=>`<div><dt class="lat">${esc(g[0])}</dt><dd>${esc(g[2])}<span class="mono">${esc(g[1])}</span></dd></div>`).join("");
+})();
+</script>
+</body>
+</html>
