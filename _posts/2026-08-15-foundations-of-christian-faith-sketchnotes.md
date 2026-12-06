@@ -1,5 +1,5 @@
 ---
-title: "Foundation of Christian Faith - studying sketchnotes"
+title: "Foundations of Christian Faith - studying sketchnotes"
 subtitle: "Karl Rahner’s introduction to the idea of Christianity on one page: map, spine, ten theses, flashcards and a quiz"
 category: rahner
 summary: >-
