@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Theological Investigations I Sketchbook | Gia Ân</title>
+<meta name="description" content="Study sketchnotes for Karl Rahner, Theological Investigations I: God, Christ, Mary and Grace: concept map, BRIDGE grid, key theses, eleven chapter sketchnotes, memory palace, foils, flashcards, quiz and glossary.">
+<link rel="icon" type="image/png" href="../images/favicon-64.png">
+<meta name="claude:search" content="A hand-drawn sketchnote study page for Karl Rahner's Theological Investigations volume I: God, Christ, Mary and Grace. Readers walk a concept map, learn a BRIDGE mnemonic grid, recite key theses with tap-to-reveal blanks, read eleven chapter sketchnotes, tour a church memory palace, flip flashcards and take a self-quiz. Looks like a dot-grid notebook with blue ink doodles and yellow highlighter; a study guide, revision sheet or reading companion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito+Sans:ital,wght@0,400;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE everyday study: warm, exact, a seminarian's working notebook
+   IDEA a dot-grid field notebook where a stone formula becomes a bridge to an open door
+   PICTURE hand-inked bridge doodle (B-R-I-D-G-E stones) in the hero; a long concept-map strip below
+   COLOUR white dot-grid paper, blue-black ink, fountain-pen blue, highlighter yellow, one grace-green check
+   TYPE Kalam for headings and doodle labels, Nunito Sans for reading, JetBrains Mono for page refs
+   LAYOUT laptop: title+thesis left, bridge right; phone: title, bridge, chips, then sections stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#fdfdfb,#12151b);--card:light-dark(#ffffff,#1a1e27);--ink:light-dark(#1c2230,#e8ebf2);--mut:light-dark(#596173,#a0a8b9);
+--rule:light-dark(#d9dee7,#2d3442);--dot:light-dark(#cdd4e0,#283040);--blue:light-dark(#1f4fd1,#8eacff);--hl:light-dark(#ffe14d,#8a7300);
+--hls:light-dark(#fff4b3,#3a3410);--good:light-dark(#1d7a4c,#6fd3a0);--bad:light-dark(#b3261e,#ff8a80);
+--fh:"Kalam","Segoe Print","Bradley Hand",cursive;--fb:"Nunito Sans",-apple-system,"Segoe UI",Roboto,sans-serif;--fm:"JetBrains Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);background-image:radial-gradient(var(--dot) 1.1px,transparent 1.3px);background-size:22px 22px;color:var(--ink);font:17px/1.6 var(--fb);overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3{font-family:var(--fh);line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(36px,5.6vw,56px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h2 .mk{background:linear-gradient(transparent 55%,var(--hl) 55%,var(--hl) 90%,transparent 90%);padding:0 .15em}
+h3{font-size:23px}
+p{margin:.4em 0 .9em}
+.pg{font-family:var(--fm);font-size:13px;color:var(--blue);white-space:nowrap}
+.mut{color:var(--mut)}
+.hl{background:var(--hls);padding:0 .2em;border-radius:3px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1.5px dashed var(--rule);background:color-mix(in srgb,var(--bg) 92%,transparent)}
+nav.scroll a{flex:none;font-family:var(--fh);font-size:17px;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:20px;border:1.5px solid var(--rule)}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--blue);color:var(--blue)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;backdrop-filter:blur(4px)}}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center}
+.hero .art{width:100%;height:auto}
+.quote{font-family:var(--fh);font-size:24px;border-left:4px solid var(--hl);padding:4px 0 4px 14px;margin:14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:15px;border:1.5px solid var(--blue);color:var(--blue);border-radius:18px;padding:4px 12px;background:var(--card)}
+.t{font-size:14px;border-radius:14px;padding:2px 10px;background:var(--hls);display:inline-block;margin:2px 4px 2px 0}
+.card{background:var(--card);border:1.5px solid var(--rule);border-radius:14px;padding:18px 20px}
+.scroll{overflow-x:auto}
+.map{width:1720px;height:330px;display:block}
+.svgt{font-family:var(--fh);fill:var(--ink)}
+.svgm{font-family:var(--fm);fill:var(--blue);font-size:13px}
+.ink{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+table.grid{border-collapse:collapse;width:100%;min-width:860px;background:var(--card);font-size:15px}
+.grid th,.grid td{border:1.5px solid var(--rule);padding:10px;vertical-align:top;text-align:left}
+.grid th{font-family:var(--fh);font-size:19px;font-weight:700}
+.grid td:first-child{font-family:var(--fh);font-size:18px;width:180px}
+.grid .L{font-size:30px;color:var(--blue);margin-right:6px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mn{font-family:var(--fh);font-size:26px;line-height:1.2}
+ol.props{padding-left:1.4em}
+ol.props li{margin:.55em 0}
+.blank{cursor:pointer;border-bottom:2px solid var(--blue);padding:0 .25em;border-radius:3px;background:var(--hls);transition:color .15s}
+.blank.hid{color:transparent;background:repeating-linear-gradient(90deg,var(--hls) 0 6px,var(--hl) 6px 8px);user-select:none}
+.blank:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button{font:600 15px var(--fb);color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--blue)}
+button.pri{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.part{margin-top:26px}
+.part>h3{font-size:26px;border-bottom:2px dashed var(--rule);padding-bottom:4px}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.ch{position:relative}
+.ch .top{display:flex;gap:12px;align-items:flex-start}
+.ch svg{flex:none;width:92px;height:70px}
+.ch .no{font-family:var(--fh);font-size:15px;color:var(--mut)}
+.ch h4{font-family:var(--fh);font-size:21px;line-height:1.15;margin:0 0 4px}
+.ch .claim{font-weight:700;margin:10px 0 6px}
+.ch ol{margin:0 0 8px;padding-left:1.25em;font-size:15.5px}
+.ch .hook{font-family:var(--fh);font-size:18px;color:var(--blue);margin-top:6px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;counter-reset:r}
+.room{border-left:4px solid var(--hl);padding:8px 12px;background:var(--card);border-radius:0 10px 10px 0}
+.room b{font-family:var(--fh);font-size:19px;font-weight:700;display:block}
+table.foes{border-collapse:collapse;width:100%;background:var(--card);font-size:15.5px}
+.foes th,.foes td{border-bottom:1.5px solid var(--rule);padding:10px 8px;text-align:left;vertical-align:top}
+.foes th{font-family:var(--fh);font-size:18px}
+.fcwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.flip{perspective:1200px;height:270px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;border:2px solid var(--rule);background:var(--card);padding:22px;display:flex;flex-direction:column;justify-content:center;overflow:auto}
+.face.b{transform:rotateY(180deg);border-color:var(--blue)}
+.face .q{font-family:var(--fh);font-size:clamp(21px,2.6vw,27px);line-height:1.25}
+.face small{color:var(--mut);font-size:13px;position:absolute;top:10px;left:16px}
+.bar{height:10px;background:var(--rule);border-radius:6px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .3s}
+select{font:16px var(--fb);min-height:44px;border-radius:10px;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);padding:6px 10px}
+label.ck{display:flex;gap:8px;align-items:center;font-size:15px}
+label.ck input{width:20px;height:20px}
+.qz{counter-reset:q}
+.qq{margin:0 0 14px}
+.qq .stem{font-weight:700;margin-bottom:8px}
+.qq .stem::before{counter-increment:q;content:counter(q) ". ";font-family:var(--fh);color:var(--blue);font-size:20px}
+.opts{display:grid;gap:6px}
+.opts button{text-align:left;font-weight:400}
+.opts button.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--card))}
+.opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.ex{font-size:15px;margin-top:8px;display:none}
+.qq.done .ex{display:block}
+.score{font-family:var(--fh);font-size:24px}
+details{background:var(--card);border:1.5px solid var(--rule);border-radius:12px;padding:12px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:700}
+dl.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px 22px;margin:0}
+.gl div{border-bottom:1.5px dashed var(--rule);padding:6px 0}
+.gl dt{font-weight:800}
+.gl dd{margin:2px 0 0;font-size:15.5px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.cols3{grid-template-columns:minmax(0,1fr)}.fcwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cols2{grid-template-columns:minmax(0,1fr)}body{font-size:16px}.foes thead{display:none}.foes tr{display:grid;padding:8px 0;border-bottom:1.5px solid var(--rule)}.foes td{border:0;padding:3px 0}.foes td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut)}}
+@media(prefers-reduced-motion:reduce){.flip .in{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blue)"/></marker>
+</defs></svg>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#map">One page</a><a href="#spine">BRIDGE</a><a href="#recite">Recite</a><a href="#chapters">Chapters</a><a href="#palace">Palace</a><a href="#foils">Foils</a><a href="#cards">Flashcards</a><a href="#quiz">Quiz</a><a href="#gloss">Glossary</a><a href="#edition">Edition</a>
+</nav>
+
+<header class="band"><div class="wrap hero">
+<div>
+<h1>Theological Investigations I: God, Christ, Mary and Grace</h1>
+<p>Karl Rahner's eleven essays (Preface dated Innsbruck, July 1954) cover the state of dogmatics, how dogma develops, the God of the New Testament, Christology, the two Marian dogmas, monogenism, nature and grace, uncreated grace and concupiscence.</p>
+<p><span class="hl">The habit that runs through all of them:</span> treat a received formula as a starting point, then press it until it shows God giving <em>himself</em> to a free, historical, embodied humanity that receives the gift as unearned.</p>
+<p class="quote">“Definitions are much less an end than a beginning.” <span class="pg">p. 10</span></p>
+<div class="chips"><span class="chip">1 · Learn BRIDGE first</span><span class="chip">2 · Walk the church once a day</span><span class="chip">3 · Recite the blanks aloud</span><span class="chip">4 · 10 flashcards, then the quiz</span></div>
+</div>
+<svg class="art" viewBox="0 0 420 270" role="img" aria-label="Doodle: a bridge of six lettered stones, B R I D G E, arching from a stone formula block to an open, lit door">
+<g filter="url(#wob)">
+<path class="ink" d="M10 222 H410" />
+<rect x="22" y="140" width="88" height="82" rx="4" fill="var(--card)" stroke="var(--blue)" stroke-width="2.2"/>
+<path class="ink" d="M30 160 H100 M30 176 H92 M30 192 H100 M30 208 H84" stroke-width="1.4"/>
+<path d="M330 64 L392 64 L392 222 L330 222 Z" fill="var(--hl)" opacity=".85"/>
+<path class="ink" d="M330 64 H392 V222 M330 64 V222"/>
+<path class="ink" d="M330 64 L304 80 V232 L330 222" fill="var(--card)"/>
+<path d="M392 120 L418 100 M392 150 L420 150 M392 180 L418 200" class="ink" stroke-width="1.6"/>
+<path class="ink" d="M110 170 Q210 50 310 170 L330 170" stroke-width="3"/>
+<path class="ink" d="M110 196 Q210 96 310 196" stroke-width="1.4" stroke-dasharray="5 6"/>
+<path class="ink" d="M150 222 V146 M270 222 V146" stroke-width="1.6"/>
+</g>
+<g font-family="Kalam,cursive" font-weight="700" font-size="17" text-anchor="middle" fill="var(--ink)">
+<circle cx="127" cy="152" r="13" fill="var(--hls)" stroke="var(--blue)" stroke-width="2"/><text x="127" y="158">B</text>
+<circle cx="160" cy="125" r="13" fill="var(--hls)" stroke="var(--blue)" stroke-width="2"/><text x="160" y="131">R</text>
+<circle cx="193" cy="112" r="13" fill="var(--hls)" stroke="var(--blue)" stroke-width="2"/><text x="193" y="118">I</text>
+<circle cx="227" cy="112" r="13" fill="var(--hls)" stroke="var(--blue)" stroke-width="2"/><text x="227" y="118">D</text>
+<circle cx="260" cy="125" r="13" fill="var(--hls)" stroke="var(--blue)" stroke-width="2"/><text x="260" y="131">G</text>
+<circle cx="293" cy="152" r="13" fill="var(--hls)" stroke="var(--blue)" stroke-width="2"/><text x="293" y="158">E</text>
+<text x="66" y="128" font-size="18">formula</text>
+<text x="362" y="52" font-size="18">beginning</text>
+<text x="210" y="252" font-size="16" font-weight="400" fill="var(--mut)">end … and beginning (pp. 10, 149)</text>
+</g>
+</svg>
+</div></header>
+
+<section class="band" id="map"><div class="wrap">
+<h2><span class="mk">The book on one page</span></h2>
+<p class="mut">Left to right in the volume's own order. The arch over the top is the method; the loop underneath ties the God of chapter 4 to the grace of chapters 9–10. Scroll sideways.</p>
+<div class="scroll card" style="padding:8px">
+<svg class="map" viewBox="0 0 1720 330" role="img" aria-label="Concept map of the eleven essays from method to concupiscence">
+<g id="mapg"></g>
+</svg>
+</div>
+</div></section>
+
+<section class="band" id="spine"><div class="wrap">
+<h2><span class="mk">The spine: BRIDGE × four subjects</span></h2>
+<p>Six moves Rahner makes again and again, crossed with the four subjects in the volume's subtitle. Read across a row to see one habit at work everywhere; read down a column to revise one subject.</p>
+<div class="scroll"><table class="grid">
+<thead><tr><th>Move</th><th>God <span class="pg">ch 4</span></th><th>Christ <span class="pg">ch 5</span></th><th>Mary <span class="pg">ch 6–7</span></th><th>Man &amp; grace <span class="pg">ch 8–11</span></th></tr></thead>
+<tbody>
+<tr><td><span class="L">B</span>Beginning, not end <span class="pg">ch 1, 3, 5</span></td><td>Read the New Testament word <i>theos</i> afresh rather than the textbook <i>De Deo</i></td><td>Chalcedon is a finish line and a starting line <span class="pg">p. 149</span></td><td>1854 and 1950 dogmas: ask what they mean, not only how they are proved</td><td>Push scholastic concepts further: uncreated grace, quasi-formal cause</td></tr>
+<tr><td><span class="L">R</span>Real history <span class="pg">ch 3, 7, 8</span></td><td>God acts freely in a historical dialogue <span class="pg">p. 105</span></td><td>Mysteries of his life and his death carry saving weight</td><td>Her free consent stands at the turning point of saving history</td><td>One origin, one history of guilt and salvation (monogenism)</td></tr>
+<tr><td><span class="L">I</span>In direct proportion <span class="pg">ch 2, 5</span></td><td>Nearness and distance grow together: <i>Deus semper major</i> <span class="pg">p. 20</span></td><td>Dependence on God and real autonomy rise together <span class="pg">p. 162</span></td><td>The most redeemed is the most free: office and holiness coincide</td><td>Grace deepens nature, never replaces it</td></tr>
+<tr><td><span class="L">D</span>Divine self-gift <span class="pg">ch 4, 9, 10</span></td><td>“God is love”: event of self-communication <span class="pg">p. 123</span></td><td>The Logos comes to be in what is other than himself</td><td>Redemption given to her whole person, first and fully</td><td>God gives <em>himself</em> as quasi-form; created grace follows</td></tr>
+<tr><td><span class="L">G</span>Gift, never owed <span class="pg">ch 9–11</span></td><td>Revelation is free speech, not cosmic necessity</td><td>Incarnation is the free goal of creation</td><td>Preservation is the most radical grace, not merit</td><td>Supernatural existential; pure nature a remainder; integrity preternatural</td></tr>
+<tr><td><span class="L">E</span>Embodied whole person <span class="pg">ch 6, 7, 11</span></td><td>Known as Father through the Son made flesh <span class="pg">p. 148</span></td><td>His humanity abides; <i>sarx</i> is our one flesh</td><td>Assumed body and soul: a new dimension, not a place</td><td>Concupiscence: the person never wholly absorbs the nature</td></tr>
+</tbody></table></div>
+<div class="cols3">
+<div class="card"><h3>Mnemonic</h3><p class="mn">“Rahner builds a <span class="hl">BRIDGE</span>: every formula opens a door.”</p><p class="mut" style="font-size:15px">Beginning · Real history · In direct proportion · Divine self-gift · Gift never owed · Embodied person</p></div>
+<div class="card"><h3>Core questions</h3><ol style="padding-left:1.2em;margin:0">
+<li>How can a closed revelation keep growing? <span class="pg">ch 3</span></li>
+<li>Whom does the New Testament mean by “God”? <span class="pg">ch 4</span></li>
+<li>How is Christ truly free before God? <span class="pg">ch 5</span></li>
+<li>Why is Mary the pattern of redemption? <span class="pg">ch 6–7</span></li>
+<li>How is grace both inward and unearned? <span class="pg">ch 9–11</span></li></ol></div>
+<div class="card"><h3>Exam definition</h3><p>In <i>Theological Investigations</i> I Rahner treats every dogmatic formula as an end that is also a beginning, re-reading God, Christ, Mary and grace as moments of the one free self-communication of the Father in Son and Spirit, received unexacted by a historical, bodily, free humanity.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="recite"><div class="wrap">
+<h2><span class="mk">Recite the key propositions</span></h2>
+<p class="mut">Paraphrased theses with printed pages. Tap a blank to reveal it, say it first.</p>
+<div class="row" style="margin-bottom:10px"><button class="pri" id="hideAll">Hide all</button><button id="showAll">Reveal all</button></div>
+<ol class="props card" id="props"></ol>
+</div></section>
+
+<section class="band" id="chapters"><div class="wrap">
+<h2><span class="mk">Chapter sketchnotes</span></h2>
+<p class="mut">Grouped into four parts for study. The parts follow the subtitle; Rahner himself does not divide the volume.</p>
+<div id="chWrap"></div>
+</div></section>
+
+<section class="band" id="palace"><div class="wrap">
+<h2><span class="mk">Memory palace: a village church</span></h2>
+<p>Walk in through the porch and out up the bell tower. One room for each chapter, in order.</p>
+<div class="rooms" id="rooms"></div>
+</div></section>
+
+<section class="band" id="foils"><div class="wrap">
+<h2><span class="mk">Opponents and foils</span></h2>
+<div class="scroll"><table class="foes"><thead><tr><th>Who or what</th><th>Claim or risk</th><th>Rahner's reply</th><th>Where</th></tr></thead><tbody id="foes"></tbody></table></div>
+</div></section>
+
+<section class="band" id="cards"><div class="wrap">
+<h2><span class="mk">Flashcards</span></h2>
+<div class="fcwrap">
+<div>
+<div class="flip" id="flip" tabindex="0" role="button" aria-label="Flashcard: click or press Space to flip">
+<div class="in"><div class="face f"><small id="fcMeta"></small><div class="q" id="fcQ"></div></div><div class="face b"><small>answer</small><div id="fcA"></div></div></div>
+</div>
+<div class="row" style="margin-top:12px"><button id="prev">← Prev</button><button id="flipB">Flip</button><button id="next">Next →</button></div>
+</div>
+<div class="card">
+<div class="row"><button id="again">Again</button><button class="pri" id="got">Got it ✓</button><button id="shuf">Shuffle</button></div>
+<div class="row" style="margin-top:12px"><label for="part">Part</label><select id="part"><option value="all">All parts</option><option value="A">A · Method (1–3)</option><option value="B">B · God &amp; Christ (4–5)</option><option value="C">C · Mary (6–7)</option><option value="D">D · Man &amp; grace (8–11)</option></select></div>
+<label class="ck" style="margin-top:12px"><input type="checkbox" id="miss"> Only cards I'm missing</label>
+<div class="bar"><i id="barI"></i></div>
+<p id="fcStat" class="mut" style="margin:0"></p>
+<p class="mut" style="font-size:14px">Space flips · ← → move · progress stays in this browser only</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="quiz"><div class="wrap">
+<h2><span class="mk">Self-quiz</span></h2>
+<div class="row" style="margin-bottom:12px"><span class="score" id="score">0 / 0</span><button id="qShuf">Shuffle questions</button><button id="qReset">Reset</button></div>
+<div class="qz cols2" id="qz"></div>
+<h3 style="margin-top:22px">Open recall</h3>
+<div id="open"></div>
+</div></section>
+
+<section class="band" id="gloss"><div class="wrap">
+<h2><span class="mk">Glossary</span></h2>
+<dl class="gl" id="gl"></dl>
+</div></section>
+
+<section class="band" id="edition"><div class="wrap">
+<h2><span class="mk">Edition note</span></h2>
+<div class="cols2">
+<div class="card"><h3>What this page is based on</h3>
+<p class="hl" style="display:block;padding:8px 10px">Rahner, Karl. <i>Theological Investigations</i>. Vol. 1, <i>God, Christ, Mary and Grace</i>. Translated by Cornelius Ernst. Baltimore: Helicon Press, 1961.</p>
+<p><i>Theological Investigations</i>, vol. I: <i>God, Christ, Mary and Grace</i>, translated with an Introduction by Cornelius Ernst, O.P. (Introduction pp. v–xix). Rahner's Preface (pp. xxi–xxii) is dated Innsbruck, July 1954. The essays first appeared in journals; the Preface says they were collected so they would actually be read.</p></div>
+<div class="card"><h3>Translator's material, kept apart</h3>
+<ul style="padding-left:1.2em;margin:0">
+<li>Ernst's Introduction explains <i>existential</i> (Rahner's <i>existenzial</i>, a structure of being human, versus <i>existenziell</i>, a personal act) and the supernatural existential.</li>
+<li>Ernst openly disagrees: in a footnote he calls the philosophical foundation of <i>Geist in Welt</i> “wholly unacceptable” to him (p. xiii), while praising what is built on it.</li>
+<li>Renderings to watch: <i>Explikation</i> → explication; <i>mit-geteilt</i> → com-municated (“formally stated” vs “formally communicated”, ch 3); <i>Sachverhalt</i> → entitative determination; <i>Heilsgeschichte</i> → saving history; <i>Hören</i> → hear and listen (p. 21).</li>
+<li>Ch 11: Ernst writes <i>concupiscentia</i> for Rahner's neutral <i>Konkupiszenz</i> and “concupiscence” for <i>Begierlichkeit</i> (p. 347 n.).</li>
+<li>Ch 4 leans on Kittel's <i>TWNT</i>; notes marked “Tr.” throughout are Ernst's, not Rahner's.</li>
+</ul></div>
+</div>
+</div></section>
+
+<script>
+{
+const P={A:"A · Method: the theologian's workshop",B:"B · God and Christ",C:"C · Mary",D:"D · Man and grace"};
+const DOOD={
+1:'<rect x="12" y="30" width="56" height="22" rx="2" fill="var(--hl)"/><path d="M12 30 L40 36 L68 30 M40 36 V52"/><path d="M40 34 V10"/><path d="M40 18 C32 11 25 13 23 18 C30 21 36 21 40 18 Z M40 14 C46 6 54 8 56 12 C50 15 44 16 40 14 Z"/>',
+2:'<rect x="30" y="6" width="20" height="10" fill="var(--hl)"/><rect x="8" y="28" width="18" height="10"/><rect x="31" y="28" width="18" height="10"/><rect x="54" y="28" width="18" height="10"/><path d="M40 16 V22 M17 22 H63 M17 22 V28 M40 22 V28 M63 22 V28"/><rect x="8" y="46" width="64" height="8"/>',
+3:'<rect x="18" y="6" width="44" height="48" rx="2"/><circle cx="52" cy="16" r="5" fill="var(--hl)"/><path d="M40 6 V54 M18 30 H62"/><path d="M22 50 C30 42 34 46 40 38 C46 30 52 36 58 28"/>',
+4:'<text x="8" y="26" font-size="19" fill="var(--ink)" stroke="none" font-family="serif">ὁ θεός</text><path d="M30 32 C34 44 44 48 54 44" marker-end="url(#ar)"/><text x="46" y="60" font-size="13" fill="var(--blue)" stroke="none" font-family="Kalam,cursive">Abba</text>',
+5:'<circle cx="32" cy="38" r="15"/><circle cx="48" cy="38" r="15" fill="var(--hl)" fill-opacity=".55"/><path d="M40 22 V5 M34 11 L40 5 L46 11"/>',
+6:'<path d="M12 30 Q40 2 68 30 Q61 25 54 30 Q47 25 40 30 Q33 25 26 30 Q19 25 12 30 Z" fill="var(--hl)"/><path d="M40 30 V50 Q40 56 34 54"/><path d="M8 40 l-3 6 M18 46 l-3 6 M66 42 l-3 6 M74 34 l-3 6"/>',
+7:'<path d="M18 30 L38 22 L58 30 L38 38 Z" fill="var(--hl)"/><path d="M18 30 V50 L38 58 V38 M58 30 V50 L38 58"/><path d="M38 28 V3 M32 9 L38 3 L44 9"/>',
+8:'<circle cx="34" cy="52" r="4" fill="var(--hl)"/><path d="M34 52 V36 M34 36 L18 22 M34 36 L50 22 M18 22 L10 10 M18 22 L24 8 M50 22 L44 8 M50 22 L58 10 M34 36 V12"/><path d="M66 56 V18 M74 56 V18 M66 26 H74 M66 40 H74" stroke-dasharray="3 3"/>',
+9:'<path d="M18 22 H62 L55 50 Q40 57 25 50 Z"/><path d="M22 36 H58 L55 50 Q40 57 25 50 Z" fill="var(--hl)"/><path d="M40 3 Q35 10 40 13 Q45 10 40 3 Z M28 8 Q25 13 28 15 Q31 13 28 8 Z" fill="var(--blue)"/>',
+10:'<circle cx="18" cy="16" r="9" fill="var(--hl)"/><path d="M29 20 L72 44 M26 27 L60 56 M31 13 L76 30"/><circle cx="54" cy="38" r="1.6" fill="var(--blue)"/><circle cx="62" cy="46" r="1.6" fill="var(--blue)"/><circle cx="48" cy="45" r="1.6" fill="var(--blue)"/>',
+11:'<path d="M40 8 V50 M28 52 H52 M12 18 H68"/><path d="M12 18 L4 34 H20 Z" fill="var(--hl)"/><path d="M68 18 L60 34 H76 Z"/><circle cx="40" cy="8" r="2.5"/>'
+};
+const CH=[
+{n:1,p:"A",t:"The Prospects for Dogmatic Theology",pg:"pp. 1–18",c:"Catholic dogmatics is orthodox but barely alive; the cure is more real dogmatic theology, not less.",s:["Textbooks have hardly moved since Billuart and the Wirceburgenses (p. 2).","Histories of dogma look backward; history should be theology done with the past.","Special studies, Mariology included, can become a convenient “alibi” for hard questions (p. 10).","No new concepts: a vicious circle of “Denzinger theology” (p. 4).","Definitions open rather than close; tradition merely stored “rots as the manna did” (p. 10).","No kerygmatic theology “by the side” (p. 7): the most scientific theology is the most preachable; dogmatics keeps its primogeniture over moral theology (p. 16)."],k:["Denzinger theology","cryptogamic heresy","kerygmatic theology","primogeniture"],h:"Manna kept overnight goes bad: tradition must be thought again, not stored."},
+{n:2,p:"A",t:"A Scheme for a Treatise of Dogmatic Theology",pg:"pp. 19–37",c:"A whole dogmatics re-planned around God's free self-revelation and man as its hearer.",s:["Formal theology first: the God–creature relation, the ever-greater God (p. 20).","Revelation in its bearer and in its hearer: cf. Hörer des Wortes (p. 21).","Fundamental theology: religion, non-Christian religions, Christianity, heresies.","Special dogmatics I: man as nature with a supernatural goal; Trinity treated within grace; Christology as anthropology; Mariology.","Special dogmatics II: sin, the Redeemer's mysteries, Cross and descent; the Church as “total sacrament” (p. 31); death; eschatology."],k:["formal theology","Deus semper major","total sacrament","theology of death"],h:"An architect's blueprint in which every room opens onto the listener."},
+{n:3,p:"A",t:"The Development of Dogma",pg:"pp. 39–77",c:"Dogma grows as the Spirit-led Church unfolds the one revelation already complete in Christ: change within the same identity.",s:["Occasion: the Assumption (1950); no a priori formula captures how development happens.","Every formula is true yet finite and can be surpassed; the Church has a memory.","Revelation “closed” with the Apostles (p. 48): its fulness is present in Christ, a saving event, not a heap of sentences.","Explication of the formally implicit and the virtually implicit (p. 58); God surveys every implication of his word.","The lover's experience unfolds into sentences: root and shoot live by each other (pp. 63–65).","A proposition is a window, not a package (p. 69); only the magisterium decides dogma versus theologoumenon (p. 75)."],k:["explication","formally / virtually implicit","theologoumenon","window, not package"],h:"Open a window; don't unwrap a parcel."},
+{n:4,p:"B",t:"Theos in the New Testament",pg:"pp. 79–148",c:"In the New Testament ‘ho theos’ signifies, not merely stands for, the Father: the personal God who freely gives himself in love.",s:["A theological a priori: natural knowledge of God makes man a hearer and revelation a grace (pp. 80–81).","Religion drifts to poly- and pantheism; Old Testament monotheism means Yahweh, a person who acts, is the unique God (p. 92).","The New Testament assumes God without proofs; Romans 1 is a “theological psychoanalysis” (p. 98).","God is He who Acts, is Free, and acts in historical Dialogue with men (p. 105).","“God is love”: a free event of self-communication, final in Christ (p. 123).","Thesis (p. 126): only six texts call Christ theos (p. 136); the Father is called ho theos seventy times to nineteen for patēr (p. 142); the liturgy prays to the Father (p. 148)."],k:["significatio vs suppositio","theological a priori","Greek vs Latin Trinity","historical dialogue"],h:"Whenever the New Testament says ‘God’, hear ‘Abba’."},
+{n:5,p:"B",t:"Current Problems in Christology",pg:"pp. 149–200",c:"Chalcedon is end and beginning: Christ's humanity is a real freedom before God, and Christology is anthropology surpassing itself.",s:["Every formula points beyond itself; theology's history is also a history of forgetting (p. 150).","Danger: a mythical god wearing human “livery” (p. 157), a “mono-existentialist” Christ (p. 160).","Dependence on God and genuine autonomy grow in direct, not inverse, proportion (p. 162).","Christology as self-transcending anthropology; anthropology as deficient Christology (p. 164).","Christ's consciousness: the vision follows from the union (the Galtier debate, p. 158).","The uniting unity grounds the diversity (pp. 181–83); agenda: mysteries of the life, soteriology beyond formal satisfaction (p. 192), cryptogamic heresies (p. 200)."],k:["hypostatic union","uniting / united unity","mono-existentialism","Ek-sistence"],h:"A threshold stone: one road ends, the next begins."},
+{n:6,p:"C",t:"The Immaculate Conception",pg:"pp. 201–213",c:"Mary is the most perfectly redeemed; preservation from original sin is the most radical redemption.",s:["Mary is intelligible only from Christ; her motherhood is a free act of faith in public saving history.","The formula: she who is most perfectly Redeemed (p. 206).","The unbaptized infant: original sin can coexist with God's saving will (pp. 207–08).","Mary is willed within the predestination of Christ himself (p. 209).","Our gap between existing and being justified has no meaning in her case (pp. 211–13)."],k:["preservative redemption","predestination","office and holiness"],h:"An umbrella opened before the first raindrop."},
+{n:7,p:"C",t:"The Interpretation of the Dogma of the Assumption",pg:"pp. 215–227",c:"The Assumption is Mary's complete redemption, body and soul: what all will receive, already given to her.",s:["The question is meaning, not proof.","She co-operates by receiving in faith, not by a “synergism” (p. 218).","Linked to the descent into hell and the resurrection of the flesh: the Risen One does not rise alone (Mt 27:52; p. 219).","Heaven is a new dimension of creation, not a place in our space (p. 226).","Since Easter full bodily fulfilment is “normal”, though not general (p. 226); refusing it is a theology of the Cross without glory."],k:["eschatology","already / not yet","theology of glory"],h:"A door opening onto a new dimension."},
+{n:8,p:"D",t:"Theological Reflexions on Monogenism",pg:"pp. 229–296",c:"Humanity's single history of sin and salvation requires a single origin; monogenism is theologically certain though not defined.",s:["Humani Generis (1950): polygenism cannot be reconciled with doctrine; monogenism is contained (mitgesagt), not defined (pp. 231–44).","Genesis 2–3 is open to monogenism; on exegesis alone only probable.","Community of salvation rests on community of stock: Christ shares our one flesh and history (p. 276).","A pre-personal situation of guilt for all can be set only at the origin, by one individual (p. 270).","Principle of economy: God does not do himself what creatures can do (p. 292).","Evolution and monogenism from one principle; the precursors died out, the “scaffolding” taken down (p. 296)."],k:["monogenism","mitgesagt","principle of economy","community of stock"],h:"One root, one family tree, scaffolding coming down."},
+{n:9,p:"D",t:"Concerning the Relationship between Nature and Grace",pg:"pp. 297–317",c:"Man is inwardly ordered to grace by a supernatural existential that is itself gift; ‘pure nature’ is a remainder concept.",s:["Against extrinsecism: grace as a superstructure outside experience (p. 298).","Against an unconditional natural desire (D. and the nouvelle théologie): grace would become owed (Denz 3018; p. 304).","God wills to share his love; man must be able to receive it as unexacted.","The supernatural existential: a real, abiding ordination to grace, present even in the lost (pp. 298–302).","Pure nature is a remainder concept (p. 313); no neat horizontal divides nature and grace (Dessauer; p. 314).","Potentia oboedientialis as real openness, not mere non-contradiction."],k:["extrinsecism","supernatural existential","Restbegriff","potentia oboedientialis"],h:"An open cup: even its openness is gift."},
+{n:10,p:"D",t:"Some Implications of the Scholastic Concept of Uncreated Grace",pg:"pp. 319–346",c:"God's self-gift (uncreated grace) is prior, as quasi-formal cause, to created grace, which disposes us for it.",s:["Scripture and Fathers: we have created gifts because the Spirit dwells in us (pp. 320–24).","Scholastics: God dwells in us because we have created grace (p. 324).","Grace begins glory, so borrow the ontology of the beatific vision (pp. 325–26).","In the vision God's own being takes the place of the species: quasi-formal causality (pp. 327–31).","Created grace is the ultimate disposition: a reciprocal priority (pp. 333–34); Trent's single formal cause stays intact (p. 342).","So proper, non-appropriated relations to the three Persons become thinkable (pp. 343–46)."],k:["uncreated / created grace","quasi-formal causality","dispositio ultima","appropriation"],h:"Light fills the air from the sun's presence (p. 338)."},
+{n:11,p:"D",t:"The Theological Concept of Concupiscentia",pg:"pp. 347–382",c:"Concupiscence is the person's failure ever wholly to absorb its nature: morally two-edged and natural, yet felt as what ought not to be.",s:["The textbook view: the sense appetite rebelling toward evil (p. 350); it mixes ascetic and dogmatic ideas.","Spontaneous desire is spiritual too; the fault line runs between person and nature, not sense and spirit (pp. 353, 364).","Definition: in this order the person never wholly absorbs its nature (pp. 368–69).","Bivalent: it slows evil choices as well as good ones, which explains venial sin (p. 370).","Integrity is freedom for total self-disposal; Adam's state was in a sense “more dangerous” (pp. 371–72).","With the supernatural existential it is felt as something that ought not to be (pp. 378–80)."],k:["concupiscentia","integrity","person / nature","bivalence"],h:"A blush while lying: nature resisting even the bad choice (p. 366)."}
+];
+const PROPS=[
+["Conciliar definitions are less an [end] than a [beginning].","p. 10"],
+["Tradition merely handed on without fresh effort [rots] like the [manna].","p. 10"],
+["Revelation [closed] with the Apostles because its [fulness] is present in Christ.","p. 48"],
+["A dogmatic proposition is a [window] onto the thing, not a [package].","p. 69"],
+["In the New Testament ho theos [signifies] the [Father], not merely stands for him.","p. 126"],
+["Radical dependence and genuine autonomy grow in [direct], not inverse, proportion.","p. 162"],
+["Christology is self-transcending [anthropology]; anthropology is deficient [Christology].","p. 164"],
+["Mary is she who is most perfectly [Redeemed].","p. 206"],
+["Heaven is a new [dimension] of creation, not a [place] in our space.","p. 226"],
+["A guilt-situation common to all can be set only at the [origin], by [one] individual.","p. 270"],
+["The ordination to grace is a supernatural [existential], itself [unexacted].","pp. 302–04"],
+["‘Pure nature’ is a [remainder] concept.","p. 313"],
+["Uncreated grace is prior to created grace as [form] to ultimate [disposition].","p. 334"],
+["Concupiscence: the [person] never wholly absorbs the [nature]; it is morally [bivalent].","pp. 369–70"]
+];
+const ROOMS=[
+["Porch noticeboard","Dusty textbooks pinned up beside a jar of manna turning green. A sprout pushes out of the Denzinger on the shelf."],
+["Narthex","An architect's blueprint on an easel: every room drawn with an ear at its door, the hearer of the Word."],
+["Font and window","A sapling grows from the font through a stained-glass window you can see through: root and shoot, window not package."],
+["Pulpit","Carved on the lectern: ho theos. Whoever reads it aloud says “Abba”, and six small Christ-texts hesitate in the margin."],
+["Chancel step","A worn threshold stone marked CHALCEDON: the end of the aisle and the first step up. Two linked rings hang above it."],
+["Lady chapel","Rain falls everywhere except under an umbrella opened over Mary's statue before the first drop."],
+["Chapel ceiling","The ceiling folds open into a new dimension, not upward into sky; her whole figure passes through."],
+["Baptistery","A family tree painted from a single root; workmen take down scaffolding beside it once the wall stands."],
+["Sacristy","An empty chalice already shaped to receive wine: openness that is itself a gift. A sign reads ‘remainder’."],
+["Sanctuary","A sunbeam fills the air with light because the sun is present; dust motes glow (created grace)."],
+["Bell-tower stair","A climber's heart reaches the top before his legs; a balance scale on the landing tips both ways."]
+];
+const FOES=[
+["Textbook ‘Denzinger theology’","Dogmatics as repeating defined formulas; orthodox but lifeless","Definitions are beginnings; think from the sources again","ch 1"],
+["Kerygmatic theology ‘by the side’","Leave scholastic theology as it is and add a preachable layer","The most scientific theology is the most kerygmatic","ch 1"],
+["Logical-deduction and ‘new revelation’ models","Development is either syllogism or fresh revelation","A third way: the Spirit-led Church unfolds a global, living grasp","ch 3"],
+["Greek and pagan theos","God as a predicate of the cosmos; drift to poly- or pantheism","The free, personal God of historical dialogue","ch 4"],
+["‘Latin’ start from the one essence","Trinity reached after the one God; Father as ‘God’ forgotten","Scripture's ho theos is the Father; Greek view is closer","ch 4, 10"],
+["Crypto-monophysitism","Christ's humanity a mere instrument or ‘livery’","A real human freedom: dependence and autonomy grow together","ch 5"],
+["Formal satisfaction theory alone","Worth of the act from the Person's dignity only","The death itself saves; a theology of death and descent","ch 5"],
+["Co-redemptrix ‘synergism’","Mary shares the work of redemption beside the Son","She co-operates by receiving in faith","ch 7"],
+["Protestant theology of the Cross","Glory is only promise, never already given","The Assumption shows glory already begun","ch 7"],
+["Polygenism","Many first parents","Cannot be reconciled with one history of guilt and grace","ch 8"],
+["Extrinsecism","Grace a superstructure; nature equals what we experience","Supernatural existential inside concrete man","ch 9"],
+["Unconditional natural desire (‘D.’, nouvelle théologie)","Nature itself demands vision","Then grace would be owed; the existential is gift","ch 9"],
+["Created-grace-first scholastics (Vasquez, Suarez, Galtier)","God dwells because created grace is given","God's quasi-formal self-gift is prior","ch 10"],
+["Bare appropriation","Relations to Father, Son, Spirit are only ways of speaking","Proper relations are thinkable and in possession","ch 10"],
+["‘Evil’ sensitive concupiscence; Augustinian Neoplatonism; Baius","Lower part rebels toward evil; freedom from it owed","Person/nature dualism, bivalent, natural; integrity a gift","ch 11"]
+];
+const FC=[
+["A","What three kinds of theological output does Rahner survey in ch 1?","Textbooks, histories of dogma, and special or marginal studies (pp. 1–10)."],
+["A","What does Rahner say happens to tradition that is merely conserved?","It rots like the manna in the desert (p. 10)."],
+["A","What is a ‘cryptogamic heresy’?","Heresy lived out unspoken, hidden in attitudes rather than stated (p. 14)."],
+["A","Why does Rahner reject a kerygmatic theology ‘by the side’?","Because the most scientific theology is itself the most kerygmatic (p. 7)."],
+["A","Which formal principle opens the Scheme of ch 2?","The ever-greater God, Deus semper major: nearness and distance grow together (p. 20)."],
+["A","How does the Scheme describe the Church?","As the total sacrament of Christ (p. 31)."],
+["A","What does ‘revelation closed with the Apostles’ mean positively?","Its fulness is present in Christ, a saving event, not a sum of sentences (p. 48)."],
+["A","Formally vs virtually implicit?","Formally: already in the proposition's sense. Virtually: drawn out with a second premise (p. 58)."],
+["A","What image does Rahner use for a dogmatic proposition?","A window opened onto the thing, not a package with fixed contents (p. 69)."],
+["B","What is Rahner's thesis about ho theos?","It signifies the Father in the New Testament, not merely stands for him (p. 126)."],
+["B","How many NT texts call Christ theos?","Six, all hesitant: Rom 9:5; Jn 1:1, 1:18, 20:28; 1 Jn 5:20; Tit 2:13 (p. 136)."],
+["B","Father called ho theos vs patēr in Trinitarian texts?","Seventy times ho theos, nineteen times patēr (p. 142)."],
+["B","Four marks of the NT personal God?","He Acts, is Free, acts in historical Dialogue, and tells us of himself (p. 105)."],
+["B","What is the heart of OT monotheism?","Yahweh, a person who acts in history, is the unique God (p. 92)."],
+["B","Why is Chalcedon ‘end and beginning’?","Every formula transcends itself toward the reality and must be re-thought (pp. 149–50)."],
+["B","State the ‘direct proportion’ principle.","Radical dependence on God and genuine autonomy grow together (p. 162)."],
+["B","Christology and anthropology?","Christology is self-transcending anthropology; anthropology is deficient Christology (p. 164)."],
+["B","What is the ‘livery’ danger?","A mythical god using humanity as clothing, so Christ has no real human freedom (p. 157)."],
+["C","Rahner's one-line formula for Mary?","She is the most perfectly Redeemed (p. 206)."],
+["C","What does the unbaptized-infant case show?","Original sin can coexist with God's saving will (pp. 207–08)."],
+["C","How is Mary predestined?","Within the predestination of Christ himself (p. 209)."],
+["C","Why is preservation the most radical redemption?","For her there is no gap between existing and being justified (pp. 211–13)."],
+["C","What is heaven, according to ch 7?","A new dimension of creation, not a place in our homogeneous space (p. 226)."],
+["C","What does ‘normal but not general’ mean?","Since Easter full bodily fulfilment is to be expected, not yet universal (p. 226)."],
+["D","Status of monogenism after Humani Generis?","Theologically certain; contained (mitgesagt) but not defined (pp. 231–44)."],
+["D","Rahner's indirect argument for monogenism?","A guilt-situation for all can be set only at the origin, by one individual (p. 270)."],
+["D","The principle of economy?","God does not do himself what he gave creatures power to do (p. 292)."],
+["D","What does ‘the scaffolding is taken down’ explain?","Why pre-human forms died out once humanity stood (p. 296)."],
+["D","What is extrinsecism?","Grace as a superstructure laid on a nature fully known by experience (p. 298)."],
+["D","Define the supernatural existential.","A real, abiding ordination to grace in every human being, itself unexacted (pp. 298–304)."],
+["D","Why is ‘pure nature’ a remainder concept?","It is what is left when the supernatural existential is thought away; never met pure (p. 313)."],
+["D","Uncreated vs created grace: which is prior?","God's quasi-formal self-gift; created grace is its ultimate disposition (p. 334)."],
+["D","What is quasi-formal causality?","God gives his own being as ‘form’ while remaining untouched and transcendent (pp. 329–31)."],
+["D","Define concupiscence (theological sense).","The person never wholly absorbs its nature by free decision (pp. 368–69)."],
+["D","Why is concupiscence ‘bivalent’?","It slows evil decisions as well as good ones (p. 370)."],
+["D","Why was Adam's state ‘more dangerous’?","Integrity gave full existential force to a bad decision too (p. 372)."]
+];
+const QZ=[
+["How does Rahner describe conciliar definitions in ch 1?",["A resting place for later thought","Much less an end than a beginning","Provisional opinions","Matters for historians only"],1,"Definitions open further thinking (p. 10)."],
+["What happens to tradition that is only conserved?",["It hardens into dogma","It becomes kerygma","It rots like the manna","It is lost from memory"],2,"It must be renewed from the sources (p. 10)."],
+["Revelation ‘closed with the Apostles’ means chiefly that…",["Nothing more can be understood","Its fulness is already present in Christ","The magisterium stopped teaching","Scripture alone counts"],1,"Closed because complete, not because frozen (p. 48)."],
+["A dogmatic proposition is like…",["A sealed package","A window onto the thing","A syllogism's conclusion","A legal contract"],1,"Its minimum can be fixed, not its maximum (p. 69)."],
+["How can the virtually implicit still be God's word?",["Theologians agree","God surveys all implications of his speech","The magisterium invents it","It never can"],1,"God foresees the virtualities of what he says (ch 3)."],
+["In the New Testament ‘ho theos’…",["Means the Trinity as one essence","Signifies the Father","Means Christ","Is a cosmic predicate"],1,"Rahner's thesis (p. 126)."],
+["How many NT texts apply theos to Christ?",["None","Three","Six","Seventy"],2,"Six, and hesitantly (p. 136)."],
+["The core of Old Testament monotheism is…",["One supreme being exists","Yahweh, a person who acts, is the unique God","The world is divine","God is unknowable"],1,"Based on Yahweh's saving deeds (p. 92)."],
+["The Christological principle of ch 5:",["Dependence and autonomy vary inversely","They grow in direct proportion","Autonomy excludes dependence","Dependence absorbs autonomy"],1,"The closer to God, the more truly oneself (p. 162)."],
+["Christology may be studied as…",["Pure metaphysics","Self-transcending anthropology","Comparative religion","Myth"],1,"And anthropology as deficient Christology (p. 164)."],
+["Rahner's formula for Mary:",["Co-redemptrix","Most perfectly Redeemed","Queen of heaven","Second Eve"],1,"It contains both dogmas (p. 206)."],
+["In ch 7 heaven is…",["A place above the sky","A new dimension of creation","A mental state only","Not yet real"],1,"Space follows saving history (p. 226)."],
+["After Humani Generis monogenism is…",["Defined dogma","Theologically certain, not defined","Freely debatable","Rejected"],1,"Contained (mitgesagt), assent in principle reformable (pp. 231–44)."],
+["The principle of economy says…",["God works miracles often","God does not do himself what creatures can do","Creation is cheap","Evolution is impossible"],1,"So repeated creation would be a ‘miracle’ (p. 292)."],
+["The supernatural existential is…",["Part of pure nature","A real ordination to grace, itself unexacted","Justifying grace","A legal decree only"],1,"Present even in the lost (ch 9)."],
+["‘Pure nature’ is…",["What we experience","A remainder concept","A heresy","Identical with grace"],1,"Restbegriff (p. 313)."],
+["Uncreated and created grace relate as…",["Effect to cause","Form to ultimate disposition","Two separate gifts","Name to thing"],1,"Reciprocal priority (pp. 333–34)."],
+["Concupiscence in the theological sense is…",["Sense appetite seeking evil","The person's failure to absorb its nature fully","Personal sin","Bodily pleasure"],1,"Bivalent and natural (pp. 368–70)."],
+["Why was Adam's state ‘more dangerous’?",["He lacked grace","Integrity gave full force to an evil choice too","He was ignorant","He was tempted more"],1,"Total self-disposal cuts both ways (p. 372)."]
+];
+const OPEN=[
+["Explain how dogma can develop if revelation closed with the last Apostle.","Closed means complete: the fulness is given in Christ as a saving event. The Church, led by the Spirit, unfolds a global, lived grasp (like a lover's experience) into propositions, formally or virtually implicit; propositions are windows whose full sense exceeds their stated minimum; only the magisterium decides what is dogma (ch 3, pp. 48–75)."],
+["Reconstruct the argument that ho theos signifies the Father, and give two consequences.","Usage: Father as ho theos 70× vs patēr 19×; only six hesitant texts for Christ, none for the Spirit (pp. 136–42). Consequences: the Greek view of the Trinity is closer to Scripture (p. 146); we are children of the Father; the liturgy prays to the Father through the Son (p. 148); preaching should follow suit."],
+["Why does a true Mediator need human freedom, and how does ‘direct proportion’ secure it?","A mediator must act before God as man, not be a divine puppet in ‘livery’. Because dependence on God and autonomy grow together, the closest union (hypostatic) yields the most real human freedom (pp. 157–64)."],
+["Show how chapters 9 and 10 avoid both extrinsecism and ‘owed’ grace.","Ch 9: the supernatural existential makes grace inward to concrete man, yet the existential itself is gift; pure nature is a remainder. Ch 10: God gives himself as quasi-form, prior to created grace; created grace is the disposition he makes for it. Inward, real, and never exacted."],
+["Why is concupiscence not ‘evil’, yet felt as what ought not to be?","It is the resistance of nature to the person's total self-disposal, braking both good and evil (bivalent, p. 370), natural to a material spirit. Yet in a man with the supernatural existential it contradicts his real calling and is felt as unnatural (pp. 378–80)."]
+];
+const GL=[
+["Denzinger theology","Theology that only repeats magisterial texts from the Enchiridion","ch 1"],
+["Cryptogamic heresy","Error lived in attitudes without being stated","ch 1, 5"],
+["Kerygmatic theology","Proposal for a separate preaching theology beside scholastic theology","ch 1"],
+["Deus semper major","God always greater than any formula drawn from the world","ch 2"],
+["Hörer des Wortes","‘Hearer of the Word’: man as listener for a possible revelation","ch 2"],
+["Explication","Unfolding what a revealed proposition contains","ch 3"],
+["Formally / virtually implicit","Contained in the sense itself / reached with a further premise","ch 3"],
+["Theologoumenon","A theological statement not (yet) dogma","ch 3"],
+["Significatio / suppositio","What a word means vs what it stands for in a sentence","ch 4"],
+["Theological a priori","Prior knowledge (incl. natural knowledge of God) we bring to Scripture","ch 4"],
+["Greek vs Latin view","Start from the Father vs from the one essence (de Régnon)","ch 4, 10"],
+["Hypostatic union","Union of divine and human natures in the person of the Logos","ch 5"],
+["Uniting vs united unity","The ground of union vs the resulting one; the first grounds the difference","ch 5"],
+["Mono-existentialism","Picture of Christ with no real human centre of acts","ch 5"],
+["Ek-sistence","Standing-out: the Logos existing in what is other than himself","ch 5"],
+["Preservative redemption","Redemption by being kept from original sin","ch 6"],
+["Synergism","Shared causal work in redemption (rejected for Mary)","ch 7"],
+["Monogenism / polygenism","Descent of all from one couple / from many","ch 8"],
+["Mitgesagt","‘Co-asserted’: contained in a statement without being its point","ch 8"],
+["Principle of economy","God does not do directly what creatures can do","ch 8"],
+["Extrinsecism","Grace as an outer layer on a self-contained nature","ch 9"],
+["Supernatural existential","Abiding real ordination of every person to grace","ch 9, 11"],
+["Restbegriff","‘Remainder concept’: pure nature as what is left once grace is thought away","ch 9"],
+["Potentia oboedientialis","Nature's openness to be raised by God","ch 9"],
+["Uncreated / created grace","God himself given / the created change in us","ch 10"],
+["Quasi-formal causality","God gives his own being as form without being changed","ch 10"],
+["Dispositio ultima","Final disposition that exists only with the form it disposes for","ch 10"],
+["Appropriation","Ascribing a common divine act to one Person by fittingness","ch 10"],
+["Concupiscentia","Spontaneous desire as nature not absorbed by the person","ch 11"],
+["Donum integritatis","Gift of integrity: freedom for total self-disposal","ch 11"],
+["Bivalent","Able to resist both good and evil decisions","ch 11"],
+["Beisichsein","Being present to oneself: knowledge as self-presence","ch 5, 10"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* concept map */
+const M=[["Ch 1–2","pp. 1–37","Theology must live","past Denzinger;","a new blueprint"],["Ch 3","pp. 39–77","How dogma grows","window,","not package"],["Ch 4","pp. 79–148","Who is ‘God’?","ho theos = Father,","self-giving love"],["Ch 5","pp. 149–200","Christ","Chalcedon as start;","real human freedom"],["Ch 6–7","pp. 201–227","Mary","most perfectly","redeemed, body & soul"],["Ch 8","pp. 229–296","Adam","one origin,","one history"],["Ch 9–10","pp. 297–346","Grace","existential +","God's own self-gift"],["Ch 11","pp. 347–382","Concupiscence","person vs nature;","bivalent"]];
+let mg="",bw=180,gap=34,x0=30,y0=96,bh=130;
+mg+='<g filter="url(#wob)"><path class="ink" d="M'+(x0+20)+' 70 Q860 -6 '+(x0+7*(bw+gap)+160)+' 70" marker-end="url(#ar)"/>';
+M.forEach((m,i)=>{const x=x0+i*(bw+gap);mg+='<rect x="'+x+'" y="'+y0+'" width="'+bw+'" height="'+bh+'" rx="10" fill="'+(i==2||i==6?"var(--hls)":"var(--card)")+'" stroke="var(--blue)" stroke-width="2"/>';if(i<7)mg+='<path class="ink" d="M'+(x+bw+4)+' '+(y0+bh/2)+' H'+(x+bw+gap-6)+'" marker-end="url(#ar)"/>'});
+const xa=x0+2*(bw+gap)+bw/2,xb=x0+6*(bw+gap)+bw/2;
+mg+='<path class="ink" d="M'+xa+' '+(y0+bh+4)+' Q'+((xa+xb)/2)+' 330 '+xb+' '+(y0+bh+6)+'" stroke-dasharray="7 6" marker-end="url(#ar)"/></g>';
+mg+='<text class="svgt" x="860" y="34" text-anchor="middle" font-size="19">every formula: an end that is a beginning</text>';
+mg+='<text class="svgt" x="'+((xa+xb)/2)+'" y="300" text-anchor="middle" font-size="18">God gives himself (pp. 123, 334)</text>';
+M.forEach((m,i)=>{const x=x0+i*(bw+gap)+14;mg+='<text class="svgm" x="'+x+'" y="'+(y0+24)+'">'+esc(m[0]+" · "+m[1])+'</text><text class="svgt" x="'+x+'" y="'+(y0+56)+'" font-size="21" font-weight="700">'+esc(m[2])+'</text><text class="svgt" x="'+x+'" y="'+(y0+84)+'" font-size="16">'+esc(m[3])+'</text><text class="svgt" x="'+x+'" y="'+(y0+106)+'" font-size="16">'+esc(m[4])+'</text>'});
+document.getElementById("mapg").innerHTML=mg;
+
+/* recite */
+const pr=document.getElementById("props");
+pr.innerHTML=PROPS.map(p=>'<li>'+esc(p[0]).replace(/\[([^\]]+)\]/g,'<span class="blank hid" tabindex="0" role="button">$1</span>')+' <span class="pg">'+p[1]+'</span></li>').join("");
+const tog=e=>{const b=e.target.closest(".blank");if(b)b.classList.toggle("hid")};
+pr.addEventListener("click",tog);
+pr.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("blank")){e.preventDefault();tog(e)}});
+document.getElementById("hideAll").onclick=()=>pr.querySelectorAll(".blank").forEach(b=>b.classList.add("hid"));
+document.getElementById("showAll").onclick=()=>pr.querySelectorAll(".blank").forEach(b=>b.classList.remove("hid"));
+
+/* chapters */
+document.getElementById("chWrap").innerHTML=Object.keys(P).map(k=>'<div class="part"><h3>'+P[k]+'</h3><div class="chs">'+CH.filter(c=>c.p===k).map(c=>'<article class="card ch"><div class="top"><svg viewBox="0 0 80 62" aria-hidden="true"><g filter="url(#wob)" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+DOOD[c.n]+'</g></svg><div><div class="no">Chapter '+c.n+' · <span class="pg">'+c.pg+'</span></div><h4>'+esc(c.t)+'</h4></div></div><p class="claim">'+esc(c.c)+'</p><ol>'+c.s.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><div>'+c.k.map(t=>'<span class="t">'+esc(t)+'</span>').join("")+'</div><p class="hook">⟶ '+esc(c.h)+'</p></article>').join("")+'</div></div>').join("");
+
+/* palace & foes & glossary */
+document.getElementById("rooms").innerHTML=ROOMS.map((r,i)=>'<div class="room"><b>'+(i+1)+'. '+esc(r[0])+' <span class="pg">ch '+(i+1)+'</span></b>'+esc(r[1])+'</div>').join("");
+document.getElementById("foes").innerHTML=FOES.map(f=>'<tr><td data-l="Who or what"><b>'+esc(f[0])+'</b></td><td data-l="Claim or risk">'+esc(f[1])+'</td><td data-l="Rahner\'s reply">'+esc(f[2])+'</td><td data-l="Where"><span class="pg">'+esc(f[3])+'</span></td></tr>').join("");
+document.getElementById("gl").innerHTML=GL.map(g=>'<div><dt>'+esc(g[0])+' <span class="pg">'+esc(g[2])+'</span></dt><dd>'+esc(g[1])+'</dd></div>').join("");
+
+/* flashcards */
+const KEY="ti1-flash-known";
+let known={};try{known=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){known={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(known))}catch(e){}};
+let order=FC.map((_,i)=>i),deck=[],pos=0;
+const fl=document.getElementById("flip"),partSel=document.getElementById("part"),miss=document.getElementById("miss");
+const build=()=>{const p=partSel.value;deck=order.filter(i=>(p==="all"||FC[i][0]===p)&&(!miss.checked||!known[i]));if(pos>=deck.length)pos=0;show()};
+const show=()=>{fl.classList.remove("on");const tot=FC.filter((c,i)=>partSel.value==="all"||c[0]===partSel.value);const kn=FC.filter((c,i)=>(partSel.value==="all"||c[0]===partSel.value)&&known[i]).length;
+document.getElementById("barI").style.width=(tot.length?100*kn/tot.length:0)+"%";
+document.getElementById("fcStat").textContent=kn+" of "+tot.length+" known"+(deck.length?" · card "+(pos+1)+" of "+deck.length:"");
+if(!deck.length){document.getElementById("fcQ").textContent="All cards in this set are marked known. Untick ‘missing’ or press Again on any card to review.";document.getElementById("fcA").textContent="";document.getElementById("fcMeta").textContent="";return}
+const c=FC[deck[pos]];document.getElementById("fcMeta").textContent="Part "+c[0]+(known[deck[pos]]?" · known ✓":"");document.getElementById("fcQ").textContent=c[1];document.getElementById("fcA").textContent=c[2]};
+const flip=()=>fl.classList.toggle("on");
+const mv=d=>{if(!deck.length)return;pos=(pos+d+deck.length)%deck.length;show()};
+fl.addEventListener("click",flip);
+document.getElementById("flipB").onclick=flip;
+document.getElementById("prev").onclick=()=>mv(-1);
+document.getElementById("next").onclick=()=>mv(1);
+document.getElementById("got").onclick=()=>{if(!deck.length)return;known[deck[pos]]=1;save();if(miss.checked){build()}else mv(1)};
+document.getElementById("again").onclick=()=>{if(!deck.length)return;delete known[deck[pos]];save();mv(1)};
+document.getElementById("shuf").onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}pos=0;build()};
+partSel.onchange=()=>{pos=0;build()};miss.onchange=()=>{pos=0;build()};
+document.addEventListener("keydown",e=>{const r=document.getElementById("cards").getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;const tg=e.target.tagName;if(tg==="SELECT"||tg==="INPUT"||(tg==="BUTTON"&&e.key===" ")||e.target.classList.contains("blank"))return;if(e.key===" "){e.preventDefault();flip()}else if(e.key==="ArrowRight")mv(1);else if(e.key==="ArrowLeft")mv(-1)});
+build();
+
+/* quiz */
+let qOrder=QZ.map((_,i)=>i),right=0,done=0;
+const qz=document.getElementById("qz"),sc=document.getElementById("score");
+const renderQ=(shuffle)=>{right=0;done=0;sc.textContent="0 / 0 answered";
+qz.innerHTML=qOrder.map(i=>{const q=QZ[i];let o=q[1].map((t,j)=>[t,j]);if(shuffle){for(let a=o.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[o[a],o[b]]=[o[b],o[a]]}}
+return '<div class="card qq" data-i="'+i+'"><div class="stem">'+esc(q[0])+'</div><div class="opts">'+o.map(x=>'<button data-j="'+x[1]+'">'+esc(x[0])+'</button>').join("")+'</div><p class="ex"><b class="res"></b> '+esc(q[3])+'</p></div>'}).join("")};
+qz.addEventListener("click",e=>{const b=e.target.closest("button[data-j]");if(!b)return;const box=b.closest(".qq");if(box.classList.contains("done"))return;const q=QZ[+box.dataset.i],ok=+b.dataset.j===q[2];
+box.classList.add("done");b.classList.add(ok?"ok":"no");box.querySelectorAll("button").forEach(x=>{if(+x.dataset.j===q[2])x.classList.add("ok")});
+box.querySelector(".res").textContent=ok?"Right.":"Not quite.";done++;if(ok)right++;sc.textContent=right+" / "+done+" answered · "+QZ.length+" questions"});
+document.getElementById("qShuf").onclick=()=>{for(let i=qOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qOrder[i],qOrder[j]]=[qOrder[j],qOrder[i]]}renderQ(true)};
+document.getElementById("qReset").onclick=()=>renderQ(false);
+renderQ(false);
+document.getElementById("open").innerHTML=OPEN.map((o,i)=>'<details><summary>'+(i+1)+'. '+esc(o[0])+'</summary><p>'+esc(o[1])+'</p></details>').join("");
+}
+</script>
+</body>
+</html>
