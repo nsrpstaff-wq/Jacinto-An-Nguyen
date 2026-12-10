@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sổ tay Kinh Dịch | Gia Ân</title>
+<meta name="description" content="Sổ tay học tập cho Kinh Dịch – Đạo của người quân tử của Nguyễn Hiến Lê: bản đồ, xương sống, mệnh đề, từng phần, bảng 64 quẻ, nhà ký ức, đối thủ, thẻ nhớ, trắc nghiệm và thuật ngữ.">
+<link rel="icon" type="image/png" href="../images/favicon-64.png">
+<meta name="claude:search" content="Sổ tay học dạng sketchnote cho cuốn Kinh Dịch – Đạo của người quân tử của Nguyễn Hiến Lê. Trang có bản đồ khái niệm, bảng xương sống ba nghĩa của Dịch, mệnh đề che chữ, thẻ từng phần và bảng 64 quẻ, nhà ký ức, thẻ nhớ lật, trắc nghiệm và thuật ngữ. Giao diện như trang sổ kẻ chấm với hình vẽ tay, sáng và tối. Còn gọi là study guide, flashcards, ghi chú đọc sách Chu Dịch.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pangolin&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a dot-grid notebook page; one 64rem column; leaves of paper per section; ink blue + jade green; map and grid scroll inside their own boxes. */
+:root{
+  --paper:#f5f5ef; --dot:#c9ccc0; --ink:#1d2733; --muted:#5b6672;
+  --blue:#2a4f9e; --blue-soft:#dfe7f6; --hl:#fff27a; --wine:#2f6f5e; --wine-soft:#e2efe9;
+  --leaf:#ffffff; --line:#d4d9de; --ok:#2f7a4a; --bad:#b3363f;
+  --f-hand:"Pangolin","Comic Sans MS",cursive;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#14181d; --dot:#2d353e; --ink:#e4e8ec; --muted:#9aa5b1;
+  --blue:#8fb0ff; --blue-soft:#1d2a45; --hl:#6b5e12; --wine:#7fcfb6; --wine-soft:#16302a;
+  --leaf:#1b2027; --line:#323a44; --ok:#7fd19c; --bad:#f08a92; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#14181d; --dot:#2d353e; --ink:#e4e8ec; --muted:#9aa5b1;
+  --blue:#8fb0ff; --blue-soft:#1d2a45; --hl:#6b5e12; --wine:#7fcfb6; --wine-soft:#16302a;
+  --leaf:#1b2027; --line:#323a44; --ok:#7fd19c; --bad:#f08a92; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background-color:var(--paper);background-image:radial-gradient(var(--dot) 1.1px,transparent 1.2px);background-size:22px 22px;color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
+.wrap{max-width:64rem;margin:0 auto}
+h1,h2,h3,.hand{font-family:var(--f-hand);font-weight:400;text-wrap:balance;line-height:1.15}
+h2{font-size:2.1rem;margin:0 0 .25rem;color:var(--ink)}
+h3{font-size:1.45rem;margin:0}
+p{margin:.4rem 0}
+.mono,.pg{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);letter-spacing:.01em}
+mark,.mk{background:linear-gradient(transparent 38%,var(--hl) 38%,var(--hl) 88%,transparent 88%);color:inherit;padding:0 .12em}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px;border-radius:4px}
+.doodle{width:56px;height:56px;color:var(--blue);flex:none}
+.doodle .hl{fill:var(--hl)}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1.5px dashed var(--line);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:.5rem max(16px,env(safe-area-inset-left,0px));overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+nav.toc a{display:inline-block;font-family:var(--f-hand);font-size:1.1rem;text-decoration:none;color:var(--ink);padding:.15rem .6rem;border-radius:999px;margin-right:.15rem}
+nav.toc a:hover{background:var(--blue-soft);color:var(--blue)}
+
+section{margin-top:3rem}
+.leaf{background:var(--leaf);border:1.5px solid var(--line);border-radius:6px 14px 8px 12px;padding:1.4rem clamp(1rem,3vw,2rem);box-shadow:2px 3px 0 var(--line)}
+.sec-head{display:flex;align-items:flex-end;gap:.8rem;margin-bottom:1rem;flex-wrap:wrap}
+.sec-head .num{font-family:var(--f-hand);font-size:1.1rem;color:var(--wine);border:1.5px solid var(--wine);border-radius:50%;width:2.1rem;height:2.1rem;display:grid;place-items:center;flex:none}
+.sec-head .sub{color:var(--muted);font-size:.95rem;flex-basis:100%}
+
+/* hero */
+.hero{padding-top:2.2rem;display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center}
+.hero .kicker{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--wine)}
+.hero h1{font-size:clamp(2.6rem,7vw,4.4rem);margin:.2rem 0 .4rem;color:var(--ink)}
+.hero h1 .ink{color:var(--blue)}
+.hero .by{font-family:var(--f-hand);font-size:1.35rem;color:var(--muted)}
+.hero .thesis{max-width:40rem;font-size:1.06rem}
+.hero .quote{font-family:var(--f-hand);font-size:1.6rem;color:var(--wine);margin:1rem 0 .2rem}
+.hero-art{width:min(230px,40vw);height:auto;color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.chip{font-family:var(--f-hand);font-size:1.08rem;border:1.5px solid var(--blue);color:var(--blue);background:var(--leaf);border-radius:999px;padding:.15rem .8rem;transform:rotate(-.6deg)}
+.chip:nth-child(even){transform:rotate(.7deg)}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.hero-art{justify-self:start;width:150px}}
+
+/* seal */
+.seal{display:inline-grid;place-items:center;width:3.2rem;height:3.2rem;border:2.5px solid var(--wine);color:var(--wine);border-radius:6px;font-family:var(--f-hand);font-weight:700;font-size:.95rem;line-height:1;transform:rotate(-4deg);text-align:center}
+/* epigraph */
+.epi{margin:2.2rem auto .6rem;max-width:46rem;text-align:center;position:relative;padding:1.2rem 1rem}
+.epi::before,.epi::after{content:"";display:block;height:2px;width:7rem;margin:0 auto;background:var(--blue);opacity:.45;border-radius:2px}
+.epi blockquote{margin:1rem 0 .6rem;font-family:"Dancing Script","Patrick Hand",cursive;font-weight:700;font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;color:var(--blue);text-wrap:balance}
+.epi cite{display:block;font-style:normal;font-family:var(--f-mono);font-size:.8rem;color:var(--muted);margin-bottom:1rem}
+
+/* map */
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px}
+.map{display:block;min-width:1500px;height:auto}
+.map text{font-family:var(--f-hand);fill:var(--ink)}
+.map .t1{font-size:16px}
+.map .t2{font-size:15px;fill:var(--muted)}
+.map .pgx{font-family:var(--f-mono);font-size:11px;fill:var(--wine)}
+.map .box{fill:var(--leaf);stroke:var(--ink);stroke-width:1.6}
+.map .box.key{fill:var(--hl)}
+.map .arr{fill:none;stroke:var(--blue);stroke-width:2}
+.map .grp{font-size:17px;fill:var(--wine)}
+.hint{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+
+/* spine grid */
+table.grid{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;font-size:.92rem}
+.grid th,.grid td{border-bottom:1.5px dashed var(--line);padding:.6rem .7rem;vertical-align:top;text-align:left}
+.grid thead th{font-family:var(--f-hand);font-weight:400;font-size:1.2rem;border-bottom:2px solid var(--ink)}
+.grid thead th.huu{color:var(--wine)} .grid thead th.vo{color:var(--blue)}
+.grid tbody th{font-family:var(--f-hand);font-weight:400;font-size:1.2rem;white-space:nowrap}
+.grid td.vo{background:var(--blue-soft)}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.2rem}
+@media (max-width:760px){.cards3{grid-template-columns:1fr}}
+.note{border:1.5px solid var(--ink);border-radius:10px 4px 12px 6px;padding:1rem;background:var(--leaf);min-width:0}
+.note h3{color:var(--wine);margin-bottom:.4rem}
+.note.big .hand{font-size:1.65rem;color:var(--blue);line-height:1.2}
+.note ol{padding-left:1.2rem;margin:.3rem 0}
+
+/* propositions */
+.tools{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 1rem}
+.btn{border:1.5px solid var(--ink);background:var(--leaf);color:var(--ink);border-radius:8px;padding:.3rem .8rem;font-size:.92rem}
+.btn:hover{background:var(--blue-soft)}
+.btn.primary{background:var(--blue);color:var(--leaf);border-color:var(--blue)}
+ol.props{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+ol.props li{counter-increment:p;display:grid;grid-template-columns:2.2rem 1fr;gap:.4rem;align-items:start}
+ol.props li::before{content:counter(p);font-family:var(--f-hand);font-size:1.3rem;color:var(--wine);text-align:center}
+.blank{border:none;border-bottom:2px solid var(--blue);background:var(--blue-soft);color:var(--blue);border-radius:3px 3px 0 0;padding:0 .3rem;font:inherit;font-weight:600;min-width:4.5rem}
+.blank.hid{color:transparent;user-select:none}
+.blank.hid::after{content:"?";color:var(--blue)}
+
+/* chapters */
+.part{margin-top:1.6rem}
+.part-title{font-family:var(--f-hand);font-size:1.5rem;color:var(--wine);border-bottom:2px solid var(--wine);display:inline-block;margin-bottom:.8rem;padding-right:1rem}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1rem}
+.ch{background:var(--leaf);border:1.5px solid var(--line);border-radius:12px 6px 10px 8px;padding:1rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.ch-top{display:flex;gap:.7rem;align-items:flex-start}
+.ch-top .doodle{width:52px;height:52px}
+.ch .no{font-family:var(--f-mono);font-size:.75rem;color:var(--wine)}
+.ch h3{font-size:1.3rem}
+.ch .claim{font-weight:600}
+.ch ol{margin:0;padding-left:1.15rem;font-size:.92rem}
+.ch ol li{margin:.15rem 0}
+.terms{display:flex;flex-wrap:wrap;gap:.3rem}
+.term{font-size:.78rem;border:1px solid var(--blue);color:var(--blue);border-radius:999px;padding:.05rem .55rem}
+.hook{font-family:var(--f-hand);font-size:1.15rem;color:var(--wine);margin-top:auto}
+
+/* palace */
+ol.palace{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));gap:.8rem}
+ol.palace li{border-left:3px solid var(--blue);padding:.3rem .8rem;background:var(--leaf);border-radius:0 8px 8px 0}
+ol.palace .room{font-family:var(--f-hand);font-size:1.2rem;color:var(--blue)}
+ol.palace .ess{font-family:var(--f-mono);font-size:.72rem;color:var(--wine)}
+
+/* foes */
+.foes{display:grid;gap:.8rem}
+.foe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:1rem;border-bottom:1.5px dashed var(--line);padding-bottom:.8rem}
+.foe:last-child{border-bottom:none}
+.foe .lbl{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.foe h3{font-size:1.25rem;color:var(--wine)}
+.foe .reply{border-left:3px solid var(--blue);padding-left:.7rem}
+@media (max-width:720px){.foe{grid-template-columns:1fr;gap:.3rem}}
+
+/* flashcards */
+.fc-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.8rem}
+.fc-bar select,.fc-bar label{font:inherit;font-size:.9rem}
+select{border:1.5px solid var(--ink);border-radius:8px;background:var(--leaf);color:var(--ink);padding:.25rem .4rem}
+.prog{height:10px;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--leaf);flex:1 1 10rem;min-width:8rem}
+.prog i{display:block;height:100%;width:0;background:var(--hl);transition:width .3s}
+.fc-stage{perspective:1200px}
+.fc{position:relative;width:100%;min-height:15rem;border:none;background:none;padding:0;text-align:left;color:inherit}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid var(--ink);border-radius:14px 6px 12px 8px;background:var(--leaf);padding:1.4rem 1.4rem 2.2rem;display:flex;flex-direction:column;justify-content:center;gap:.6rem;transition:transform .45s}
+.fc .back{transform:rotateY(180deg);background:var(--blue-soft)}
+.fc.flip .front{transform:rotateY(180deg)} .fc.flip .back{transform:rotateY(360deg)}
+.fc .q{font-family:var(--f-hand);font-size:clamp(1.4rem,3.5vw,1.9rem);line-height:1.25}
+.fc .a{font-size:1.02rem}
+.fc .meta{position:absolute;left:1.4rem;right:1.4rem;bottom:.6rem;display:flex;justify-content:space-between}
+.fc-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem;justify-content:center}
+.fc-empty{padding:2rem;text-align:center;font-family:var(--f-hand);font-size:1.4rem;color:var(--ok)}
+@media (prefers-reduced-motion:reduce){.fc .face{transition:none}}
+
+/* quiz */
+.qz{display:grid;gap:1rem}
+.qq{border:1.5px solid var(--line);border-radius:10px;padding:1rem;background:var(--leaf)}
+.qq .stem{font-weight:600;margin-bottom:.5rem}
+.qq .opts{display:grid;gap:.4rem}
+.opt{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:.45rem .7rem;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--leaf))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--leaf))}
+.qq .ex{margin-top:.5rem;font-size:.92rem;border-left:3px solid var(--blue);padding-left:.7rem}
+.score{font-family:var(--f-hand);font-size:1.5rem;color:var(--blue)}
+details.rec{border:1.5px solid var(--ink);border-radius:10px;padding:.7rem 1rem;background:var(--leaf);margin-top:.7rem}
+details.rec summary{cursor:pointer;font-weight:600}
+details.rec[open] summary{margin-bottom:.4rem}
+
+/* glossary */
+dl.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:.4rem 1.4rem;margin:0}
+dl.gl div{padding:.5rem 0;border-bottom:1.5px dashed var(--line)}
+dl.gl dt{font-family:var(--f-hand);font-size:1.25rem;color:var(--blue)}
+dl.gl dd{margin:0;font-size:.92rem}
+
+.ed ul{padding-left:1.2rem}
+.ed li{margin:.35rem 0}
+footer{margin-top:2.5rem;color:var(--muted);font-size:.85rem;text-align:center}
+</style>
+<script>
+  if (window.top === window.self) {
+    var gc = document.createElement('script');
+    gc.async = true; gc.src = 'https://gc.zgo.at/count.js';
+    gc.setAttribute('data-goatcounter', 'https://jacintogiaannguyen.goatcounter.com/count');
+    document.head.appendChild(gc);
+  }
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+</svg>
+
+<div class="wrap">
+
+<header class="hero" id="top">
+  <div>
+    <div class="kicker">Sổ tay học · Nguyễn Hiến Lê nghiên cứu và chú dịch · NXB Văn Học (tái bản)</div>
+    <h1>Kinh Dịch <span class="ink">đạo của người quân tử</span></h1>
+    <div class="by">Phần I Giới thiệu (6 chương) · Phần II dịch 64 quẻ và Hệ từ truyện · 528 trang</div>
+    <p class="thesis">Kinh Dịch khởi đầu là một <b>sách bói</b>. Trong ba bốn trăm năm, một <mark>phái Dịch học khuyết danh</mark> đã gài tư tưởng Khổng và Lão vào đó, biến nó thành một triết lí. Vũ trụ quan của triết lí ấy giống Lão mà không phải Lão; nhân sinh quan giống Khổng mà không hẳn là Khổng. Dịch có ba nghĩa: giao dịch, biến dịch và bất dịch, và cả ba thu về <mark>trung chính</mark>, rồi về một chữ <b>Thời</b>. Nguyễn Hiến Lê gác phần bói toán, huyền bí sang bên và đọc Dịch như một đạo xử thế: lạc quan, thực tế, dạy người ta tự cường mà biết lúc nào nên ngừng.</p>
+    <p class="quote">“Tôi cho đạo Dịch là đạo của người quân tử” <span class="pg">tr. 178</span></p>
+    <div class="chips" aria-label="Cách học">
+      <span class="chip">① Thuộc tám quẻ đơn trước tiên</span>
+      <span class="chip">② Học chương IV như học định nghĩa hình học</span>
+      <span class="chip">③ Mỗi ngày đọc 2–3 quẻ, đối chiếu lại chương IV</span>
+      <span class="chip">④ Gom mọi quẻ về một câu hỏi: thời này nên làm gì?</span>
+    </div>
+  </div>
+  <svg class="hero-art" viewBox="0 0 220 220" aria-hidden="true">
+    <g filter="url(#wob)" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="110" cy="110" r="78"/>
+      <path d="M110 32 a39 39 0 0 1 0 78 a39 39 0 0 0 0 78" />
+      <path d="M110 32 a39 39 0 0 1 0 78 a39 39 0 0 0 0 78 a78 78 0 0 1 0 -156z" style="fill:var(--hl);opacity:.85"/>
+      <circle cx="110" cy="71" r="8" style="fill:var(--paper)"/>
+      <circle cx="110" cy="149" r="8" style="fill:var(--ink)"/>
+      <path d="M20 20 h34 M20 30 h34 M20 40 h13 M41 40 h13" stroke="var(--wine)"/>
+      <path d="M166 180 h34 M166 190 h13 M187 190 h13 M166 200 h34" stroke="var(--wine)"/>
+    </g>
+  </svg>
+</header>
+
+<nav class="toc" aria-label="Mục lục trang">
+  <a href="../../2026/07/kinh-dich-nguyen-hien-le/" target="_top" style="font-weight:700">← Về trang chính</a>  <a href="#map">Bản đồ</a><a href="#spine">Xương sống</a><a href="#props">Mệnh đề</a><a href="#chapters">Từng phần</a><a href="#palace">Nhà ký ức</a><a href="#foes">Đối thủ</a><a href="#cards">Thẻ nhớ</a><a href="#quiz">Trắc nghiệm</a><a href="#gloss">Thuật ngữ</a><a href="#edition">Ấn bản</a>
+</nav>
+
+<section id="map">
+  <div class="sec-head"><span class="num">1</span><h2>Cả cuốn sách trên một trang</h2><span class="sub">Từ một sách bói đến một đạo sống. Ô tô vàng là chỗ lập luận chốt lại.</span></div>
+  <div class="leaf scrollx" tabindex="0" aria-label="Bản đồ khái niệm, cuộn ngang">
+    <svg class="map" viewBox="0 0 1560 560" role="img" aria-labelledby="mapT">
+      <title id="mapT">Bản đồ khái niệm cuốn Kinh Dịch – Đạo của người quân tử</title>
+      <g id="mapg"></g>
+    </svg>
+  </div>
+  <p class="hint">Cuộn ngang để xem hết. Tên chương và số trang là của sách; cách vẽ thành ô là của trang này.</p>
+</section>
+
+<section id="spine">
+  <div class="sec-head"><span class="num">2</span><h2>Xương sống: ba nghĩa của Dịch thu về một chữ Thời</h2><span class="sub">Ba hàng đầu là đạo trời (chương V). Ba hàng sau là việc người (chương IV và VI). Mỗi tầng dựa lên tầng trước.</span></div>
+  <div class="leaf scrollx" tabindex="0">
+    <table class="grid">
+      <thead><tr><th scope="col">Tầng</th><th scope="col" class="vo">Ý chính</th><th scope="col">Quẻ minh họa</th><th scope="col" class="huu">Câu Hán-Việt</th><th scope="col">Nguyễn Hiến Lê nhận xét</th></tr></thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+  <div class="cards3">
+    <div class="note big"><h3>Câu nhớ</h3><p class="hand">Ba Dịch, một Thời<br><mark>Giao</mark> · <mark>Biến</mark> · <mark>Bất</mark> → <mark>Thời</mark></p><p class="mono">Giao dịch: âm dương gặp nhau mà thành (tr. 114–121) · Biến dịch: động thì biến, biến thì hóa (tr. 121–125) · Bất dịch: luật thịnh suy, phản phục không đổi (tr. 125–130) → trung chính gồm trong chữ Thời (tr. 167–174)</p></div>
+    <div class="note"><h3>Ba câu hỏi lõi</h3><ol><li>Một sách bói đã thành sách triết như thế nào, và ai làm việc đó? <span class="pg">tr. 11–61</span></li><li>Vũ trụ biến hóa theo luật gì? <span class="pg">tr. 105–135</span></li><li>Biết luật ấy rồi, người quân tử sống ra sao? <span class="pg">tr. 136–178</span></li></ol></div>
+    <div class="note"><h3>Định nghĩa ngắn gọn</h3><p>Theo Nguyễn Hiến Lê, Kinh Dịch là một sách bói dựng trên âm dương mà một phái Dịch học đời Chiến Quốc – Hán biến thành triết lí. Vũ trụ biến hóa theo ba nghĩa giao dịch, biến dịch, bất dịch; người quân tử theo đó mà giữ <b>trung chính</b> và <b>tùy thời</b>, nên ông gọi đạo Dịch là “đạo của người quân tử”.</p></div>
+  </div>
+  <p class="hint">“Ba Dịch, một Thời” là câu nhớ do trang đặt ra. Các thuật ngữ và câu Hán-Việt là của sách.</p>
+</section>
+
+<section id="props">
+  <div class="sec-head"><span class="num">3</span><h2>Đọc thuộc các mệnh đề chính</h2><span class="sub">Diễn đạt lại để dễ nhớ. Chạm vào ô trống để hiện chữ.</span></div>
+  <div class="leaf">
+    <div class="tools"><button class="btn" id="hideAll" type="button">Ẩn tất cả</button><button class="btn" id="showAll" type="button">Hiện tất cả</button></div>
+    <ol class="props" id="propList"></ol>
+  </div>
+</section>
+
+<section id="chapters">
+  <div class="sec-head"><span class="num">4</span><h2>Sketchnote từng phần</h2><span class="sub">Sáu chương của Phần I, rồi 64 quẻ gom thành sáu nhóm theo thứ tự, rồi Hệ từ truyện và lời cuối sách. Mỗi thẻ có luận điểm, các bước, thuật ngữ và một móc gợi nhớ ⟶.</span></div>
+  <div id="chapterParts"></div>
+  <details class="rec" style="margin-top:1.4rem"><summary>Bảng 64 quẻ một dòng (theo lời tóm tắt của tác giả trong Mục lục, diễn đạt lại)</summary><ol id="hexList" style="columns:2 18rem;column-gap:2rem;padding-left:1.6rem;font-size:.92rem"></ol></details>
+</section>
+
+<section id="palace">
+  <div class="sec-head"><span class="num">5</span><h2>Ngôi chùa làng ký ức</h2><span class="sub">Đi từ cổng tam quan, qua sân, vào chánh điện, ra nhà sau, xuống bến rồi về tháp chuông. Mỗi chỗ ứng với một thẻ, theo đúng thứ tự.</span></div>
+  <div class="leaf"><ol class="palace" id="palaceList"></ol></div>
+</section>
+
+<section id="foes">
+  <div class="sec-head"><span class="num">6</span><h2>Đối thủ và đối trọng</h2><span class="sub">Những cách đọc Kinh Dịch mà Nguyễn Hiến Lê bác bỏ, sửa lại hoặc dè dặt.</span></div>
+  <div class="leaf foes" id="foeList"></div>
+</section>
+
+<section id="cards">
+  <div class="sec-head"><span class="num">7</span><h2>Thẻ nhớ</h2><span class="sub">Nhấp vào thẻ hoặc nhấn Space để lật. Dùng ← → để chuyển thẻ. Tiến độ được lưu trong trình duyệt này.</span></div>
+  <div class="leaf">
+    <div class="fc-bar">
+      <label for="fcPart">Nhóm</label>
+      <select id="fcPart"><option value="all">Tất cả</option><option value="I">Phần I · Giới thiệu</option><option value="Q">Phần II · 64 quẻ</option><option value="H">Hệ từ truyện</option></select>
+      <label><input type="checkbox" id="fcMiss"> Chỉ thẻ còn sai</label>
+      <div class="prog" aria-hidden="true"><i id="fcProg"></i></div>
+      <span class="mono" id="fcCount"></span>
+    </div>
+    <div class="fc-stage" id="fcStage"></div>
+    <div class="fc-nav">
+      <button class="btn" id="fcPrev" type="button">← Trước</button>
+      <button class="btn" id="fcAgain" type="button">Lại</button>
+      <button class="btn primary" id="fcGot" type="button">Đã thuộc</button>
+      <button class="btn" id="fcNext" type="button">Sau →</button>
+      <button class="btn" id="fcShuf" type="button">Xáo trộn</button>
+      <button class="btn" id="fcReset" type="button">Làm lại từ đầu</button>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="sec-head"><span class="num">8</span><h2>Tự kiểm tra</h2><span class="sub">Chọn một đáp án; trang cho biết ngay đúng hay sai kèm giải thích.</span></div>
+  <div class="tools"><span class="score" id="qScore">0 / 0</span><button class="btn" id="qShuf" type="button">Xáo câu hỏi</button></div>
+  <div class="qz" id="quizList"></div>
+  <h3 style="margin-top:2rem;font-size:1.6rem">Câu hỏi tự luận</h3>
+  <p class="hint">Tự trả lời trước, rồi mở đáp án mẫu để so.</p>
+  <div id="recallList"></div>
+</section>
+
+<section id="gloss">
+  <div class="sec-head"><span class="num">9</span><h2>Thuật ngữ</h2><span class="sub">Theo cách viết và cách giải của Nguyễn Hiến Lê, kèm chương và trang.</span></div>
+  <div class="leaf"><dl class="gl" id="glossList"></dl></div>
+</section>
+
+<section id="edition">
+  <div class="sec-head"><span class="num">10</span><h2>Ghi chú về ấn bản</h2></div>
+  <div class="leaf ed">
+    <ul>
+      <li><b>Ấn bản.</b> Nguyễn Hiến Lê, <i>Kinh Dịch – Đạo của người quân tử</i>, NXB Văn Học, tái bản, “in theo bản thảo chép tay của tác giả”. In 1.000 cuốn. Phần I kí “Mùa xuân Kỷ Mùi (1979)” <span class="pg">tr. 178</span>; bài cuối sách kí Sài Gòn, 11-4-1979, khi tác giả 69 tuổi <span class="pg">tr. 502–506</span>.</li>
+      <li><b>Lời nhà xuất bản và người giúp đỡ.</b> Nhà xuất bản cho biết đã chọn bản này thay vì các bản của Ngô Tất Tố, Phan Bội Châu, Nguyễn Mạnh Bảo, Nguyễn Duy Tinh. Bản in có sự giúp đỡ của nhà nghiên cứu Nguyễn Q. Thắng và cụ Nguyễn Xuân Tảo (biên tập viên Hán Nôm). Vì dịch giả đã mất, NXB nói việc sửa chữa theo ý mình “thật khó khăn” <span class="pg">tr. 5–6</span>. Cuối sách có trang bổ sung, đính chính (một đoạn in thiếu về phép nhị tiến ở tr. 72, cách viết tên Wilhelm).</li>
+      <li><b>Phạm vi bản dịch.</b> Phần II dịch trọn 64 quẻ: Thoán từ, Hào từ, kèm lời của các truyện giải quẻ, và lời giảng của tác giả. Trong các truyện đứng riêng, ông chỉ dịch Hệ từ truyện; Thuyết quái, Tự quái, Tạp quái không được dịch riêng. Theo lời nói đầu, tác giả cố ý “bỏ bớt phần bói toán, huyền bí” <span class="pg">tr. 9</span> và nói thẳng rằng ông không xét thuyết tượng số vì không thấy nó ích cho nhân sinh <span class="pg">tr. 132</span>.</li>
+      <li><b>Ba lớp chữ cần tách nhau.</b> (1) Phần Kinh: Thoán từ (Văn Vương) và Hào từ (Chu Công); (2) phần Truyện: Thập dực, do phái Dịch học đời Chiến Quốc – Hán viết; (3) lời dịch, lời giảng và nhận xét của Nguyễn Hiến Lê. Ông dựa nhiều nhất vào bản của Phan Bội Châu, đối chiếu với Chu Hi, Trình Di, J. Legge, R. Wilhelm, và thường nói rõ khi không đồng ý.</li>
+      <li><b>Những chữ có nhiều cách hiểu.</b> “Dịch” (biến đổi, hay “dị” là giản dị), “Chu” (đời Chu, hay chu lưu); tứ đức “nguyên hanh lợi trinh” có ít nhất năm cách giải (ông theo cách thông thường) <span class="pg">tr. 87–89</span>; “Nhất âm nhất dương chi vị đạo” có năm cách hiểu <span class="pg">tr. 113</span>; “trinh” trong phần Kinh, “chính” trong phần Truyện <span class="pg">tr. 161</span>.</li>
+      <li><b>Cách đọc trang này.</b> Các phần tóm tắt là diễn đạt lại; số trang là số trang in. Câu nhớ “Ba Dịch, một Thời”, cách gom 64 quẻ thành sáu nhóm, ngôi chùa ký ức và câu hỏi là công cụ học do trang đặt ra. Trang chỉ có một trích dẫn trực tiếp (ở phần mở đầu).</li>
+    </ul>
+  </div>
+</section>
+
+<footer>Sổ tay học · dựa trên bản in NXB Văn Học (tái bản) · số trang là số trang in</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ---------- doodles ---------- */
+var D={
+ turtle:'<ellipse cx="32" cy="34" rx="20" ry="15" class="hl"/><path d="M32 19 v30 M14 34 h36 M20 24 l24 20 M44 24 l-24 20"/><circle cx="56" cy="34" r="4"/><path d="M14 22 l-5 -4 M14 46 l-5 4 M50 22 l5 -4 M50 46 l5 4"/>',
+ scroll:'<path d="M14 12 h30 a6 6 0 0 1 6 6 v34 h-30 a6 6 0 0 1 -6 -6z" class="hl"/><path d="M14 12 a6 6 0 0 0 0 12 h6 M44 52 a6 6 0 0 0 6 -6"/><path d="M24 26 h18 M24 32 h18 M24 38 h12"/>',
+ people:'<circle cx="18" cy="22" r="6"/><circle cx="46" cy="22" r="6" class="hl"/><circle cx="32" cy="16" r="6"/><path d="M8 50 c0 -10 6 -16 10 -16 s10 6 10 16 M36 50 c0 -10 6 -16 10 -16 s10 6 10 16 M22 44 c0 -10 6 -16 10 -16 s10 6 10 16"/>',
+ lines:'<path d="M12 12 h40 M12 22 h16 M36 22 h16 M12 32 h40 M12 42 h16 M36 42 h16 M12 52 h40"/><path d="M6 30 h4" class="hl" stroke-width="6"/>',
+ yinyang:'<circle cx="32" cy="32" r="22"/><path d="M32 10 a11 11 0 0 1 0 22 a11 11 0 0 0 0 22 a22 22 0 0 1 0 -44z" class="hl"/><circle cx="32" cy="21" r="2.6"/><circle cx="32" cy="43" r="2.6" class="hl"/>',
+ clock:'<circle cx="32" cy="32" r="22" class="hl"/><path d="M32 16 v16 l10 6"/><path d="M32 6 v4 M32 54 v4 M6 32 h4 M54 32 h4"/>',
+ dragon:'<path d="M8 44 c8 -16 16 -4 22 -14 s12 -18 24 -10" /><path d="M54 20 l4 -6 M54 20 l6 2 M50 18 a3 3 0 1 0 0 .1"/><path d="M14 40 l-2 6 M22 32 l-2 6 M30 30 l0 6 M40 20 l2 6" class="hl" stroke-width="3"/>',
+ mountain:'<path d="M4 52 l18 -28 10 14 8 -12 20 26z" class="hl"/><path d="M18 30 l4 -6 4 6"/><path d="M4 56 h56"/>',
+ well:'<path d="M14 26 h36 v28 h-36z" class="hl"/><path d="M10 26 h44 M14 34 h36 M14 42 h36"/><path d="M20 26 v-14 h24 v14 M32 12 v8"/><path d="M29 20 h6 v4 h-6z"/>',
+ cauldron:'<path d="M12 24 h40 c0 14 -8 22 -20 22 s-20 -8 -20 -22z" class="hl"/><path d="M18 44 l-4 12 M46 44 l4 12 M32 46 v10"/><path d="M14 24 c-4 -2 -6 -6 -2 -10 M50 24 c4 -2 6 -6 2 -10"/>',
+ fox:'<path d="M6 46 c10 -4 20 -4 30 0 s20 4 22 0"/><path d="M8 54 c10 -4 20 -4 30 0 s14 4 20 0" class="hl"/><path d="M20 36 l6 -10 4 6 6 -6 2 10"/><path d="M38 36 c6 0 12 -6 16 -12"/>',
+ goose:'<path d="M6 34 c10 -6 18 -6 26 0 c8 -6 16 -6 26 0"/><path d="M32 34 l0 6" class="hl" stroke-width="4"/><path d="M12 20 c4 -2 8 -2 12 0 M40 16 c4 -2 8 -2 12 0"/>',
+ lamp:'<path d="M24 54 h16 M28 54 v-8 h8 v8"/><path d="M20 46 h24 c0 -8 -4 -14 -12 -14 s-12 6 -12 14z"/><path d="M32 30 c-4 -4 -4 -10 0 -16 c4 6 4 12 0 16z" class="hl"/>',
+ sun:'<circle cx="32" cy="32" r="11" class="hl"/><path d="M32 8 v8 M32 48 v8 M8 32 h8 M48 32 h8 M15 15 l6 6 M43 43 l6 6 M49 15 l-6 6 M21 43 l-6 6"/>',
+ river:'<path d="M4 26 c8 -6 14 6 22 0 s14 -6 22 0 s10 4 12 0"/><path d="M4 40 c8 -6 14 6 22 0 s14 -6 22 0 s10 4 12 0" class="hl"/><path d="M26 50 l6 -6 6 6"/>'
+};
+function doodle(n){return '<svg class="doodle" viewBox="0 0 64 64" aria-hidden="true"><g filter="url(#wob)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+D[n]+'</g></svg>'}
+
+/* ---------- concept map ---------- */
+var nodes=[
+ {id:"A",x:20,y:110,w:170,h:96,t:"Nguồn gốc",s:"sách bói → sách triết",p:"Ch.I · tr. 11–42"},
+ {id:"B",x:20,y:240,w:170,h:96,t:"Thập dực",s:"không do Khổng viết",p:"Ch.II · tr. 43–61"},
+ {id:"C",x:20,y:370,w:170,h:96,t:"Các phái Dịch học",s:"tượng số · nghĩa lí",p:"Ch.III · tr. 62–82"},
+ {id:"D",x:240,y:230,w:190,h:116,t:"Thuật ngữ, qui tắc",s:"trung · chính · ứng · chủ",p:"Ch.IV · tr. 83–104"},
+ {id:"E1",x:480,y:70,w:180,h:84,t:"Giao dịch",s:"âm dương tương thành",p:"tr. 114–121"},
+ {id:"E2",x:480,y:176,w:180,h:84,t:"Biến dịch",s:"động · biến · hóa",p:"tr. 121–125"},
+ {id:"E3",x:480,y:282,w:180,h:90,t:"Bất dịch",s:"thịnh suy · phản phục",p:"tr. 125–130",key:1},
+ {id:"E4",x:480,y:394,w:180,h:84,t:"Định mệnh",s:"có mà sửa được phần nào",p:"tr. 132–135"},
+ {id:"F1",x:720,y:90,w:190,h:90,t:"Thiên đạo = nhân đạo",s:"xã hội trong 64 quẻ",p:"Ch.VI · tr. 136–151"},
+ {id:"F2",x:720,y:210,w:190,h:90,t:"Đức để tu thân",s:"chín đức · cương nhu",p:"tr. 151–160"},
+ {id:"F3",x:720,y:330,w:190,h:100,t:"Trung chính → Thời",s:"Dịch chỉ là Thời",p:"tr. 160–174",key:1},
+ {id:"G1",x:970,y:80,w:190,h:90,t:"Kinh thượng",s:"Càn Khôn → Khảm Li",p:"quẻ 1–30 · tr. 187–311"},
+ {id:"G2",x:970,y:200,w:190,h:90,t:"Kinh hạ",s:"Hàm Hằng → Kí tế Vị tế",p:"quẻ 31–64 · tr. 311–439"},
+ {id:"G3",x:970,y:320,w:190,h:90,t:"Hệ từ truyện",s:"cùng tắc biến, biến tắc thông",p:"tr. 443–501"},
+ {id:"H",x:1220,y:190,w:170,h:120,t:"Đạo người quân tử",s:"tự cường · tùy thời · lạc quan",p:"tr. 174–178",key:1},
+ {id:"I",x:1420,y:200,w:125,h:100,t:"Nhìn lại",s:"tuổi 69",p:"tr. 502–506"}
+];
+var N={};nodes.forEach(function(n){N[n.id]=n});
+function R(n){return {x:n.x+n.w,y:n.y+n.h/2}} function L(n){return {x:n.x,y:n.y+n.h/2}}
+function curve(a,b){var mx=(a.x+b.x)/2;return '<path class="arr" d="M'+a.x+' '+a.y+' C'+mx+' '+a.y+' '+mx+' '+b.y+' '+(b.x-6)+' '+b.y+'" marker-end="url(#ah)"/>'}
+var edges=[["A","D"],["B","D"],["C","D"],["D","E1"],["D","E2"],["D","E3"],["D","E4"],["E1","F1"],["E2","F2"],["E3","F3"],["E4","F3"],["F1","G1"],["F2","G2"],["F3","G3"],["G1","H"],["G2","H"],["G3","H"],["H","I"]];
+var g='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--blue)"/></marker></defs><g filter="url(#wob)">';
+edges.forEach(function(e){g+=curve(R(N[e[0]]),L(N[e[1]]))});
+g+='<path class="arr" style="stroke-dasharray:5 6" d="M105 206 V234 M105 336 V364" />';
+nodes.forEach(function(n){g+='<rect class="box'+(n.key?' key':'')+'" x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="10"/>'});
+g+='</g>';
+nodes.forEach(function(n){var cx=n.x+n.w/2,cy=n.y+n.h/2;g+='<text class="t1" x="'+cx+'" y="'+(cy-12)+'" text-anchor="middle">'+esc(n.t)+'</text><text class="t2" x="'+cx+'" y="'+(cy+9)+'" text-anchor="middle">'+esc(n.s)+'</text><text class="pgx" x="'+cx+'" y="'+(cy+28)+'" text-anchor="middle">'+n.p+'</text>'});
+[["Lịch sử bộ sách",105],["Công cụ đọc",335],["Đạo trời (Ch.V)",570],["Việc người (Ch.VI)",815],["Phần II",1065],["Kết",1305],["Lời cuối",1482]].forEach(function(l){g+='<text class="grp" x="'+l[1]+'" y="34" text-anchor="middle">'+l[0]+'</text>'});
+$("#mapg").innerHTML=g;
+
+/* ---------- spine grid ---------- */
+var grid=[
+ ["Giao dịch","Âm dương trái nhau mà không diệt nhau; chúng gặp nhau, xô đẩy nhau, thay thế nhau rồi giúp nhau thành tựu","Thái (trời đất giao), Hàm (cảm), Qui muội","Thiên địa giao nhi vạn vật thông","Khác biện chứng Hegel: bên này phản để tương thành, bên kia phản để tương diệt <span class='pg'>tr. 114–121</span>"],
+ ["Biến dịch","Âm dương đều động; động thì biến, biến thì hóa. Ban đầu biến dần (tiệm biến), cuối cùng biến đột ngột (đột biến)","Khôn hào 1, Tiệm, Phệ hạp, Cách","Lí sương, kiên băng chí · Sinh sinh chi vị Dịch","Biến có trật tự: tôn ti, thuận tự nhiên, có chừng mực, hằng cửu <span class='pg'>tr. 121–125</span>"],
+ ["Bất dịch","Trong cái biến có luật không đổi: thịnh cực thì suy, vật cùng thì quay lại","Quẻ 12 tháng; Thái → Bĩ, Bác → Phục, Kí tế → Vị tế","Mãn chiêu tổn, khiêm thụ ích · Vô vãng bất phục","Luật phản phục chưa chắc là phản tiến bộ; có số mạng mà sửa được phần nào <span class='pg'>tr. 125–135</span>"],
+ ["Trung chính","Hào 2 và 5 là trung; dương ở vị lẻ, âm ở vị chẵn là chính. Trung quí hơn chính","Càn hào 5, Kí tế, Đại quá, Sư","Tri tiến thoái tồn vong nhi bất thất kì chính","“Trung” không phải lưng chừng, cũng không phải nhu nhược; gần Trung dung hơn Luận ngữ <span class='pg'>tr. 92–94, 160–167</span>"],
+ ["Thời","Mỗi quẻ là một thời, mỗi hào là một giai đoạn; nghĩa của hào tùy thời của quẻ","Càn (sáu bước của rồng), Tùy, Cách, Cấn","Tùy thời chi nghĩa đại hĩ tai · Thời chỉ tắc chỉ, thời hành tắc hành","Thời quan trọng hơn cả trung chính: “Dịch chỉ là Thời” <span class='pg'>tr. 94, 167–174</span>"],
+ ["Người quân tử","Tự cường không nghỉ, khiêm, biết chờ thời, không bỏ chí; lạc quan vì họa có phúc nấp","Càn, Khiêm, Đại súc, Tiệm, Bác, Vị tế","Thiên hành kiện, quân tử dĩ tự cường bất tức","Vũ trụ quan giống Lão mà không phải Lão, nhân sinh quan giống Khổng mà không hẳn Khổng <span class='pg'>tr. 174–178</span>"]
+];
+$("#gridBody").innerHTML=grid.map(function(r){return '<tr><th scope="row">'+r[0]+'</th><td class="vo">'+r[1]+'</td><td>'+r[2]+'</td><td><i>'+r[3]+'</i></td><td>'+r[4]+'</td></tr>'}).join("");
+
+/* ---------- propositions ---------- */
+var props=[
+ ["Kinh Dịch không do một người viết mà do {nhiều người} góp sức trong khoảng {một ngàn năm}, từ Văn Vương đến đầu Tây Hán.","tr. 11"],
+ ["Ban đầu Dịch chỉ là {sách bói}; tới cuối đời Chu nó thành một sách {triết lí} tổng hợp vũ trụ quan và nhân sinh quan.","tr. 12"],
+ ["Văn Vương đặt {Thoán từ} cho 64 quẻ, Chu Công đặt {Hào từ} cho 384 hào; hai phần đó là phần {Kinh}.","tr. 37–38"],
+ ["{Khổng tử} không viết Thập dực; đó là việc của một {phái Dịch học} đời Chiến Quốc gồm cả Khổng gia lẫn Lão gia.","tr. 44–45"],
+ ["Trong các truyện, {Hệ từ} và Văn ngôn có giá trị hơn cả; {Tạp quái} là tệ nhất.","tr. 60"],
+ ["Hào 2 và 5 là {trung}; dương ở vị lẻ, âm ở vị chẵn là {chính}; và trung quí hơn chính.","tr. 92, 162"],
+ ["Quan niệm {thời} còn quan trọng hơn quan niệm {trung chính}.","tr. 94"],
+ ["Dịch có ba nghĩa: {giao dịch}, {biến dịch} và {bất dịch}.","tr. 40, 120–130"],
+ ["Âm dương {tương phản} mà {tương thành}, chứ không diệt nhau như trong biện chứng Hegel.","tr. 118–119"],
+ ["Đầy thì sẽ vơi, khiêm thì được thêm: “mãn chiêu {tổn}, khiêm thụ {ích}”.","tr. 127"],
+ ["Dịch cùng thì {biến}, biến thì {thông}, thông thì {cửu}.","tr. 130; Hệ từ hạ ch. 2"],
+ ["Có {số mạng}, nhưng con người vẫn {sửa đổi} được số mạng phần nào: xu cát tị hung.","tr. 133–135"],
+ ["Cả bộ Chu Dịch có thể tóm trong một chữ: {Thời}.","tr. 173"],
+ ["Vũ trụ quan của Dịch giống {Lão} mà không phải Lão; nhân sinh quan giống {Khổng} mà không hẳn là Khổng.","tr. 174"]
+];
+$("#propList").innerHTML=props.map(function(p){
+  var h=esc(p[0]).replace(/\{([^}]+)\}/g,function(_,w){return '<button type="button" class="blank hid" aria-label="Ô trống, chạm để hiện" data-w="'+w+'">'+w+'</button>'});
+  return '<li><div>'+h+' <span class="pg">'+p[1]+'</span></div></li>'}).join("");
+function setBlank(b,show){b.classList.toggle("hid",!show);b.setAttribute("aria-label",show?b.dataset.w:"Ô trống, chạm để hiện")}
+$("#propList").addEventListener("click",function(e){var b=e.target.closest(".blank");if(b)setBlank(b,b.classList.contains("hid"))});
+$("#hideAll").onclick=function(){document.querySelectorAll(".blank").forEach(function(b){setBlank(b,false)})};
+$("#showAll").onclick=function(){document.querySelectorAll(".blank").forEach(function(b){setBlank(b,true)})};
+
+/* ---------- chapters ---------- */
+var parts=[
+ {t:"Phần I · Giới thiệu",items:[
+  {n:"Ch. I",d:"turtle",t:"Nguồn gốc Kinh Dịch – Nội dung phần Kinh",p:"tr. 11–42",c:"Một sách bói dựng trên hai vạch âm dương, do nhiều người làm trong ngàn năm, rồi thành sách triết.",s:["Truyền thuyết Phục Hi, Hà đồ, Lạc thư mâu thuẫn ngay trong Hệ từ; hình đồ thư do người đời Hán bịa ra để giảng vũ trụ bằng số.","Giáp cốt đời Thương có quẻ bói mà không có bát quái; bói cỏ thi (dị, dễ) ra đời cuối Ân đầu Chu.","Lưỡng nghi sinh tứ tượng, tứ tượng sinh bát quái; chồng tám quẻ đơn thành 64 trùng quái, 384 hào.","Tiên thiên, hậu thiên bát quái chưa có gì làm chứng; tác giả thú thật không hiểu vì sao Văn Vương sắp lại.","Văn Vương đặt Thoán từ (có lẽ trong ngục Dữu Lí), Chu Công đặt Hào từ: đó là phần Kinh.","“Dịch” có thể là biến đổi hoặc “dị” (dễ); “Chu” có thể là đời Chu hoặc chu lưu."],k:["bát quái","trùng quái","Hà đồ Lạc thư","Thoán từ · Hào từ"],h:"Con rùa thần mang số trên lưng."},
+  {n:"Ch. II",d:"scroll",t:"Nội dung phần Truyện",p:"tr. 43–61",c:"Thập dực không phải của Khổng tử; thực ra chỉ có bảy truyện, giá trị không đều.",s:["Luận ngữ chỉ hai lần nhắc Dịch; Mạnh, Tuân chỉ nói Khổng viết Xuân Thu; danh từ “Thập dực” tới đời Hán mới thấy.","Tư tưởng Thập dực tạp (có Lão, có Trung dung), có chữ “Tử viết”, giọng văn chỗ sâu chỗ tầm thường.","Âu Dương Tu đời Tống đã ngờ; Khang Hữu Vi, Phùng Hữu Lan đều cho ông có lí.","Bảy truyện: Thoán, Tượng, Hệ từ, Văn ngôn, Thuyết quái, Tự quái, Tạp quái.","Thoán, Tượng cần đọc; Hệ từ, Văn ngôn giá trị nhất; Thuyết quái, Tự quái, Tạp quái tầm thường.","Từ Phí Trực, Trịnh Huyền, Vương Bật, phần truyện được xen vào sau mỗi quẻ như ngày nay."],k:["Thập dực","Thất dực","Đại truyện"],h:"Mười cánh gắn vào một con chim."},
+  {n:"Ch. III",d:"people",t:"Các phái Dịch học từ Hán tới nay",p:"tr. 62–82",c:"Hai dòng lớn, tượng số và nghĩa lí; phương Tây có Leibniz và Jung.",s:["Đời Hán: Kinh Phòng lập môn tượng số, giải vũ trụ bằng biểu tượng và con số.","Vương Bật quét sạch tượng số, chuyên nghĩa lí, mở đường cho lí học đời Tống.","Tống: Chu Đôn Di (Thái cực đồ, Vô cực), Thiệu Ung (tiên thiên, hậu thiên), Trình Di, Chu Hi.","Thanh: Hoàng Tông Hi, Hồ Vị bác bỏ đồ thư.","Việt Nam chưa có nhà Dịch học; bản Phan Bội Châu có giá trị nhất.","Leibniz thấy phép nhị tiến trong đồ 64 quẻ (“ngẫu hợp lạ lùng”); Jung dùng Dịch để soi tiềm thức."],k:["tượng số","nghĩa lí","nhị tiến","Jung"],h:"Leibniz đếm 0 và 1 trên đồ Phục Hi."},
+  {n:"Ch. IV",d:"lines",t:"Thuật ngữ và qui tắc cần nhớ",p:"tr. 83–104",c:"Học thuộc như định nghĩa hình học: cửu lục, tứ đức, trung chính, thời, ứng, hào chủ.",s:["Hào dương gọi cửu, hào âm gọi lục; sáu hào đếm từ dưới lên: sơ, nhị, tam, tứ, ngũ, thượng.","Tứ đức nguyên hanh lợi trinh có nhiều cách giải; tác giả theo cách thông thường.","Trung: hào 2 và 5. Chính: dương ở vị lẻ, âm ở vị chẵn. Đây là qui tắc quan trọng nhất.","Thời quan trọng hơn cả trung chính: cùng một vị mà cập thời hay bất cập thời.","Hào ứng (1–4, 2–5, 3–6) phải khác âm dương mới có tình; cặp 2–5 quan trọng nhất.","Hào làm chủ là hào ít nhất (“đa dĩ thiểu vi tôn”), không phải hào tốt nhất."],k:["cửu · lục","nguyên hanh lợi trinh","ứng · tỉ","hào chủ"],h:"Định nghĩa hình học viết bằng vạch đứt."},
+  {n:"Ch. V",d:"yinyang",t:"Đạo trời",p:"tr. 105–135",c:"Vũ trụ quan đi từ nhị nguyên (âm dương) tới nhất nguyên (Thái cực); Dịch là giao dịch, biến dịch, bất dịch.",s:["Phần Kinh chưa có tư tưởng gì lớn về đạo lí; phần Truyện gài tư tưởng Nho, Lão vào.","Hệ từ thêm Thái cực: vũ trụ thành nhất nguyên; đời Tống thêm Vô cực, Nho nhận vũ trụ luận của Lão.","Giao dịch: âm dương tương cầu, tương giao, tương thôi, tương thành; quẻ 12 tháng thành rồi hủy.","Biến dịch: tiệm biến rồi đột biến (“lí sương, kiên băng chí”); biến có trật tự.","Bất dịch: luật thịnh suy “mãn chiêu tổn, khiêm thụ ích” và luật phản phục, tuần hoàn.","Phản phục không hẳn là phản tiến bộ; có định mệnh mà vẫn xu cát tị hung được."],k:["Thái cực","giao dịch","biến dịch","bất dịch"],h:"Đạp sương biết băng dày sắp đến."},
+  {n:"Ch. VI",d:"clock",t:"Việc người",p:"tr. 136–178",c:"Thiên đạo là nhân đạo; mọi đức thu về trung chính, trung chính thu về Thời; Dịch là đạo của người quân tử.",s:["64 quẻ vẽ cả một xã hội: ăn uống, vợ chồng, can cha mẹ, kiện cáo, ra quân, cách mạng, lưu lạc.","Chín đức tu thân (Hệ từ hạ ch. 7): Lí, Khiêm, Phục, Hằng, Tổn, Ích, Khốn, Tỉnh, Tốn; Khiêm quan trọng nhất.","Dịch dung hòa Khổng (cương, tự cường, động) và Lão (nhu, tĩnh, chất phác).","Trung không phải lưng chừng: Càn hào 5 lên tới cùng rồi ngưng; vua quẻ Sư vẫn đánh địch.","Mỗi quẻ là một thời, mỗi hào là một giai đoạn; “Dịch chỉ là Thời”.","Đạo Dịch thực tế, dạy tự cường, biết thịnh suy mà không chán, lạc quan; “Dịch vị quân tử mưu”."],k:["tam tài","chín đức","thời trung","đạo quân tử"],h:"Chiếc đồng hồ thay cho mọi giới luật."}
+ ]},
+ {t:"Phần II · Kinh: 64 quẻ",items:[
+  {n:"Quẻ 1–10",d:"dragon",t:"Càn, Khôn và những bước đầu",p:"tr. 187–234",c:"Trời cương kiện, đất nhu thuận; rồi các thời gian truân, dạy dỗ, chờ đợi, kiện cáo, ra quân, nhóm bạn.",s:["1 Càn: “tự cường bất tức”; sáu hào là sáu thời của rồng; tác giả nói “Dụng cửu” còn là điều bí ẩn.","2 Khôn: “hậu đức tải vật”; hào 5 “Hoàng thường, nguyên cát” là hào tốt nhất sách.","3 Truân: buổi đầu gian nan, giữ chính, tìm người giúp. 4 Mông: dạy nghiêm mà không khắc.","5 Nhu: chờ đợi, đừng nóng. 6 Tụng: đừng kiện tới cùng.","7 Sư: ra quân phải có chính nghĩa, tướng lão thành. 8 Tỉ: nhóm người bằng chí thành, để người ta tự do.","9 Tiểu súc: cái nhỏ ngăn cái lớn. 10 Lí: cách ở đời, giữ đường chính."],k:["tự cường bất tức","hậu đức tải vật","tiềm long"],h:"Con rồng còn nằm dưới vực."},
+  {n:"Quẻ 11–20",d:"sun",t:"Thái, Bĩ và đức khiêm",p:"tr. 234–272",c:"Thịnh rồi suy, suy rồi thịnh; giàu thì phải khiêm, vui thì phải lo.",s:["11 Thái: trời đất giao, yên ổn; “kiến thiết lâu, suy rất chóng”.","12 Bĩ: bế tắc, quân tử giấu đức mà lui. 13 Đồng nhân: hòa đồng, không bè phái.","14 Đại hữu: giàu mà khiêm, kiệm, chí thành. 15 Khiêm: bớt chỗ nhiều bù chỗ ít; Lão còn khiêm tuyệt đối hơn.","16 Dự: vui mà nhớ “sinh ư ưu hoạn, tử ư an lạc”. 17 Tùy: theo thời, theo điều chính.","18 Cổ: sửa cái đổ nát; con can cha mẹ “ngoài nhu trong cương”.","19 Lâm: quân tử tiến, bảo hộ dân. 20 Quán: người trên nêu gương chí thành."],k:["bĩ cực thái lai","khiêm","tùy thời"],h:"Ngọn núi nằm dưới mặt đất."},
+  {n:"Quẻ 21–30",d:"mountain",t:"Hình pháp, trang sức, trở về",p:"tr. 272–311",c:"Xử hình phải sáng; trọng chất hơn văn; tiểu nhân thịnh thì quân tử chờ, rồi dương trở lại.",s:["21 Phệ hạp: hình pháp vừa cương vừa nhu, răn từ lỗi nhỏ (tác giả ngờ có ảnh hưởng Pháp gia).","22 Bí: có trang sức mới văn minh, nhưng trọng chất hơn văn (“bạch bí”).","23 Bác: tiểu nhân thịnh, quân tử im lặng chờ; “thạc quả bất thực”.","24 Phục: một hào dương trở lại; “kiến thiên địa chi tâm”, sửa lỗi như Nhan Hồi.","25 Vô vọng: không càn bậy, làm việc phải không tính lợi. 26 Đại súc: bồi dưỡng tài đức.","27 Di: nuôi tinh thần hơn nuôi thân. 28 Đại quá: quá cương quá nhu đều xấu. 29 Khảm: hiểm mà giữ chí thành. 30 Li: giấu bớt cái sáng."],k:["văn · chất","phản phục","thạc quả bất thực"],h:"Quả to cuối cùng không bị ăn."},
+  {n:"Quẻ 31–40",d:"goose",t:"Hàm, Hằng và đường lui tới",p:"tr. 311–348",c:"Kinh hạ mở bằng việc người: trai gái cảm nhau, vợ chồng bền lâu; rồi lúc lui, lúc tiến, lúc giấu sáng.",s:["Kinh thượng mở bằng Càn Khôn (vũ trụ), Kinh hạ mở bằng Hàm Hằng (nhân sự).","31 Hàm: cảm người phải chí thành, hư tâm. 32 Hằng: giữ đạo lâu dài (“phu xướng phụ tùy” là quan niệm thời xưa).","33 Độn: lui đúng lúc. 34 Đại tráng: mạnh mà phải giữ chính. 35 Tấn: tiến như mặt trời mọc.","36 Minh di: thời u ám, giấu sáng giữ chí như Văn Vương, Cơ Tử.","37 Gia nhân: tề gia, người trên phải chính. 38 Khuê: chia lìa, tìm cái đồng trong cái dị.","39 Kiển: gian nan thì xét mình. 40 Giải: hết nạn thì khoan đại, đừng đa sự."],k:["Hàm · Hằng","độn","minh di"],h:"Mặt trời lặn xuống dưới đất."},
+  {n:"Quẻ 41–50",d:"well",t:"Tổn, Ích và cách mạng",p:"tr. 348–387",c:"Bớt của mình để giúp người; trừ tiểu nhân công khai; khốn cùng thì chờ; cách mạng phải hợp thời và biết ngừng.",s:["41 Tổn: bớt giận, bớt dục. 42 Ích: người trên bớt mình giúp kẻ dưới.","43 Quải: trừ tiểu nhân công khai, đoàn kết, không chuyên võ lực. 44 Cấu: chặn cái xấu khi mới ló.","45 Tụy: người nhóm họp phải là đại nhân chí thành. 46 Thăng: lên dần; hào cuối xấu vì tham.","47 Khốn: tột cùng gian nan, chờ thời, giữ trung chính; so sánh Truân, Kiển, Khốn.","48 Tỉnh: như nước giếng giúp đời không chọn người.","49 Cách: cách mạng hợp thời, chí thành, được tin, xong thì ngừng. 50 Đỉnh: cái vạc nuôi hiền tài."],k:["tổn · ích","cách mạng","Truân · Kiển · Khốn"],h:"Con hổ thay lông."},
+  {n:"Quẻ 51–64",d:"fox",t:"Từ Chấn đến Vị tế",p:"tr. 387–439",c:"Sợ mà sửa mình, ngừng đúng lúc, tiến dần; thịnh lớn có mầm suy; quẻ cuối “chưa qua sông” để mọi sự lại bắt đầu.",s:["51 Chấn: lo sợ mà đề phòng. 52 Cấn: ngừng đúng lúc; Khổng và Lão gặp nhau ở chữ tĩnh.","53 Tiệm: tiến dần như chim hồng; hào cuối là hào nhẹ nhõm nhất trong 64 quẻ.","54 Qui muội, 55 Phong (thịnh lớn có mầm suy), 56 Lữ (ở đậu: nhu mà giữ tư cách).","57 Tốn, 58 Đoái, 59 Hoán (giải tán bè phái để tập hợp cả dân), 60 Tiết (tiết chế như kế hoạch hóa).","61 Trung phu: thành tín mà phải biến thông. 62 Tiểu quá: chỉ nên quá trong việc nhỏ.","63 Kí tế: mọi hào đều chính mà “sơ cát chung loạn”. 64 Vị tế: chưa xong chứ không phải không xong, triết lí lạc quan."],k:["tiệm","Kí tế · Vị tế","sơ cát chung loạn"],h:"Con chồn nhỏ ướt đuôi giữa dòng."}
+ ]},
+ {t:"Truyện và lời cuối",items:[
+  {n:"Hệ từ thượng",d:"river",t:"Hệ từ truyện – Thiên thượng",p:"tr. 443–472",c:"Đại truyện bàn về đạo âm dương, cách dùng Dịch, và nói rõ chữ không nói hết ý.",s:["Ch. I: “Thiên tôn địa ti, Càn Khôn định hĩ”.","Ch. V: “Nhất âm nhất dương chi vị đạo” (nhiều cách hiểu); “sinh sinh chi vị Dịch”.","Ch. VIII: bảy hào được Khổng tử giảng thêm làm mẫu.","Ch. IX về con số và phép bói có thể viết vào đầu đời Hán; Phan Bội Châu bỏ trọn chương này.","Ch. XI: “Dịch hữu thái cực” (thái cực xuất hiện từ Chiến Quốc hay Hán, không có từ thời Văn Vương).","Ch. XII: “thư bất tận ngôn, ngôn bất tận ý”; “hình nhi thượng giả vị chi đạo”."],k:["nhất âm nhất dương","thái cực","hình nhi thượng"],h:"Lời không chứa hết ý."},
+  {n:"Hệ từ hạ",d:"cauldron",t:"Hệ từ truyện – Thiên hạ",p:"tr. 473–501",c:"Lịch sử các thánh nhân dùng quẻ, luật cùng biến thông cửu, và chín quẻ để tu đức.",s:["Ch. II: Bào Hi làm bát quái; các thánh nhân xem quẻ mà chế đồ dùng; “cùng tắc biến, biến tắc thông, thông tắc cửu”.","Ch. V: âm dương tương thôi; “an nhi bất vong nguy”.","Ch. VII: Dịch hưng ở thời trung cổ, người làm Dịch có nỗi lo; chín quẻ tu đức.","Ch. VIII: “duy biến sở thích”: Dịch là biến, không có khuôn cố định.","Ch. IX: hào đầu khó biết, hào cuối dễ biết; hào 2 nhiều khen, hào 4 nhiều sợ.","Tác giả nhiều chỗ thẳng thắn chê Chu Hi và chỉ ra chỗ tối nghĩa."],k:["cùng biến thông cửu","duy biến sở thích","chín quẻ tu đức"],h:"Cái vạc ba chân đứng vững."},
+  {n:"Phụ lục",d:"lamp",t:"Nhìn lại quãng đường đã qua",p:"tr. 502–506",c:"Ở tuổi 69, tác giả kể đời học chữ Hán của mình và vì sao khép công trình bằng Kinh Dịch.",s:["Viết ở Sài Gòn, 11-4-1979, khi sắp về Long Xuyên; ông định đây là công trình khảo cứu cuối cùng.","Học chữ Hán nhờ một người bác, rồi tự học; từ 1953 viết 19 cuốn về cổ học Trung Quốc.","Ông viết “vì muốn học thêm”, và yêu tinh thần nhân bản của các triết gia Tiên Tần.","Kết bằng Dịch vì phái Dịch học Chiến Quốc tổng hợp được tinh hoa Nho và Lão.","Đó là sự minh triết của dân tộc Trung Hoa thời cổ.","Sau đó là đồ biểu 64 quẻ và bảng tên quẻ theo ABC để tra cứu."],k:["minh triết","Nho và Lão","tra cứu quẻ"],h:"Ngọn đèn dưới đó hai người nhìn nhau."}
+ ]}
+];
+var ph="";
+parts.forEach(function(pt){
+  ph+='<div class="part"><div class="part-title">'+pt.t+'</div><div class="chs">';
+  pt.items.forEach(function(c){
+    ph+='<article class="ch"><div class="ch-top">'+doodle(c.d)+'<div><div class="no">'+c.n+' · '+c.p+'</div><h3>'+esc(c.t)+'</h3></div></div>'+
+    '<p class="claim">'+esc(c.c)+'</p><ol>'+c.s.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ol>'+
+    '<div class="terms">'+c.k.map(function(x){return '<span class="term">'+esc(x)+'</span>'}).join("")+'</div>'+
+    '<div class="hook">⟶ '+esc(c.h)+'</div></article>';
+  });
+  ph+='</div></div>';
+});
+$("#chapterParts").innerHTML=ph;
+
+/* ---------- 64 hexagrams, one line each ---------- */
+var hex=["Thuần Càn · trời, cương kiện, tự cường","Thuần Khôn · đất, nhu thuận của người dưới","Thủy lôi Truân · buổi đầu gian truân, tìm người giúp","Sơn thủy Mông · giáo hóa nghiêm mà khoan","Thủy thiên Nhu · chờ đợi, đừng nóng","Thiên thủy Tụng · đừng ham kiện, xử kiện công minh","Địa thủy Sư · ra quân có chính nghĩa, kỉ luật","Thủy địa Tỉ · nhóm bạn bằng thành tín, để người tự do","Phong thiên Tiểu súc · âm ngăn được dương","Thiên trạch Lí · cách ở đời, trung chính, khiêm","Địa thiên Thái · yên ổn, đề phòng lúc suy","Thiên địa Bĩ · bế tắc, nên ở ẩn","Thiên hỏa Đồng nhân · hòa đồng, không đảng phái","Hỏa thiên Đại hữu · giàu mà khiêm, kiệm","Địa sơn Khiêm · bớt nhiều bù ít cho quân bình","Lôi địa Dự · vui mà nhớ ưu hoạn","Trạch lôi Tùy · theo thời, theo điều chính","Sơn phong Cổ · sửa đổ nát, can cha mẹ","Địa trạch Lâm · quân tử đối với tiểu nhân lúc bình thường","Phong địa Quán · trên nêu gương, dưới noi theo","Hỏa lôi Phệ hạp · hình pháp sáng suốt, vừa cương vừa nhu","Sơn hỏa Bí · trang sức, trọng chất hơn văn","Sơn địa Bác · âm thịnh, quân tử tạm im","Địa lôi Phục · dương trở lại, sửa lỗi","Thiên lôi Vô vọng · không càn bậy, tùy thời","Sơn thiên Đại súc · bồi dưỡng tài đức","Sơn lôi Di · nuôi thân và tinh thần","Trạch phong Đại quá · giữ đức trung","Thuần Khảm · hiểm, chí thành mà tòng quyền","Thuần Li · lửa, văn minh, giấu bớt sáng","Trạch sơn Hàm · cảm người bằng chân thành","Lôi phong Hằng · lâu dài, đạo vợ chồng","Thiên sơn Độn · quân tử lui đúng lúc","Lôi thiên Đại tráng · mạnh mà phòng họa","Hỏa địa Tấn · thời nên tiến","Địa hỏa Minh di · thời hắc ám, giấu sáng chờ thời","Phong hỏa Gia nhân · đạo tề gia","Hỏa trạch Khuê · chia lìa, trong họa có phúc","Thủy sơn Kiển · gian nan, thận trọng, tìm người liên kết","Lôi thủy Giải · hết nạn, khoan đại, đừng đa sự","Sơn trạch Tổn · bớt dục, bớt giận, bớt mình giúp người","Phong lôi Ích · tăng đức, người trên giúp dưới","Trạch thiên Quải · quyết liệt trừ tiểu nhân","Thiên phong Cấu · chế ngự tiểu nhân khi mới ló","Trạch địa Tụy · người lập đảng phải tài đức chí thành","Địa phong Thăng · lên tới mức thôi, tri túc","Trạch thủy Khốn · nguy khốn, đợi thời","Thủy phong Tỉnh · giúp đời như nước giếng","Trạch hỏa Cách · cải cách hợp thời, hợp đạo","Hỏa phong Đỉnh · làm việc cho đời như cái vạc","Thuần Chấn · kinh động, đề phòng trước","Thuần Cấn · trọng hậu, tĩnh như núi","Phong sơn Tiệm · tiến dần, khí tiết thanh cao","Lôi trạch Qui muội · về nhà chồng, khiêm và giản dị","Lôi hỏa Phong · thịnh lớn có mầm họa","Hỏa sơn Lữ · ở đậu, nhu mà giữ tư cách","Thuần Tốn · thuận đạo chính và đại nhân","Thuần Đoái · cách làm vui lòng người","Phong thủy Hoán · trừ li tán, bỏ bè phái","Thủy trạch Tiết · tiết dụng vừa phải, hợp thời","Phong trạch Trung phu · thành tín mà biến thông","Lôi sơn Tiểu quá · tiểu nhân đông thì mềm mỏng","Thủy hỏa Kí tế · đã qua sông, phòng lúc suy","Hỏa thủy Vị tế · chung rồi lại thủy, việc người không hết"];
+$("#hexList").innerHTML=hex.map(function(h){return '<li>'+esc(h)+'</li>'}).join("");
+
+/* ---------- memory palace ---------- */
+var palace=[
+ ["Cổng tam quan","Ch. I","Một con rùa đá nằm chắn lối, trên mai khắc chín chấm; cạnh đó có bó cỏ thi và một tấm yếm rùa nứt."],
+ ["Sân chùa","Ch. II","Mười chiếc lông chim cắm quanh một con chim đá; người ta cãi nhau xem chiếc nào là của Khổng tử."],
+ ["Gác trống","Ch. III","Hai nhóm người: một bên đếm số trên bảng đen, một bên đọc sách; trên tường treo bảng số 0 và 1."],
+ ["Phòng học kinh","Ch. IV","Trên bảng vẽ sáu vạch, vạch 2 và 5 tô vàng; một chiếc đồng hồ treo cao hơn tất cả."],
+ ["Sân sau","Ch. V","Vòng âm dương lát gạch đen trắng; sương đọng trên gạch, đến sáng thành băng."],
+ ["Chánh điện","Ch. VI","Ông thầy đặt chuông gõ mõ đúng giờ; trên vách chỉ viết một chữ “Thời”."],
+ ["Ao sen","Quẻ 1–10","Con rồng ngủ dưới đáy ao, rồi hiện lên mặt nước, rồi bay; bờ ao có tấm xiêm vàng phơi nắng."],
+ ["Vườn sau","Quẻ 11–20","Mặt đất nằm trên trời (Thái); một ngọn núi lại nằm khiêm dưới đất (Khiêm); có người ngồi vui mà vẫn lo."],
+ ["Phòng xử án","Quẻ 21–30","Cái hàm đang nhai vật cứng (Phệ hạp); tấm áo trắng trơn không thêu (Bí); quả to còn trên cành (Bác)."],
+ ["Nhà khách","Quẻ 31–40","Đôi vợ chồng mới cưới cúi chào; ở góc tối có người giấu cây đèn dưới vạt áo (Minh di)."],
+ ["Giếng chùa","Quẻ 41–50","Nước giếng ai múc cũng được; cạnh giếng là cái vạc ba chân và một con hổ đang thay lông."],
+ ["Bến sông","Quẻ 51–64","Một con chồn nhỏ lội qua sông, ướt đuôi giữa dòng; trên trời một đàn chim hồng bay dần lên."],
+ ["Tháp chuông","Hệ từ thượng","Cuộn sách dài đến nỗi chữ không chứa hết lời, lời không chứa hết ý; tiếng chuông vang “nhất âm nhất dương”."],
+ ["Nhà bếp","Hệ từ hạ","Cái vạc trên bếp; người nấu đổi lửa khi nồi cạn: cùng thì biến, biến thì thông."],
+ ["Phòng của thầy","Phụ lục","Một ông già 69 tuổi ngồi dưới ngọn đèn, gói sách chuẩn bị về Long Xuyên."]
+];
+$("#palaceList").innerHTML=palace.map(function(r){return '<li><div class="room">'+r[0]+'</div><div class="ess">'+r[1]+'</div><div>'+esc(r[2])+'</div></li>'}).join("");
+
+/* ---------- opponents ---------- */
+var foes=[
+ ["Thuyết Khổng tử viết Thập dực","Hán thư: “nhân canh tam thánh”, ba thánh Phục Hi, Văn Vương, Khổng tử làm nên Dịch.","Không đáng tin: Luận ngữ gần như không nói tới Dịch, truyện có “Tử viết”, tư tưởng tạp; do phái Dịch học Chiến Quốc viết.","Ch. II · tr. 43–45"],
+ ["Hà đồ, Lạc thư và tượng số","Bát quái phỏng theo bức đồ trên lưng long mã, trang chữ trên lưng rùa thần; vũ trụ giảng được bằng con số.","Đồ thư do người đời Hán dựng nên; tượng số làm mất tính triết học. Ông không xét tượng số vì không thấy ích cho nhân sinh.","Ch. I, III, V · tr. 14–20, 64, 132"],
+ ["Giảng tiên thiên bát quái bằng thiên văn học phương Tây","Càn là biển lửa, Khôn là sao tối, v.v.","Vô lí: tám hình hai mươi bốn vạch rất dễ gợi tưởng tượng; mỗi phát kiến mới lại có người giảng lại.","Ch. I · tr. 28–29"],
+ ["Chu Hi","Lời giảng chính thống của Tống Nho.","Ông thường tham khảo Chu Hi, nhưng nhiều chỗ chê là mù mờ, lúng túng hoặc không giảng gì; ông nghiêng về Phan Bội Châu.","Phần II, Hệ từ"],
+ ["So sánh với Hegel","Âm dương tương phản giống chính – phản – hợp.","Sửa lại Trương Kì Quân: Dịch phản để tương thành, Hegel phản để tương diệt; nhưng so Đông Tây thế nào cũng miễn cưỡng.","Ch. V · tr. 119"],
+ ["“Phản phục là phản tiến bộ”","Tin tuần hoàn nên người Trung Hoa thủ cựu, hiếu cổ, không có ý thức phát triển.","Có lí một phần; nhưng người phương nào cũng tiếc dĩ vãng, và cổ nhân chỉ coi sự cải thiện con người là tiến bộ.","Ch. V · tr. 130–132"],
+ ["Định mệnh tuyệt đối","Phép bói cho thấy mọi việc đã an bài.","Dịch sửa thuyết định mệnh thành luật tự nhiên chỉ cho biết hướng; cát hung phần lớn do cách mình ứng phó.","Ch. V · tr. 132–135"],
+ ["Đạo Lão","Vũ trụ sinh từ vô; nhu thắng cương; tĩnh; tuyệt thánh khí trí.","Dịch bắt đầu từ có (Thái cực), trọng dương và hữu vi vừa phải; nhận nhu và tĩnh nhưng không cực đoan như Lão.","Ch. V, VI · tr. 108–110, 157–160, 164"],
+ ["Tự quái truyện","Thứ tự 64 quẻ có lí do tất yếu.","Nhiều chỗ gượng ép; Thuyết quái, Tự quái, Tạp quái đều tầm thường, Tạp quái tệ nhất.","Ch. II · tr. 57–60; quẻ Lí, Cấu"],
+ ["Lời chê “thiên vị quân tử, quá lạc quan”","Dịch tô hồng: thiện luôn thắng ác.","“Có thể là thiên vị… và chắc chắn là lạc quan”, nhưng những việc trong các quẻ là việc thường xảy ra, như trong hai cuộc kháng chiến.","Ch. VI · tr. 177"]
+];
+$("#foeList").innerHTML=foes.map(function(f){return '<div class="foe"><div><div class="lbl">Ai / cái gì</div><h3>'+esc(f[0])+'</h3><div class="pg">'+f[3]+'</div></div><div><div class="lbl">Luận điểm</div><p>'+esc(f[1])+'</p></div><div class="reply"><div class="lbl">Sách đáp</div><p>'+esc(f[2])+'</p></div></div>'}).join("");
+
+/* ---------- flashcards ---------- */
+var cards=[
+ ["I","Kinh Dịch do ai làm ra, trong bao lâu?","Nhiều người góp sức trong khoảng một ngàn năm, từ Văn Vương nhà Chu đến đầu Tây Hán; Vũ Đồng gọi là tác phẩm chung của phái Dịch học.","tr. 11"],
+ ["I","Tám quẻ đơn và tượng của chúng?","Càn trời, Khôn đất, Li lửa, Khảm nước, Cấn núi, Đoài chằm, Chấn sấm, Tốn gió.","tr. 24"],
+ ["I","Mẹo của tác giả để nhớ Li, Đoài, Tốn?","Chỉ nhớ vạch đứt: Li ở giữa (miệng lò), Đoài ở trên (chỗ trũng), Tốn ở dưới (gió dịu); Khảm, Cấn, Chấn suy ngược lại.","tr. 25"],
+ ["I","Vì sao tác giả không tin Hà đồ, Lạc thư?","Hai đoạn Hệ từ mâu thuẫn nhau; hình đồ thư do Khổng An Quốc đời Hán lập, in đời Tống; giáp cốt đời Thương không có bát quái.","tr. 14–21"],
+ ["I","Trùng quái là gì?","Chồng một quẻ đơn lên tám quẻ đơn, được 64 quẻ sáu hào, cộng 384 hào.","tr. 30"],
+ ["I","Ai đặt Thoán từ, ai đặt Hào từ?","Văn Vương đặt Thoán từ (Quái từ) cho 64 quẻ; Chu Công đặt Hào từ cho 384 hào.","tr. 37–38"],
+ ["I","Bảy truyện trong “Thập dực”?","Thoán, Tượng, Hệ từ, Văn ngôn, Thuyết quái, Tự quái, Tạp quái (mười thiên).","tr. 46"],
+ ["I","Ba lí do tác giả bác thuyết Khổng tử viết Thập dực?","Tư tưởng tạp (có Lão, Trung dung); có chữ “Tử viết”; giọng văn chỗ sâu chỗ tầm thường, do nhiều người nhiều thời viết.","tr. 44–45"],
+ ["I","Hai dòng lớn của Dịch học?","Tượng số (Kinh Phòng, Thiệu Ung) và nghĩa lí (Vương Bật, rồi Trình Chu đời Tống).","tr. 63–68"],
+ ["I","Leibniz và Kinh Dịch?","Ông thấy phép nhị tiến (0 và 1) khớp với đồ phương vị 64 quẻ; tác giả gọi là sự ngẫu hợp lạ lùng.","tr. 72–79"],
+ ["I","Hào cửu, hào lục là gì?","Cửu chỉ hào dương, lục chỉ hào âm; không phải số 9 và 6.","tr. 85"],
+ ["I","Trung và chính?","Trung: hào 2 và 5. Chính: dương ở vị lẻ (1, 3, 5), âm ở vị chẵn (2, 4, 6).","tr. 92"],
+ ["I","Hào ứng nhau và điều kiện để tốt?","1–4, 2–5, 3–6; phải khác âm dương mới có tình. Cặp 2–5 quan trọng nhất.","tr. 95–96"],
+ ["I","Qui tắc hào làm chủ?","“Đa dĩ thiểu vi tôn”: lấy hào ít nhất làm chủ (Dự: hào 4 dương duy nhất); không có nghĩa thiểu số thắng đa số.","tr. 97–99"],
+ ["I","Ba nghĩa của Dịch?","Giao dịch, biến dịch, bất dịch.","tr. 40, 120–130"],
+ ["I","Vũ trụ quan của Dịch đi từ đâu tới đâu?","Từ nhị nguyên (âm dương, Càn Khôn) tới nhất nguyên (Thái cực, Hệ từ); đời Tống Chu Đôn Di thêm Vô cực.","tr. 105–111"],
+ ["I","Quẻ 12 tháng (tiêu tức quái) minh họa điều gì?","Thành rồi hủy, hủy rồi thành: từ Phục (tháng 11) dương lớn dần đến Càn (tháng 4), rồi âm lớn dần đến Khôn (tháng 10).","tr. 116–118"],
+ ["I","“Lí sương, kiên băng chí” minh họa luật gì?","Biến dần (tiệm biến) rồi biến đột ngột (đột biến): đạp sương biết băng dày sắp đến (Khôn hào 1).","tr. 124"],
+ ["I","Dịch có tin định mệnh không?","Có số mạng nhưng sửa được phần nào: biết hướng sự việc để xu cát tị hung; “cát hung dĩ tình thiên”.","tr. 133–135"],
+ ["I","Chín đức tu thân (Hệ từ hạ ch. 7)?","Lí, Khiêm, Phục, Hằng, Tổn, Ích, Khốn, Tỉnh, Tốn; quan trọng nhất là Khiêm.","tr. 152–153"],
+ ["I","Trung có phải là lưng chừng không?","Không. Càn hào 5 lên tới cùng rồi mới ngưng; vua quẻ Sư không hiếu chiến nhưng vẫn đánh địch. Trung là biết tiến thoái mà không mất chính.","tr. 166–167"],
+ ["I","“Chu Dịch nhất bộ thư, khả nhất ngôn nhi tế chi, viết…”?","“…Thời”: cả bộ Dịch tóm trong chữ Thời.","tr. 173"],
+ ["I","Bốn đặc điểm của đạo Dịch theo tác giả?","Thực tiễn; dạy tự cường bất tức; biết thịnh suy mà không chán, có mực độ; rất lạc quan.","tr. 175–176"],
+ ["Q","Hào nào tác giả gọi là tốt nhất sách?","Khôn hào 5: “Hoàng thường, nguyên cát” (xiêm vàng, rất tốt).","Quẻ 2"],
+ ["Q","Đại tượng quẻ Càn dạy gì?","“Thiên hành kiện, quân tử dĩ tự cường bất tức”: trời vận hành mạnh mẽ, quân tử tự cường không nghỉ.","Quẻ 1 · tr. 154"],
+ ["Q","Quẻ Tụng khuyên gì?","Tránh kiện cáo; đã kiện thì đừng kéo dài; hào 5 là người xử kiện có tài đức.","Quẻ 6 · tr. 141–142"],
+ ["Q","Quẻ Sư dặn điều gì khi thắng trận?","Tiểu nhân có công chỉ thưởng tiền bạc, đừng giao trọng trách, kẻo thắng trong chiến tranh mà bại trong hòa bình.","Quẻ 7 · tr. 145"],
+ ["Q","Quẻ Cổ dạy gì về đạo hiếu?","Con có bổn phận can ngăn cha mẹ, mềm mà cương; tác giả cho Dịch còn cương quyết hơn Luận ngữ.","Quẻ 18 · tr. 140–141"],
+ ["Q","Quẻ Bí trọng văn hay chất?","Trọng chất hơn văn: “bạch bí, vô cữu”; lấy chất làm thể, văn làm dụng.","Quẻ 22 · tr. 160"],
+ ["Q","Kinh thượng và Kinh hạ mở đầu bằng quẻ nào, vì sao?","Kinh thượng: Càn Khôn (vũ trụ). Kinh hạ: Hàm Hằng (nhân sự: trai gái cảm nhau, vợ chồng bền lâu).","tr. 113, 311"],
+ ["Q","Tác giả phân biệt Truân, Kiển, Khốn thế nào?","Truân: đầu thời khó, còn hành động được chút ít. Kiển: giữa thời khó, nên chờ. Khốn: tột điểm, chỉ hào cuối tốt.","Quẻ 47 · tr. 375"],
+ ["Q","Điều kiện của cách mạng theo quẻ Cách?","Hợp thời, hợp đạo, sáng suốt, chí thành, được lòng tin; xong thì ngừng.","Quẻ 49 · tr. 148–149"],
+ ["Q","Vì sao Kinh kết thúc bằng Vị tế chứ không bằng Kí tế?","Xong rồi lại bắt đầu; “chưa xong” chứ không phải “không xong”: một triết lí lạc quan.","Quẻ 63–64"],
+ ["H","“Nhất âm nhất dương chi vị đạo” ở đâu, và đạo ở đây là gì?","Hệ từ thượng ch. 5; đạo ở đây là luật biến hóa trong vũ trụ, không phải căn nguyên vũ trụ như Đạo của Lão.","tr. 113, 451"],
+ ["H","“Dịch hữu thái cực” – tác giả nhận xét gì?","Thái cực chỉ gặp một lần trong Dịch truyện; nó không có từ thời Văn Vương, Chu Công mà xuất hiện từ Chiến Quốc hay Hán.","tr. 109, 468"],
+ ["H","“Cùng tắc biến, biến tắc thông, thông tắc cửu” nghĩa là gì?","Tới cùng thì biến, biến thì thông, thông thì lâu dài: luật phản phục giữ cho vũ trụ không tắc.","Hệ từ hạ ch. 2 · tr. 130"],
+ ["H","Chương nào của Hệ từ thượng tác giả cho là thêm vào đời Hán?","Chương IX, về con số và phép bói (Phan Bội Châu bỏ trọn chương này).","tr. 460"]
+];
+var KEY="kinh-dich-fc-v1",known={};
+try{known=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){known={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(known))}catch(e){}}
+var order=cards.map(function(_,i){return i}),pos=0,deck=[];
+var PN={I:"Phần I",Q:"64 quẻ",H:"Hệ từ"};
+function build(){var part=$("#fcPart").value,miss=$("#fcMiss").checked;deck=order.filter(function(i){return (part==="all"||cards[i][0]===part)&&(!miss||!known[i])});if(pos>=deck.length)pos=Math.max(0,deck.length-1);render()}
+function render(){
+  var tot=cards.length,k=Object.keys(known).filter(function(x){return known[x]}).length;
+  $("#fcProg").style.width=(100*k/tot)+"%";
+  $("#fcCount").textContent="Đã thuộc "+k+"/"+tot+(deck.length?" · thẻ "+(pos+1)+"/"+deck.length:"");
+  if(!deck.length){$("#fcStage").innerHTML='<div class="fc-empty">Không còn thẻ nào trong nhóm này. Bỏ chọn “Chỉ thẻ còn sai” hoặc bấm “Làm lại từ đầu”.</div>';return}
+  var c=cards[deck[pos]];
+  $("#fcStage").innerHTML='<button class="fc" id="fcCard" type="button" aria-label="Thẻ nhớ, nhấp để lật"><div class="face front"><div class="q">'+esc(c[1])+'</div><div class="meta"><span class="mono">'+PN[c[0]]+'</span><span class="mono">'+(known[deck[pos]]?"✓ đã thuộc":"nhấp để lật")+'</span></div></div><div class="face back"><div class="a">'+esc(c[2])+'</div><div class="meta"><span class="mono">'+c[3]+'</span><span class="mono">'+PN[c[0]]+'</span></div></div></button>';
+  $("#fcCard").onclick=flip;
+}
+function flip(){var el=$("#fcCard");if(el)el.classList.toggle("flip")}
+function step(d){if(!deck.length)return;pos=(pos+d+deck.length)%deck.length;render()}
+$("#fcPrev").onclick=function(){step(-1)};$("#fcNext").onclick=function(){step(1)};
+$("#fcGot").onclick=function(){if(!deck.length)return;known[deck[pos]]=true;save();if($("#fcMiss").checked){build()}else step(1)};
+$("#fcAgain").onclick=function(){if(!deck.length)return;known[deck[pos]]=false;save();step(1)};
+$("#fcShuf").onclick=function(){for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}pos=0;build()};
+$("#fcReset").onclick=function(){known={};save();pos=0;build()};
+$("#fcPart").onchange=function(){pos=0;build()};$("#fcMiss").onchange=function(){pos=0;build()};
+document.addEventListener("keydown",function(e){
+  var r=$("#cards").getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  if(e.target.closest&&e.target.closest("input,select,textarea"))return;
+  if(e.code==="Space"){e.preventDefault();flip()}else if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1);
+});
+build();
+
+/* ---------- quiz ---------- */
+var quiz=[
+ ["Theo tác giả, bát quái xuất hiện vào khoảng thời nào?",["Thời Phục Hi, năm sáu ngàn năm trước","Cuối Thương (Ân) đầu Chu","Đời Hán","Đời Tống"],1,"Giáp cốt đời Thương có quẻ bói mà không có bát quái; bát quái ra đời cùng phép bói cỏ thi, cuối Ân đầu Chu (tr. 20–21)."],
+ ["Ai đặt Hào từ cho 384 hào?",["Phục Hi","Văn Vương","Chu Công","Khổng tử"],2,"Văn Vương đặt Thoán từ, Chu Công đặt Hào từ (tr. 37–38)."],
+ ["Tác giả kết luận ai viết Thập dực?",["Khổng tử","Môn sinh trực tiếp của Khổng","Một phái Dịch học đời Chiến Quốc gồm cả Khổng gia lẫn Lão gia","Chu Hi"],2,"Viết kẻ trước người sau, hoàn thành rất trễ (tr. 44–45)."],
+ ["Theo tác giả, truyện nào tệ nhất?",["Hệ từ","Văn ngôn","Thoán truyện","Tạp quái"],3,"Thuyết quái, Tự quái, Tạp quái tầm thường, tệ nhất là Tạp quái (tr. 60)."],
+ ["Người lập môn tượng số đời Hán là:",["Vương Bật","Kinh Phòng","Trịnh Huyền","Ngu Phiên"],1,"Kinh Phòng giải vũ trụ bằng biểu tượng và số mục; Vương Bật thì quét sạch tượng số (tr. 63–65)."],
+ ["Theo tác giả, bản dịch Kinh Dịch có giá trị nhất ở Việt Nam là của:",["Ngô Tất Tố","Phan Bội Châu","Nguyễn Mạnh Bảo","Nguyễn Duy Tinh"],1,"Ông dựa nhiều nhất vào bản Chu Dịch của Phan Bội Châu (Khai Trí 1969) (tr. 70–71)."],
+ ["Hào nào là “trung”?",["Hào 1 và 6","Hào 2 và 5","Hào 3 và 4","Hào lẻ"],1,"Hào 2 ở giữa nội quái, hào 5 ở giữa ngoại quái (tr. 92)."],
+ ["Theo tác giả, quan niệm nào còn quan trọng hơn trung chính?",["Âm dương","Thời","Tượng số","Tứ đức"],1,"“Quan niệm thời còn quan trọng hơn quan niệm trung chính nữa” (diễn ý, tr. 94)."],
+ ["Qui tắc chọn hào làm chủ:",["Hào 5 luôn làm chủ","Hào tốt nhất làm chủ","Hào ít nhất (đa dĩ thiểu vi tôn) làm chủ","Hào dưới cùng làm chủ"],2,"Ví dụ Dự có 5 âm 1 dương, hào 4 dương làm chủ (tr. 97–98)."],
+ ["Ba nghĩa của Dịch là:",["Dị, dịch, bất dịch","Giao dịch, biến dịch, bất dịch","Tượng, số, lí","Nguyên, hanh, lợi"],1,"Chương V lần lượt xét ba nghĩa này (tr. 114–130)."],
+ ["Ai thêm “Vô cực” trước “Thái cực”?",["Thiệu Ung","Chu Đôn Di","Trình Di","Vương Bật"],1,"Đời Tống, Chu Đôn Di thêm Vô cực: Nho nhận vũ trụ luận của Lão (tr. 110)."],
+ ["Theo tác giả, Dịch khác Hegel ở chỗ:",["Dịch không có tương phản","Dịch phản để tương thành, Hegel phản để tương diệt","Dịch tiến theo vòng trôn ốc","Hai bên giống hệt nhau"],1,"Ông sửa lời Trương Kì Quân và dặn so sánh Đông Tây thế nào cũng miễn cưỡng (tr. 119)."],
+ ["“Mãn chiêu tổn, khiêm thụ ích” nghĩa là:",["Đầy thì vơi, khiêm thì được thêm","Bớt để được thêm tiền","Tổn và Ích là hai quẻ đầu","Giàu thì nên tiêu"],0,"Luật thịnh suy, một luật bất dịch (tr. 127)."],
+ ["Tác giả không xét thuyết nào vì không thấy ích cho nhân sinh?",["Âm dương","Tượng số","Phản phục","Trung chính"],1,"Ông nói không hiểu và không thấy ích lợi của thuyết tượng số (tr. 132)."],
+ ["Đức nào quan trọng nhất trong chín đức tu thân?",["Phục","Hằng","Khiêm","Tốn"],2,"Thoán truyện quẻ Khiêm coi khiêm là đạo trời đất; tác giả thấy giọng như Đạo Đức kinh (tr. 153)."],
+ ["Theo tác giả, vì sao Dịch “dung hòa được Khổng và Lão”?",["Bỏ hết cương","Bỏ hết nhu","Trọng cả cương lẫn nhu, cả động lẫn tĩnh, tùy thời","Theo Lão hoàn toàn"],2,"Khổng hữu vi trọng cương, Lão vô vi trọng nhu; Dịch cần cả hai (tr. 157–158)."],
+ ["Câu nào tóm cả bộ Dịch theo cách tác giả dẫn?",["Dịch chỉ là âm dương","Dịch chỉ là Thời","Dịch chỉ là bói","Dịch chỉ là số"],1,"“Chu Dịch nhất bộ thư… viết: Thời” (tr. 173)."],
+ ["Quẻ cuối cùng của Kinh Dịch là:",["Kí tế","Vị tế","Càn","Khôn"],1,"Sau Kí tế (đã xong) là Vị tế (chưa xong): chung rồi lại thủy."],
+ ["Tác giả viết bài “Nhìn lại quãng đường đã qua” ở tuổi:",["60","65","69","72"],2,"Kí Sài Gòn 11-4-1979, lúc 69 tuổi (tr. 502)."]
+];
+var qOrder=quiz.map(function(_,i){return i}),answered={},right=0;
+function renderQuiz(){
+  $("#quizList").innerHTML=qOrder.map(function(qi,n){var q=quiz[qi];
+    return '<div class="qq" data-q="'+qi+'"><div class="stem">'+(n+1)+'. '+esc(q[0])+'</div><div class="opts">'+q[1].map(function(o,oi){return '<button type="button" class="opt" data-o="'+oi+'">'+esc(o)+'</button>'}).join("")+'</div><div class="ex" hidden></div></div>'}).join("");
+  answered={};right=0;score();
+}
+function score(){$("#qScore").textContent="Đúng "+right+" / "+Object.keys(answered).length+" · tổng "+quiz.length+" câu"}
+$("#quizList").addEventListener("click",function(e){
+  var b=e.target.closest(".opt");if(!b)return;var box=b.closest(".qq"),qi=+box.dataset.q;if(answered[qi]!==undefined)return;
+  var q=quiz[qi],oi=+b.dataset.o;answered[qi]=oi;if(oi===q[2])right++;
+  box.querySelectorAll(".opt").forEach(function(x){x.disabled=true;var k=+x.dataset.o;if(k===q[2])x.classList.add("right");else if(k===oi)x.classList.add("wrong")});
+  var ex=box.querySelector(".ex");ex.hidden=false;ex.innerHTML='<b>'+(oi===q[2]?"Đúng.":"Chưa đúng.")+'</b> '+esc(q[3]);score();
+});
+$("#qShuf").onclick=function(){for(var i=qOrder.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=qOrder[i];qOrder[i]=qOrder[j];qOrder[j]=t}renderQuiz()};
+renderQuiz();
+
+var recall=[
+ ["Trình bày con đường từ một sách bói đến một sách triết, theo chương I và II.","Phép bói yếm rùa (bốc) đời Thương chưa có bát quái; cuối Ân đầu Chu có bói cỏ thi với lời đoán sẵn (tr. 20–21). Văn Vương đặt Thoán từ, Chu Công đặt Hào từ: phần Kinh (tr. 37–38). Phần Kinh chưa có tư tưởng đạo lí lớn; từ cuối Xuân Thu đến đầu Hán, một phái Dịch học khuyết danh viết bảy truyện, gài tư tưởng Khổng và Lão vào (tr. 44–45, 105). Đời sau thêm tượng số, lí học; nay có Jung (tr. 12, 62–82)."],
+ ["Giải thích ba nghĩa giao dịch, biến dịch, bất dịch, mỗi nghĩa một ví dụ quẻ.","Giao dịch: âm dương tương cầu, tương giao, tương thôi, tương thành; Thái “thiên địa giao” (tr. 114–121). Biến dịch: âm dương đều động, động thì biến, biến thì hóa; Khôn hào 1 “lí sương, kiên băng chí” (tr. 121–125). Bất dịch: luật thịnh suy “mãn chiêu tổn, khiêm thụ ích” và luật phản phục; Thái hào 3 “vô vãng bất phục”, quẻ 12 tháng (tr. 125–130)."],
+ ["Vì sao tác giả nói “thời” quan trọng hơn trung chính? Dẫn ít nhất hai ví dụ hào.","Mỗi quẻ là một thời, mỗi hào là một giai đoạn; nghĩa hào tùy thời của quẻ (tr. 168–173). Càn hào 5 rất tốt nhưng Truân hào 5 chỉ hơi tốt; Khốn hào 2, 5 trung chính mà vẫn xấu vì thời khốn; Tùy hào 4 bất chính mà làm nên sự nghiệp; Kí tế và Vị tế hào 1 cùng “nhu kì vĩ” mà một vô cữu, một lận (tr. 172–173). Thời gồm cả trung lẫn chính: “Dịch chỉ là Thời” (tr. 167, 173)."],
+ ["Dịch dung hòa Khổng và Lão ra sao?","Vũ trụ quan: giống Lão (Thái cực ~ Đạo, phản phục ~ qui căn) nhưng bắt đầu từ “có”, chú trọng âm dương nam nữ, thực tế hơn (tr. 108–111). Nhân sinh quan: gần Khổng (tự cường, hữu vi, trọng gia đình, thời trung), nhưng nhận nhu, tĩnh, chất của Lão một cách vừa phải (tr. 155–160, 164). Kết: vũ trụ quan giống Lão mà không phải Lão, nhân sinh quan giống Khổng mà không hẳn Khổng (tr. 174)."],
+ ["Người quân tử theo đạo Dịch đối xử với tiểu nhân thế nào qua các thời?","Thời bình: khoan dung mà sáng suốt (Lâm), chế ngự khi mới ló (Cấu). Tiểu nhân mạnh: còn cứu được thì làm (Truân), nguy thì chờ, giữ trung chính (Kiển, Khốn), nhưng ai hi sinh cứu nước vẫn đáng phục. Tiểu nhân suy: đoàn kết (Tụy), chế ngự (Đại súc), diệt (Quải). Kẻ lầm biết phục thiện thì dẫn về (Phục, Bác hào 3, 5); cuối cùng quân tử không bao giờ hết (Bác hào 6) (tr. 176–177)."]
+];
+$("#recallList").innerHTML=recall.map(function(r,i){return '<details class="rec"><summary>'+(i+1)+'. '+esc(r[0])+'</summary><p>'+esc(r[1])+'</p></details>'}).join("");
+
+/* ---------- glossary ---------- */
+var gloss=[
+ ["Âm · dương","Hai khí, hai nguyên lí của vũ trụ; vạch đứt (hư) và vạch liền (thực). Người Âu chỉ phiên âm Yin, Yang.","Ch. V · tr. 105–115"],
+ ["Lưỡng nghi · tứ tượng · bát quái","Âm dương; thái dương, thiếu dương, thái âm, thiếu âm; tám quẻ ba vạch.","Ch. I · tr. 22–24"],
+ ["Đơn quái · trùng quái","Quẻ ba hào; quẻ sáu hào do hai quẻ đơn chồng lên nhau.","Ch. I · tr. 30"],
+ ["Nội quái · ngoại quái","Quẻ đơn ở dưới (trong) và ở trên (ngoài) của trùng quái; tên quẻ đọc từ trên xuống, nghĩa xét từ dưới lên.","Ch. I · tr. 34–35"],
+ ["Hỗ quái","Hai quẻ đơn ẩn trong các hào giữa của trùng quái; sách bói, lí số dùng.","Ch. I · tr. 35"],
+ ["Tiên thiên · hậu thiên bát quái","Cách sắp tám quẻ tương truyền của Phục Hi và của Văn Vương; tên do người đời sau đặt.","Ch. I · tr. 26–29"],
+ ["Hà đồ · Lạc thư","Bức đồ trên lưng long mã, trang chữ trên lưng rùa thần; hình do người đời Hán dựng nên.","Ch. I · tr. 14–20"],
+ ["Thoán từ (Quái từ)","Lời đoán cho cả quẻ, tương truyền của Văn Vương.","Ch. I · tr. 37"],
+ ["Hào từ","Lời đoán cho từng hào, tương truyền của Chu Công.","Ch. I · tr. 38"],
+ ["Thập dực","“Mười cánh”: các truyện giải Kinh; thực ra bảy truyện, mười thiên.","Ch. II · tr. 38, 46"],
+ ["Đại tượng · Tiểu tượng","Phần Tượng truyện về cả quẻ và về từng hào.","Ch. II · tr. 48–49"],
+ ["Tượng số · nghĩa lí","Giải Dịch bằng biểu tượng và con số; giải Dịch bằng nghĩa lí đạo đức.","Ch. III · tr. 63–68"],
+ ["Sơ, nhị, tam, tứ, ngũ, thượng","Tên sáu hào đếm từ dưới lên; hào trên cùng gọi là thượng.","Ch. I · tr. 34"],
+ ["Cửu · lục","Hào dương, hào âm (không phải số 9, 6).","Ch. IV · tr. 85"],
+ ["Dụng cửu · dụng lục","Lời thêm riêng cho quẻ Càn và quẻ Khôn; tác giả nói ý nghĩa còn bí ẩn.","Ch. IV · tr. 87; quẻ 1–2"],
+ ["Nguyên, hanh, lợi, trinh","Tứ đức: lớn, thông, nên, chính và bền (cách hiểu thông thường tác giả theo).","Ch. IV · tr. 87–89"],
+ ["Cát · hung · hối · lận · vô cữu","Tốt; xấu; ăn năn; tiếc, lỗi nhỏ; không lỗi.","Ch. IV · tr. 89"],
+ ["Trung · chính","Hào 2, 5; dương ở vị lẻ, âm ở vị chẵn. Trung quí hơn chính.","Ch. IV, VI · tr. 92, 162"],
+ ["Ứng · tỉ","Hai hào cách ba vị tương ứng (1–4, 2–5, 3–6); hai hào liền nhau.","Ch. IV · tr. 95–97"],
+ ["Hào làm chủ","Hào số ít trong quẻ: “đa dĩ thiểu vi tôn”.","Ch. IV · tr. 97–99"],
+ ["Động · biến","Hào động khi bói thì biến thành hào ngược, sinh ra quẻ mới.","Ch. IV · tr. 100–102"],
+ ["Thái cực · Vô cực","Khởi điểm của biến hóa (Hệ từ); Vô cực do Chu Đôn Di thêm vào.","Ch. V · tr. 109–110"],
+ ["Giao dịch","Âm dương gặp nhau, xô đẩy, thay thế mà thành tựu nhau.","Ch. V · tr. 114–121"],
+ ["Biến dịch","Âm dương đều động; động thì biến, biến thì hóa.","Ch. V · tr. 121–125"],
+ ["Bất dịch","Luật không đổi trong cái biến: thịnh suy, phản phục.","Ch. V · tr. 125–130"],
+ ["Tiêu tức quái","Mười hai quẻ ứng với mười hai tháng, cho thấy âm dương tiêu trưởng.","Ch. V · tr. 116–118"],
+ ["Tiệm biến · đột biến","Biến dần dần rồi biến hẳn (hóa).","Ch. V · tr. 124"],
+ ["Mãn chiêu tổn, khiêm thụ ích","Đầy thì sẽ vơi, khiêm thì được thêm.","Ch. V · tr. 127"],
+ ["Phản phục","Từ cực thịnh về diệt (phản), từ diệt lại thịnh (phục): luật tuần hoàn.","Ch. V · tr. 128–130"],
+ ["Xu cát tị hung","Hướng về điều tốt, tránh điều xấu: con người sửa được số mạng phần nào.","Ch. V · tr. 133"],
+ ["Tam tài","Trời, đất, người; hào 1–2 đất, 3–4 người, 5–6 trời.","Ch. VI · tr. 136–137"],
+ ["Thời trung","Tùy thời mà giữ trung; Mạnh tử gọi Khổng tử là “Thánh chi thời”.","Ch. VI · tr. 166–167"],
+ ["Tự cường bất tức","Tự cường không nghỉ: đức đầu tiên của người quân tử (Càn).","Ch. VI · tr. 154–156"],
+ ["Đạo Dịch","Nhân sinh quan của phái Dịch học, tác giả gọi là đạo của người quân tử.","Ch. VI · tr. 174–178"],
+ ["Nhị tiến","Phép đếm chỉ dùng 0 và 1 của Leibniz, khớp với đồ 64 quẻ.","Ch. III · tr. 72–79"]
+];
+$("#glossList").innerHTML=gloss.map(function(g){return '<div><dt>'+esc(g[0])+'</dt><dd>'+esc(g[1])+' <span class="pg">'+g[2]+'</span></dd></div>'}).join("");
+})();
+
+</script>
+</body>
+</html>
