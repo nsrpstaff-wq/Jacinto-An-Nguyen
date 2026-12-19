@@ -33,7 +33,7 @@ Bài học hôm nay dựa trên một bản tin của Vatican News. Trong cuộc
 
 Mỗi cụm từ đều có nghĩa tiếng Việt, mẫu câu và ví dụ đặt câu kèm bản dịch.
 
-*Nguồn bài đọc: Vatican News, “Pope to Children: Be Artists of Peace and Friendship”.*
+*Nguồn bài đọc: Vatican News, [“Pope to Children: Be Artists of Peace and Friendship”](https://www.vaticannews.va/en/pope/news/2026-12/pope-to-children-be-artists-of-peace-and-friendship.html).*
 
 <p class="downloads">
   <a class="button" href="{{ page.doc_pdf | relative_url }}">Tải bản PDF</a>
